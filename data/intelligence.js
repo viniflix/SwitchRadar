@@ -195,37 +195,39 @@
    * - 'buy_br': Já está mais barato (ou empatado) comprando no Brasil hoje mesmo!
    */
   function computeVerdict(jpBrl, effectiveBr, brLowest, saleFreq) {
+    const fmt = global.CardExchange.formatBRL;
+    const fmtApprox = global.CardExchange.formatApproxBRL;
     if (jpBrl >= effectiveBr - 3) {
       return {
         code: 'buy_br',
-        label: 'Comprar no BR',
+        label: 'Melhor no Brasil',
         shortLabel: 'Melhor no BR',
         cls: 'verdict--br',
-        reason: `Hoje já sai mais barato (ou empata) comprando direto no Brasil (${global.NubankExchange.formatBRL(effectiveBr)}).`,
+        reason: `A eShop Brasil (${fmt(effectiveBr)}) sai mais barata ou empata com a conversão do Japão hoje.`,
       };
     }
 
-    // Se Amazon JP ganha até do menor histórico BR (ou passa por menos de R$ 16 numa promo rara da Nintendo)
+    // Se JP ganha até do menor histórico BR (ou passa por menos de R$ 16 numa promo rara da Nintendo)
     const rareTolerance = saleFreq === 'rare' || saleFreq === 'never' ? 16 : 0;
     if (jpBrl <= brLowest + rareTolerance) {
       const beatsAllTime = jpBrl <= brLowest;
       return {
         code: 'buy_jp',
-        label: beatsAllTime ? 'Comprar no JP (bate recorde BR!)' : 'Comprar no JP',
-        shortLabel: 'Comprar no JP',
+        label: beatsAllTime ? 'Melhor no Japão · abaixo do piso BR' : 'Melhor no Japão',
+        shortLabel: 'Melhor no JP',
         cls: 'verdict--jp',
         reason: beatsAllTime
-          ? `Amazon JP (${global.NubankExchange.formatBRL(jpBrl)}) bate até o menor preço histórico já registrado na eShop Brasil (${global.NubankExchange.formatBRL(brLowest)})!`
-          : `Economia imediata no JP — no Brasil só baixou para ${global.NubankExchange.formatBRL(brLowest)} em promoções raras da Nintendo.`,
+          ? `A conversão do Japão (${fmtApprox(jpBrl)}) fica abaixo do menor preço histórico registrado na eShop Brasil (${fmt(brLowest)}).`
+          : `Economia imediata no Japão — na eShop BR o piso de ${fmt(brLowest)} ocorre apenas em promoções raras.`,
       };
     }
 
     return {
       code: 'wait_br',
-      label: 'Esperar promo BR',
-      shortLabel: 'Esperar promo BR',
+      label: 'Aguardar promoção BR',
+      shortLabel: 'Aguardar BR',
       cls: 'verdict--wait',
-      reason: `Mais barato no JP hoje vs. preço cheio, MAS já caiu para ${global.NubankExchange.formatBRL(brLowest)} em promoções da eShop Brasil (${saleFreqLabel(saleFreq)}).`,
+      reason: `Mais barato que o preço cheio BR hoje, mas já caiu para ${fmt(brLowest)} na eShop Brasil (${saleFreqLabel(saleFreq)}).`,
     };
   }
 
@@ -331,80 +333,79 @@
 
     // 1) Diagnóstico de Preço vs Promo BR
     let priceSignal = 'good';
-    let priceTitle = `${jpStore} vence até o piso histórico do Brasil`;
-    let priceBody = `Na ${jpStore} sai ${fmtApprox(game.brl)} (${fmtY(game.effectiveJpy)}), economizando ${fmtApprox(game.savingsBrl)} (-${game.savingsPct.toFixed(0)}%) sobre a eShop BR (${fmt(game.effectiveBr)}) e ${fmtApprox(Math.max(0, game.savingsVsLow))} abaixo do menor histórico BR (${fmt(game.brLowest)}).`;
+    let priceTitle = `${jpStore} abaixo do piso histórico BR`;
+    let priceBody = `${fmtApprox(game.brl)} (${fmtY(game.effectiveJpy)}), economia de ${fmtApprox(game.savingsBrl)} (-${game.savingsPct.toFixed(0)}%) sobre a eShop BR (${fmt(game.effectiveBr)}) e ${fmtApprox(Math.max(0, game.savingsVsLow))} abaixo do piso BR (${fmt(game.brLowest)}).`;
 
     if (game.verdict.code === 'buy_br') {
       priceSignal = 'bad';
       priceTitle = game.brOnSaleLive
-        ? `Promoção ativa na eShop Brasil (-${game.brDiscountPctLive}%) vence o Japão!`
-        : 'Mais barato comprar direto no Brasil';
+        ? `Oferta ativa na eShop Brasil (-${game.brDiscountPctLive}%)`
+        : 'eShop Brasil sai mais barato hoje';
       priceBody = game.brOnSaleLive
-        ? `A eShop Brasil está em promoção agora por ${fmt(game.effectiveBr)} (preço cheio ${fmt(brRegVal)}) — ganha da ${jpStore} (${fmtApprox(game.brl)}) sem IOF e sem trocar de região!`
-        : `Mesmo no preço cheio, a eShop Brasil (${fmt(game.effectiveBr)}) já ganha da ${jpStore} (${fmtApprox(game.brl)}) — sem IOF e sem trocar a região da conta.`;
+        ? `Em promoção por ${fmt(game.effectiveBr)} (tabela ${fmt(brRegVal)}), superando a ${jpStore} (${fmtApprox(game.brl)}) sem IOF.`
+        : `No preço atual, a eShop Brasil (${fmt(game.effectiveBr)}) já supera a ${jpStore} (${fmtApprox(game.brl)}) sem IOF nem troca de região.`;
     } else if (game.verdict.code === 'wait_br') {
       priceSignal = 'warn';
-      priceTitle = 'Espere promoção na eShop Brasil';
-      priceBody = `Hoje o Japão ganha do preço cheio BR, mas esse jogo já caiu para ${fmt(game.brLowest)} em promoções (${saleFreqLabel(game.saleFreq)}) — esperar economiza ${fmtApprox(game.brl - game.brLowest)} extras!`;
+      priceTitle = 'Histórico de promoção mais baixa no Brasil';
+      priceBody = `Vence o preço cheio BR hoje, mas já caiu para ${fmt(game.brLowest)} na eShop Brasil (${saleFreqLabel(game.saleFreq)}) — economia potencial extra de ${fmtApprox(game.brl - game.brLowest)}.`;
     } else if (game.brl > game.brLowest) {
-      priceTitle = 'Compensa no JP sem esperar promoção rara';
-      priceBody = `Você economiza ${fmtApprox(game.savingsBrl)} hoje. Na eShop BR só baixou para ${fmt(game.brLowest)} em promoções muito raras da Nintendo (diferença pequena de ${fmtApprox(game.brl - game.brLowest)}).`;
+      priceTitle = 'Economia imediata frente a descontos raros';
+      priceBody = `Economia de ${fmtApprox(game.savingsBrl)} hoje. O piso de ${fmt(game.brLowest)} na eShop BR ocorre apenas em promoções raras (diferença de ${fmtApprox(game.brl - game.brLowest)}).`;
     }
 
     // 2) Diagnóstico do Câmbio (30d PTAX BCB)
     let fxSignal = yenTrend.mood === 'good' ? 'good' : yenTrend.mood === 'bad' ? 'warn' : 'neutral';
     let fxTitle =
       yenTrend.mood === 'good'
-        ? 'Câmbio favorável para comprar hoje'
+        ? 'Iene abaixo da média de 30 dias'
         : yenTrend.mood === 'bad'
-        ? 'Iene acima da média dos últimos 30 dias'
-        : 'Câmbio estável dentro da média (30d)';
+        ? 'Iene acima da média de 30 dias'
+        : 'Câmbio estável na média de 30 dias';
     let fxBody =
       yenTrend.mood === 'good'
-        ? `O Iene (PTAX) está ${Math.abs(yenTrend.deltaPct).toFixed(1)}% abaixo do início do período de 30 dias — excelente janela para comprar em JPY.`
+        ? `PTAX ${Math.abs(yenTrend.deltaPct).toFixed(1)}% abaixo do início do período de 30 dias — janela favorável para compra em JPY.`
         : yenTrend.mood === 'bad'
-        ? `O Iene subiu recentemente nos últimos 30 dias. Se não tiver pressa, acompanhar a cotação pode baratear a compra.`
-        : `A cotação PTAX está próxima da média de 30 dias (entre R$ ${yenTrend.min.toFixed(4).replace('.', ',')} e R$ ${yenTrend.max.toFixed(4).replace('.', ',')}).`;
+        ? `O Iene subiu no período recente. Sem pressa, acompanhar a cotação pode reduzir o custo.`
+        : `PTAX dentro da faixa de 30 dias (mín. R$ ${yenTrend.min.toFixed(4).replace('.', ',')} · máx. R$ ${yenTrend.max.toFixed(4).replace('.', ',')}).`;
 
-    // 3) Recomendação prática "Onde Comprar"
-    let actionHeadline = `Comprar agora na ${jpStore}`;
+    // 3) Recomendação prática
+    let actionHeadline = `Melhor no Japão · ${jpStore}`;
     let actionTone = 'good';
     let strategySteps = [];
 
     if (game.verdict.code === 'buy_jp') {
       actionHeadline =
-        yenTrend.mood === 'good'
-          ? `🟢 Sinal Verde: Compre agora na ${jpStore}!`
-          : `🟢 Boa compra na ${jpStore}`;
+        game.savingsVsLow >= 0
+          ? `Melhor no Japão · ${jpStore} abaixo do piso BR`
+          : `Melhor no Japão · boa economia na ${jpStore}`;
       actionTone = 'good';
       strategySteps = [
-        `Melhor custo-benefício hoje: ${game.isAmazonDirect ? 'Código Online na Amazon JP' : 'Versão digital na eShop JP'} por ${fmtApprox(game.brl)} (${fmtY(game.effectiveJpy)} — escolha sempre pagar em JPY no checkout, nunca em BRL!).`,
-        `Se preferir parcelar sem juros em reais ou usar PIX: confira a Nuuvem BR (tabela BR: ${fmt(brRegVal)}).`,
-        `Dica Eneba: um Gift Card JP só compensa se custar menos que ${fmtApprox(game.brl)} já somando a taxa de checkout (~9%).`,
+        `${game.isAmazonDirect ? 'Código online na Amazon JP' : 'Digital na eShop JP'} por ${fmtApprox(game.brl)} (${fmtY(game.effectiveJpy)} — pague sempre em JPY no checkout).`,
+        `Para parcelar em reais ou usar PIX: verifique cupons na Nuuvem BR (tabela ${fmt(brRegVal)}).`,
+        `Gift Card JP na Eneba só compensa abaixo de ${fmtApprox(game.brl)} já incluindo ~9% de taxa.`,
       ];
     } else if (game.verdict.code === 'wait_br') {
-      actionHeadline = '🟡 Aguarde promoção na eShop Brasil (ou cheque eShop-Prices hoje)';
+      actionHeadline = `Aguardar promoção BR · piso de ${fmt(game.brLowest)}`;
       actionTone = 'warn';
       strategySteps = [
-        `Clique em "eShop-Prices ↗︎" na tabela para conferir se a promoção de ~${fmt(game.brLowest)} já está ativa hoje.`,
-        `Evite pagar ${fmtApprox(game.brl)} na ${jpStore} — a frequência de descontos no Brasil é "${saleFreqLabel(game.saleFreq)}".`,
-        `Fique de olho também na Nuuvem (cupons BR) e na Eneba (keys regionais com taxa de ~9% no checkout).`,
+        `Consulte o histórico no eShop-Prices — descontos para ~${fmt(game.brLowest)} ocorrem com frequência "${saleFreqLabel(game.saleFreq)}".`,
+        `Evite pagar ${fmtApprox(game.brl)} na ${jpStore} fora de oferta se não houver urgência.`,
+        `Acompanhe também Nuuvem BR e Eneba (somando ~9% no checkout).`,
       ];
     } else {
       actionHeadline = game.brOnSaleLive
-        ? `🔴 Aproveite a promo ativa na eShop Brasil (${fmt(game.effectiveBr)})!`
-        : '🔴 Não importe — compre direto no Brasil';
+        ? `Melhor no Brasil · oferta ativa na eShop BR (${fmt(game.effectiveBr)})`
+        : `Melhor no Brasil · eShop BR (${fmt(game.effectiveBr)})`;
       actionTone = 'bad';
       strategySteps = [
         game.brOnSaleLive
-          ? `A eShop Brasil está com -${game.brDiscountPctLive}% agora (${fmt(game.effectiveBr)} vs. ${fmt(brRegVal)} cheio), vencendo a ${jpStore} (${fmt(game.brl)}).`
-          : `A eShop Brasil (${fmt(game.effectiveBr)}) já vence a ${jpStore} (${fmt(game.brl)}) mesmo fora de promoção.`,
-        `Procure cupons ou cashback na Nuuvem BR ou Gift Cards BR com desconto para pagar ainda menos.`,
-        `Confira no eShop-Prices se há histórico ainda menor perto de ${fmt(game.brLowest)}.`,
+          ? `A eShop Brasil está com -${game.brDiscountPctLive}% (${fmt(game.effectiveBr)} vs. ${fmt(brRegVal)}), abaixo da ${jpStore} (${fmtApprox(game.brl)}).`
+          : `A eShop Brasil (${fmt(game.effectiveBr)}) supera a ${jpStore} (${fmtApprox(game.brl)}) sem IOF.`,
+        `Verifique cupons ou cashback na Nuuvem BR e gift cards BR com desconto.`,
       ];
     }
 
-    // Score de Oportunidade (0-100) para ranquear as "Ofertas Imperdíveis"
+    // Score de Oportunidade (0-100)
     let dealScore = 0;
     if (game.verdict.code === 'buy_jp') {
       dealScore = 50 + Math.min(35, game.savingsPct) + (game.savingsVsLow >= 0 ? 15 : 5);
@@ -423,8 +424,8 @@
       actionHeadline,
       actionTone,
       cards: [
-        { icon: '🏷️', label: 'PREÇO × HISTÓRICO BR', signal: priceSignal, title: priceTitle, body: priceBody },
-        { icon: '💱', label: 'MOMENTO DO CÂMBIO (30D)', signal: fxSignal, title: fxTitle, body: fxBody },
+        { icon: 'tag', label: 'Preço × Histórico BR', signal: priceSignal, title: priceTitle, body: priceBody },
+        { icon: 'arrow-left-right', label: 'Câmbio (30 dias)', signal: fxSignal, title: fxTitle, body: fxBody },
       ],
       strategySteps,
     };
