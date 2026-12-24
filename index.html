@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SwitchRadar — Comparador Inteligente Switch 2 &amp; 1 (Japão × Brasil)</title>
-  <meta name="description" content="SwitchRadar: compare preços digitais de Nintendo Switch 2 e Switch 1 entre Amazon Japão, eShop JP, eShop Brasil, Nuuvem e Eneba com PTAX Nubank ao vivo e rastreador automático de 12h." />
+  <meta name="description" content="SwitchRadar: compare preços digitais de Nintendo Switch 2 e Switch 1 entre Amazon Japão, eShop JP, eShop Brasil, Nuuvem e Eneba com PTAX do Banco Central para cartão internacional e rastreador automático de 12h." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='18' fill='%231b1526'/%3E%3Ccircle cx='18' cy='18' r='13' fill='none' stroke='%23f78018' stroke-width='2' stroke-opacity='0.45'/%3E%3Ccircle cx='18' cy='18' r='8' fill='none' stroke='%23f78018' stroke-width='2' stroke-opacity='0.75'/%3E%3Cpath d='M18 18 L28 9 A13 13 0 0 1 31 18 Z' fill='%23f78018' fill-opacity='0.35'/%3E%3Ccircle cx='18' cy='18' r='3.5' fill='%23f78018'/%3E%3Ccircle cx='25' cy='12' r='2.2' fill='%235fd06f'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
@@ -33,13 +33,13 @@
         </nav>
 
         <nav class="header-nav header-nav--right" aria-label="Câmbio e ferramentas">
-          <button class="button button--select rate-trigger" id="btn-toggle-calc" title="Câmbio Nubank PTAX ao vivo + tendência de 30 dias">
+          <button class="button button--select rate-trigger" id="btn-toggle-calc" title="Câmbio Cartão Internacional (PTAX ao vivo + tendência de 30 dias)">
             <span class="status-dot" id="rate-status-dot"></span>
             <span id="header-rate-label">JPY → R$</span>
             <span class="caret">▾</span>
           </button>
 
-          <button class="button button--nubank-pill" id="btn-topbar-nb-calc" title="Abrir Calculadora Câmbio Nubank (PTAX Diária — 6 moedas)">
+          <button class="button button--calc-pill" id="btn-topbar-nb-calc" title="Abrir Calculadora de Câmbio para Cartão Internacional (PTAX Diária — 6 moedas)">
             🧮 <span>Câmbio</span>
           </button>
 
@@ -54,15 +54,27 @@
       </div>
     </div>
 
-    <!-- Popover: Câmbio Nubank PTAX + Tendência 30 dias + Calculadora Rápida -->
+    <!-- Popover: Câmbio Cartão Internacional PTAX + Tendência 30 dias + Calculadora Rápida -->
     <div class="header-popover hidden" id="calc-popover">
       <div class="wrapper">
         <div class="well popover-well">
           <div class="popover-grid">
             <div>
-              <div class="simple-title">CÂMBIO NUBANK PTAX (AO VIVO • BANCO CENTRAL)</div>
+              <div class="simple-title">CÂMBIO CARTÃO INTERNACIONAL (PTAX • BANCO CENTRAL)</div>
               <div class="ptax-summary" id="ptax-summary-text">Buscando cotação no Banco Central...</div>
               <div class="yen-trend-box" id="yen-trend-box"></div>
+              <div style="margin-top:10px;">
+                <label class="mini-field" style="width:100%;">
+                  <span>Perfil do Cartão (ajusta Spread + IOF automaticamente)</span>
+                  <select id="select-card-preset" class="filter-select" style="height:34px;font-size:12.5px;">
+                    <option value="padrao_4">BB / PicPay / Nubank / Inter (Spread 4% + IOF 3,50%)</option>
+                    <option value="spread_zero">Spread Zero — Sicredi / Sicoob / Unicred (0% + IOF 3,50%)</option>
+                    <option value="bancos_trad">Itaú / Bradesco / Santander (Spread 5,5% + IOF 3,50%)</option>
+                    <option value="conta_global">Conta Global — Wise / Nomad / Inter Global (1,1% + IOF 1,10%)</option>
+                    <option value="custom">Personalizado (definir taxas abaixo)</option>
+                  </select>
+                </label>
+              </div>
               <div class="popover-inline-row" style="margin-top:10px;">
                 <label class="mini-field">
                   <span>Spread (%)</span>
@@ -73,7 +85,7 @@
                   <input type="number" id="input-iof" value="3.5" min="0" max="20" step="0.01" />
                 </label>
                 <button class="button button--brand" id="btn-apply-fees">Aplicar</button>
-                <button class="button" id="btn-reset-fees">Padrão Nubank</button>
+                <button class="button" id="btn-reset-fees">Padrão (4%)</button>
                 <button class="button" id="btn-refresh-rate" title="Buscar PTAX agora">↻ Atualizar</button>
               </div>
             </div>
@@ -399,19 +411,19 @@
         <a href="https://www.amazon.co.jp/-/en/gp/bestsellers/videogames/206233867051/" target="_blank" rel="noopener noreferrer">Amazon JP &#8599;&#xFE0E;</a>
         <a href="https://eshop-prices.com/games/popular?currency=BRL" target="_blank" rel="noopener noreferrer">eShop-Prices &#8599;&#xFE0E;</a>
         <a href="https://www.eneba.com/br/store/nintendo-eshop-cards?regions[]=japan" target="_blank" rel="noopener noreferrer">Eneba &#8599;&#xFE0E;</a>
-        <a href="https://viniflix.github.io/Calculadora-Cambio-Nubank/" target="_blank" rel="noopener noreferrer">Calculadora Nubank &#8599;&#xFE0E;</a>
+        <a href="https://olinda.bcb.gov.br/" target="_blank" rel="noopener noreferrer">PTAX Banco Central &#8599;&#xFE0E;</a>
       </div>
     </div>
   </footer>
 
-  <!-- Widget Flutuante: Calculadora Câmbio Nubank (PTAX Diária — 6 moedas) -->
+  <!-- Widget Flutuante: Calculadora de Câmbio para Cartão Internacional (PTAX Diária — 6 moedas) -->
   <div class="nb-calc-dock" id="nb-calc-dock">
-    <section class="nb-widget hidden" id="nb-calc-widget" role="dialog" aria-label="Calculadora Câmbio Nubank (PTAX)">
+    <section class="nb-widget hidden" id="nb-calc-widget" role="dialog" aria-label="Calculadora de Câmbio (PTAX)">
       <div class="nb-widget-head">
         <div class="nb-widget-title-wrap">
-          <span class="nb-brand-dot" aria-hidden="true">Nu</span>
+          <span class="nb-brand-dot" aria-hidden="true">💳</span>
           <div>
-            <strong>Câmbio Nubank (PTAX)</strong>
+            <strong>Câmbio Cartão (PTAX)</strong>
             <small>Cotação oficial diária do Banco Central</small>
           </div>
         </div>
@@ -420,6 +432,17 @@
 
       <div class="nb-widget-body">
         <button type="button" class="nb-game-chip hidden" id="nb-calc-game-chip"></button>
+
+        <div class="nb-field">
+          <label for="nb-calc-preset">Perfil do Cartão:</label>
+          <select id="nb-calc-preset">
+            <option value="padrao_4">BB / PicPay / Nubank / Inter (4% + 3,50%)</option>
+            <option value="spread_zero">Spread Zero — Cooperativas (0% + 3,50%)</option>
+            <option value="bancos_trad">Itaú / Bradesco / Santander (5,5% + 3,50%)</option>
+            <option value="conta_global">Conta Global — Wise / Nomad (1,1% + 1,10%)</option>
+            <option value="custom">Personalizado (configurado no topo)</option>
+          </select>
+        </div>
 
         <div class="nb-field">
           <label for="nb-calc-moeda">Moeda:</label>
@@ -443,21 +466,21 @@
         <div class="nb-result-box hidden" id="nb-calc-result">
           <div class="nb-res-line"><span>PTAX Oficial (Venda):</span><strong>R$ <span id="nb-cotacao-base">...</span></strong></div>
           <div class="nb-res-line"><span>Data Cotação:</span><strong id="nb-data-ptax">...</strong></div>
-          <div class="nb-res-line"><span>Spread Nubank:</span><strong id="nb-spread-label">4%</strong></div>
+          <div class="nb-res-line"><span>Spread do Cartão:</span><strong id="nb-spread-label">4%</strong></div>
           <div class="nb-res-line"><span>IOF:</span><strong id="nb-iof-label">3,50%</strong></div>
           <div class="nb-res-total">Total: ≈ R$ <span id="nb-total">...</span></div>
         </div>
 
         <div class="nb-widget-foot">
           <span>Fonte: API Olinda / Banco Central (PTAX)</span>
-          <a href="https://viniflix.github.io/Calculadora-Cambio-Nubank/" target="_blank" rel="noopener noreferrer">Versão standalone &#8599;&#xFE0E;</a>
+          <a href="https://viniflix.github.io/Calculadora-Cambio-Nubank/" target="_blank" rel="noopener noreferrer">Calculadora web &#8599;&#xFE0E;</a>
         </div>
       </div>
     </section>
 
-    <button type="button" class="nb-fab" id="nb-calc-fab" aria-expanded="false" aria-controls="nb-calc-widget" title="Abrir Calculadora Câmbio Nubank (PTAX)">
+    <button type="button" class="nb-fab" id="nb-calc-fab" aria-expanded="false" aria-controls="nb-calc-widget" title="Abrir Calculadora de Câmbio para Cartão Internacional (PTAX)">
       <span class="nb-fab-icon">🧮</span>
-      <span class="nb-fab-text">Câmbio Nubank</span>
+      <span class="nb-fab-text">Calculadora PTAX</span>
     </button>
   </div>
 

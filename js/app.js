@@ -1,14 +1,16 @@
 /**
  * SwitchRadar — Comparador Inteligente Switch 2 & 1 (Japão × Brasil)
  * Capas Oficiais 100%, APIs Oficiais Nintendo (BR & JP), Histórico Multi-Plataforma
- * e Calculadora Câmbio Nubank (PTAX Diária) acoplada.
+ * e Calculadora de Câmbio para Cartão Internacional (PTAX Diária) acoplada.
  */
 (function () {
   const STORAGE_KEY_USER = 'switch_jp_deals_user_state_v1';
   const STORAGE_KEY_THEME = 'switch_jp_deals_theme_v1';
 
   const {
+    CARD_PRESETS,
     DEFAULT_FEES,
+    matchCardPresetId,
     loadFees,
     saveFees,
     loadCachedRate,
@@ -18,7 +20,7 @@
     convertJpyToBrl,
     formatBRL,
     formatJPY,
-  } = window.NubankExchange;
+  } = window.CardExchange;
 
   const {
     getBrPromoInfo,
@@ -767,13 +769,13 @@
       pillEl.innerHTML = `<strong>${ownedGames.length} jogos${dlcCount ? ` + ${dlcCount} DLCs` : ''}</strong> • Total: <strong>${formatBRL(spent)}</strong> • Economia: <strong style="color:var(--color-success)">${formatBRL(saved)}</strong>`;
     } else if (state.section === 'wishlist') {
       titleEl.textContent = 'Minha Wishlist (Planejador de Compra)';
-      subEl.textContent = 'Simulação da fatura Nubank + auditoria automática contra o histórico de promoções no Brasil.';
+      subEl.textContent = 'Simulação na fatura do cartão internacional + auditoria automática contra o histórico de promoções no Brasil.';
       const wish = allGames.filter((g) => g.isWish && !g.isOwned);
       const totJpy = wish.reduce((s, g) => s + g.effectiveJpy, 0);
       const totBrl = wish.reduce((s, g) => s + g.brl, 0);
       const totSav = wish.reduce((s, g) => s + g.savingsBrl, 0);
       pillEl.classList.remove('hidden');
-      pillEl.innerHTML = `<strong>${wish.length} jogos</strong> • Fatura Nubank: <strong>${formatJPY(totJpy)} (${formatBRL(totBrl)})</strong> • Economia: <strong style="color:var(--color-success)">${formatBRL(totSav)}</strong>`;
+      pillEl.innerHTML = `<strong>${wish.length} jogos</strong> • Fatura Cartão: <strong>${formatJPY(totJpy)} (${formatBRL(totBrl)})</strong> • Economia: <strong style="color:var(--color-success)">${formatBRL(totSav)}</strong>`;
 
       const risky = wish.filter((g) => g.verdict.code !== 'buy_jp');
       if (risky.length > 0) {
@@ -899,7 +901,7 @@
                 ${renderDiscountBadge(g.savingsPct, g.savingsBrl)}
               </div>
 
-              <div class="row-price-main" title="Total estimado no cartão Nubank (PTAX + Spread + IOF)">
+              <div class="row-price-main" title="Total estimado no cartão internacional (PTAX + Spread + IOF)">
                 ${FLAG_JP}
                 <span class="row-brl-big">${formatBRL(g.brl)}</span>
               </div>
@@ -1008,7 +1010,7 @@
       val: isBrl ? convertJpyToBrl(h.jpy, state.rate.ptax, state.fees).totalBrl : h.jpy,
       jpy: h.jpy,
       note: h.note,
-      platform: 'Amazon JP (Nubank)',
+      platform: 'Amazon JP (Cartão)',
       isCustom: h.isCustom,
     }));
 
@@ -1090,7 +1092,7 @@
       .map((p) => {
         const dFmt = p.date.split('-').reverse().join('/');
         const pri = isBrl ? `${formatBRL(p.val)} (${formatJPY(p.jpy)})` : formatJPY(p.jpy);
-        return `<circle class="js-chart-dot" cx="${toX(p.ts).toFixed(1)}" cy="${toY(p.val).toFixed(1)}" r="5.5" fill="${p.isCustom ? '#5fd06f' : '#ff6b7d'}" stroke="#ffffff" stroke-width="1.8" style="cursor:pointer;" data-platform="Amazon JP (Nubank)" data-date="${dFmt}" data-primary="${escapeHtml(pri)}" data-note="${escapeHtml(p.note)}" />`;
+        return `<circle class="js-chart-dot" cx="${toX(p.ts).toFixed(1)}" cy="${toY(p.val).toFixed(1)}" r="5.5" fill="${p.isCustom ? '#5fd06f' : '#ff6b7d'}" stroke="#ffffff" stroke-width="1.8" style="cursor:pointer;" data-platform="Amazon JP (Cartão)" data-date="${dFmt}" data-primary="${escapeHtml(pri)}" data-note="${escapeHtml(p.note)}" />`;
       })
       .join('');
 
@@ -1108,7 +1110,7 @@
 
     const legendHtml = isBrl
       ? `<div class="chart-legend">
-          <span><i class="legend-dot" style="background:#ff6b7d;"></i>Amazon JP (Nubank R$)</span>
+          <span><i class="legend-dot" style="background:#ff6b7d;"></i>Amazon JP (Cartão R$)</span>
           <span><i class="legend-dot" style="background:#4fc8c0;"></i>eShop Brasil (ciclos de promoções)</span>
           ${game.alt.enebaFinal ? `<span><i class="legend-dot" style="background:#c084fc;"></i>Eneba (${formatBRL(game.alt.enebaFinal)})</span>` : ''}
           ${game.alt.nuuvemPrice ? `<span><i class="legend-dot" style="background:#38bdf8;"></i>Nuuvem (${formatBRL(game.alt.nuuvemPrice)})</span>` : ''}
@@ -1181,7 +1183,7 @@
     const storeRows = [
       {
         icon: FLAG_JP,
-        name: g.isAmazonDirect ? 'Amazon Japão (Código Online · Nubank)' : 'Nintendo eShop Japão (Live API · Nubank)',
+        name: g.isAmazonDirect ? 'Amazon Japão (Código Online · Cartão)' : 'Nintendo eShop Japão (Live API · Cartão)',
         detail: g.jpOnSaleLive
           ? `🎉 Promo ativa na eShop JP (-${g.jpDiscountPctLive}%${g.jpSaleEndsFmt ? ` até ${g.jpSaleEndsFmt}` : ''}) • ${formatJPY(g.effectiveJpy)}`
           : g.discountAmazonPct > 0
@@ -1374,7 +1376,7 @@
             <div class="history-card-head">
               <div>
                 <div class="simple-title">📈 HISTÓRICO DE PREÇOS MULTI-PLATAFORMA (${state.chartCurrency})</div>
-                <div class="muted-small" style="margin-top:2px;">Compare a curva da Amazon JP (Nubank) com os ciclos promocionais da eShop Brasil.</div>
+                <div class="muted-small" style="margin-top:2px;">Compare a curva da Amazon JP (Cartão) com os ciclos promocionais da eShop Brasil.</div>
               </div>
               <div class="mini-toggle">
                 <button class="js-chart-curr ${state.chartCurrency === 'BRL' ? 'active' : ''}" data-curr="BRL">Multi-Plataforma (R$)</button>
@@ -1437,10 +1439,10 @@
           ${dlcsBlockHtml}
         </div>
 
-        <!-- Coluna Direita Lateral (Resumo Financeiro Nubank + Ficha + Notas) -->
+        <!-- Coluna Direita Lateral (Resumo Financeiro Cartão + Ficha + Notas) -->
         <aside class="detail-side-col">
           <div class="well detail-well">
-            <div class="simple-title">💳 SIMULAÇÃO NA FATURA NUBANK</div>
+            <div class="simple-title">💳 SIMULAÇÃO NA FATURA DO CARTÃO</div>
             <div class="nubank-stack">
               <div class="nb-row"><span>${g.isAmazonDirect ? 'Preço Amazon JP' : 'Preço eShop JP'}</span><strong>${formatJPY(g.effectiveJpy)}</strong></div>
               <div class="nb-row"><span>PTAX Base (${state.rate.ptax.toFixed(4).replace('.', ',')})</span><strong>${formatBRL(g.conv.baseBrl)}</strong></div>
@@ -1602,7 +1604,7 @@
       { label: 'Nota da Oferta', fn: (g) => `<strong>${g.insights.dealScore}/100</strong>` },
       { label: 'Veredito', fn: (g) => `<span class="verdict-pill ${g.verdict.cls}">${escapeHtml(g.verdict.label)}</span>` },
       { label: 'Amazon JP (¥)', fn: (g) => `<strong>${formatJPY(g.effectiveJpy)}</strong>` },
-      { label: 'Nubank (R$)', fn: (g) => `<strong style="font-size:15px;">${formatBRL(g.brl)}</strong>` },
+      { label: 'Cartão Internacional (R$)', fn: (g) => `<strong style="font-size:15px;">${formatBRL(g.brl)}</strong>` },
       { label: 'eShop BR (Cheio)', fn: (g) => formatBRL(g.effectiveBr) },
       { label: 'Menor Promo BR', fn: (g) => `<strong>${formatBRL(g.brLowest)}</strong> <small class="muted-small">(${saleFreqLabel(g.saleFreq)})</small>` },
       { label: 'Economia vs BR', fn: (g) => renderDiscountBadge(g.savingsPct, g.savingsBrl) + ` <small>(${formatBRL(g.savingsBrl)})</small>` },
@@ -1787,11 +1789,41 @@
 
     document.getElementById('btn-theme-toggle').addEventListener('click', toggleTheme);
 
-    // Câmbio
-    document.getElementById('input-spread').value = state.fees.spreadPct;
-    document.getElementById('input-iof').value = state.fees.iofPct;
+    // Câmbio & Perfis de Cartão Internacional
+    function syncCardPresetUI() {
+      const presetId = matchCardPresetId(state.fees);
+      const topPreset = document.getElementById('select-card-preset');
+      const widPreset = document.getElementById('nb-calc-preset');
+      if (topPreset) topPreset.value = presetId;
+      if (widPreset) widPreset.value = presetId;
+      document.getElementById('input-spread').value = state.fees.spreadPct;
+      document.getElementById('input-iof').value = state.fees.iofPct;
+      const spreadLbl = document.getElementById('nb-spread-label');
+      const iofLbl = document.getElementById('nb-iof-label');
+      if (spreadLbl) spreadLbl.textContent = `${String(state.fees.spreadPct).replace('.', ',')}%`;
+      if (iofLbl) iofLbl.textContent = `${state.fees.iofPct.toFixed(2).replace('.', ',')}%`;
+    }
+
+    function applyCardPresetById(presetId, triggerToast = true) {
+      const preset = CARD_PRESETS.find((p) => p.id === presetId);
+      if (!preset) return;
+      state.fees = { spreadPct: preset.spreadPct, iofPct: preset.iofPct };
+      saveFees(state.fees);
+      syncCardPresetUI();
+      renderApp();
+      if (triggerToast) showToast(`Perfil aplicado: Spread ${preset.spreadPct}% + IOF ${preset.iofPct.toFixed(2).replace('.', ',')}%`);
+    }
+
+    syncCardPresetUI();
     document.getElementById('quick-jpy').addEventListener('input', updateQuickCalc);
     document.getElementById('btn-refresh-rate').addEventListener('click', () => refreshLiveRate(false));
+
+    const topPresetEl = document.getElementById('select-card-preset');
+    if (topPresetEl) {
+      topPresetEl.addEventListener('change', (e) => {
+        if (e.target.value !== 'custom') applyCardPresetById(e.target.value);
+      });
+    }
 
     document.getElementById('btn-apply-fees').addEventListener('click', () => {
       const sp = parseFloat(document.getElementById('input-spread').value);
@@ -1799,6 +1831,7 @@
       if (isNaN(sp) || isNaN(iof) || sp < 0 || iof < 0) return;
       state.fees = { spreadPct: sp, iofPct: iof };
       saveFees(state.fees);
+      syncCardPresetUI();
       renderApp();
       showToast(`Taxas aplicadas: Spread ${sp}% + IOF ${iof}%`);
     });
@@ -1806,10 +1839,9 @@
     document.getElementById('btn-reset-fees').addEventListener('click', () => {
       state.fees = { ...DEFAULT_FEES };
       saveFees(state.fees);
-      document.getElementById('input-spread').value = state.fees.spreadPct;
-      document.getElementById('input-iof').value = state.fees.iofPct;
+      syncCardPresetUI();
       renderApp();
-      showToast('Restaurado para padrão Nubank (4% + 3,5%).');
+      showToast('Restaurado para taxa padrão (Spread 4% + IOF 3,50%).');
     });
 
     // Adicionar jogo customizado
@@ -2107,6 +2139,8 @@
     const iofLbl = document.getElementById('nb-iof-label');
     if (spreadLbl) spreadLbl.textContent = `${String(state.fees.spreadPct).replace('.', ',')}%`;
     if (iofLbl) iofLbl.textContent = `${state.fees.iofPct.toFixed(2).replace('.', ',')}%`;
+    const widPreset = document.getElementById('nb-calc-preset');
+    if (widPreset) widPreset.value = matchCardPresetId(state.fees);
     const input = document.getElementById('nb-calc-valor');
     if (input) setTimeout(() => input.focus(), 60);
   }
@@ -2192,12 +2226,33 @@
     const calcBtn = document.getElementById('nb-calc-btn');
     const inputValor = document.getElementById('nb-calc-valor');
     const selectMoeda = document.getElementById('nb-calc-moeda');
+    const selectPreset = document.getElementById('nb-calc-preset');
     const gameChip = document.getElementById('nb-calc-game-chip');
 
     if (fab) fab.addEventListener('click', toggleNbCalcWidget);
     if (topBtn) topBtn.addEventListener('click', toggleNbCalcWidget);
     if (closeBtn) closeBtn.addEventListener('click', closeNbCalcWidget);
     if (calcBtn) calcBtn.addEventListener('click', runNbCalcQuery);
+
+    if (selectPreset) {
+      selectPreset.addEventListener('change', (e) => {
+        const preset = CARD_PRESETS.find((p) => p.id === e.target.value);
+        if (!preset) return;
+        state.fees = { spreadPct: preset.spreadPct, iofPct: preset.iofPct };
+        saveFees(state.fees);
+        const topPreset = document.getElementById('select-card-preset');
+        if (topPreset) topPreset.value = preset.id;
+        document.getElementById('input-spread').value = preset.spreadPct;
+        document.getElementById('input-iof').value = preset.iofPct;
+        const spreadLbl = document.getElementById('nb-spread-label');
+        const iofLbl = document.getElementById('nb-iof-label');
+        if (spreadLbl) spreadLbl.textContent = `${String(preset.spreadPct).replace('.', ',')}%`;
+        if (iofLbl) iofLbl.textContent = `${preset.iofPct.toFixed(2).replace('.', ',')}%`;
+        renderApp();
+        showToast(`Cartão atualizado: Spread ${preset.spreadPct}% + IOF ${preset.iofPct.toFixed(2).replace('.', ',')}%`);
+        if (inputValor && parseFloat(inputValor.value) > 0) runNbCalcQuery();
+      });
+    }
 
     if (inputValor) {
       inputValor.addEventListener('keydown', (e) => {

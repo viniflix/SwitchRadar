@@ -1,6 +1,6 @@
 # SwitchRadar — Comparador Inteligente Switch 2 & 1 (Japão × Brasil)
 
-Aplicação web estática focada em encontrar o melhor preço para jogos digitais (**Código Online / eShop**) de **Nintendo Switch 2** e **Nintendo Switch**, comparando **Amazon Japão**, **eShop Japão**, **eShop Brasil**, **Menor Histórico de Promoções no Brasil**, **Nuuvem** e **Eneba** com conversão automática usando a cotação **PTAX oficial do Banco Central** + taxas do cartão **Nubank** (`4%` spread + `3,50%` IOF).
+Aplicação web estática focada em encontrar o melhor preço para jogos digitais (**Código Online / eShop**) de **Nintendo Switch 2** e **Nintendo Switch**, comparando **Amazon Japão**, **eShop Japão**, **eShop Brasil**, **Menor Histórico de Promoções no Brasil**, **Nuuvem** e **Eneba** com conversão automática usando a cotação **PTAX oficial do Banco Central** + taxas configuráveis do seu **cartão internacional** (BB, PicPay, Nubank, Inter, Itaú, Bradesco, Santander, Spread Zero, Wise/Nomad ou taxas personalizadas).
 
 🌐 **Acesse online:** [https://viniflix.github.io/SwitchRadar/](https://viniflix.github.io/SwitchRadar/)
 
@@ -10,8 +10,8 @@ Aplicação web estática focada em encontrar o melhor preço para jogos digitai
 
 - **Catálogo curado com 196 jogos digitais** (100% com capas oficiais): exclusivos Nintendo de Switch 2 e Switch 1, grandes third-parties AAA e indies, além de **DLCs e Upgrade Passes** aninhados dentro de cada jogo base.
 - **Rastreador automático a cada 12 horas (APIs oficiais da Nintendo):** consulta `api.ec.nintendo.com/v1/price` (Brasil e Japão) e a PTAX do Banco Central, detectando promoções ativas ao vivo (`🇧🇷 Promo BR` e `🇯🇵 Promo JP`), data de término e acumulando histórico real de preços em `data/live-prices.json` e `data/live-prices.js`.
-- **Veredito inteligente de compra:** compara o valor final em reais no Japão (já com Spread + IOF do Nubank) contra o preço atual da eShop Brasil e o menor histórico promocional no Brasil (`Comprar no JP`, `Esperar Promo BR` ou `Melhor no Brasil`).
-- **Calculadora Câmbio Nubank (PTAX) acoplada:** widget flutuante no canto inferior direito + botão rápido na barra superior, reproduzindo exatamente a [Calculadora Câmbio Nubank](https://viniflix.github.io/Calculadora-Cambio-Nubank/) com busca diária ao vivo no Banco Central para **6 moedas** (`JPY`, `USD`, `EUR`, `GBP`, `CAD`, `ARS`) e atalho de 1 clique para preencher o preço do jogo aberto.
+- **Veredito inteligente de compra:** compara o valor final em reais no Japão (já com Spread + IOF do seu cartão) contra o preço atual da eShop Brasil e o menor histórico promocional no Brasil (`Comprar no JP`, `Esperar Promo BR` ou `Melhor no Brasil`).
+- **Calculadora de Câmbio para Cartão Internacional (PTAX) acoplada:** widget flutuante no canto inferior direito + botão rápido na barra superior, com perfis de cartão (4% padrão, Spread Zero, bancos tradicionais, Conta Global ou personalizado), busca diária ao vivo no Banco Central para **6 moedas** (`JPY`, `USD`, `EUR`, `GBP`, `CAD`, `ARS`) e atalho de 1 clique para preencher o preço do jogo aberto.
 - **Gráfico multi-plataforma + Controle pessoal:** histórico visual comparando Japão × ciclos promocionais da eShop Brasil, marcação de **Já Comprado** (incluindo DLCs), **Wishlist**, **Comparador lado a lado (até 3 jogos)**, notas pessoais e **Exportar / Importar Backup JSON**.
 
 ---

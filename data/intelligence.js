@@ -377,7 +377,7 @@
           : `🟢 Boa compra na ${jpStore}`;
       actionTone = 'good';
       strategySteps = [
-        `Melhor custo-benefício hoje: ${game.isAmazonDirect ? 'Código Online na Amazon JP' : 'Versão digital na eShop JP'} por ${fmt(game.brl)} (${fmtY(game.effectiveJpy)} com Nubank).`,
+        `Melhor custo-benefício hoje: ${game.isAmazonDirect ? 'Código Online na Amazon JP' : 'Versão digital na eShop JP'} por ${fmt(game.brl)} (${fmtY(game.effectiveJpy)} no cartão internacional).`,
         `Se preferir parcelar sem juros em reais ou usar PIX: confira a Nuuvem BR (tabela BR: ${fmt(brRegVal)}).`,
         `Dica Eneba: um Gift Card JP só compensa se custar menos que ${fmt(game.brl)} já somando a taxa de checkout (~9%).`,
       ];

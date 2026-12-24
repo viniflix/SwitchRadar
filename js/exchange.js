@@ -1,14 +1,21 @@
 /**
- * SwitchRadar — Engine de Câmbio Nubank (PTAX Banco Central) + Histórico 30 dias
- * Baseado exatamente na lógica de https://viniflix.github.io/Calculadora-Cambio-Nubank/
+ * SwitchRadar — Engine de Câmbio para Cartão Internacional (PTAX Banco Central) + Histórico 30 dias
+ * Suporta múltiplos perfis de cartões internacionais (BB, PicPay, Nubank, Inter, Itaú, Spread Zero, Wise/Nomad e personalizado).
  */
 (function (global) {
   const STORAGE_KEY_RATE = 'switch_jp_deals_ptax_cache_v2';
   const STORAGE_KEY_FEES = 'switch_jp_deals_fees_v1';
 
+  const CARD_PRESETS = [
+    { id: 'padrao_4', label: 'BB / PicPay / Nubank / Inter (4% + 3,50%)', spreadPct: 4.0, iofPct: 3.5 },
+    { id: 'spread_zero', label: 'Spread Zero — Sicredi / Sicoob / Unicred (0% + 3,50%)', spreadPct: 0.0, iofPct: 3.5 },
+    { id: 'bancos_trad', label: 'Itaú / Bradesco / Santander (5,5% + 3,50%)', spreadPct: 5.5, iofPct: 3.5 },
+    { id: 'conta_global', label: 'Conta Global — Wise / Nomad / Inter Global (1,1% + 1,10%)', spreadPct: 1.1, iofPct: 1.1 },
+  ];
+
   const DEFAULT_FEES = {
-    spreadPct: 4.0, // 4% Spread Nubank
-    iofPct: 3.5,    // 3,50% IOF cartão internacional
+    spreadPct: 4.0, // 4% Spread padrão de bancos digitais / BB / PicPay
+    iofPct: 3.5,    // 3,50% IOF cartão de crédito internacional
   };
 
   // Fallback verificado em 23/12/2026 13:09:22
@@ -247,9 +254,18 @@
     }
   }
 
-  global.NubankExchange = {
+  function matchCardPresetId(fees) {
+    const sp = Number(fees?.spreadPct);
+    const iof = Number(fees?.iofPct);
+    const found = CARD_PRESETS.find((p) => Math.abs(p.spreadPct - sp) < 0.001 && Math.abs(p.iofPct - iof) < 0.001);
+    return found ? found.id : 'custom';
+  }
+
+  const ExchangeApi = {
+    CARD_PRESETS,
     DEFAULT_FEES,
     FALLBACK_RATE,
+    matchCardPresetId,
     loadFees,
     saveFees,
     loadCachedRate,
@@ -260,4 +276,7 @@
     formatBRL,
     formatJPY,
   };
+
+  global.CardExchange = ExchangeApi;
+  global.NubankExchange = ExchangeApi;
 })(window);

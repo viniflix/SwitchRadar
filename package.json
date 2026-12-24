@@ -1,7 +1,7 @@
 {
   "name": "switchradar",
   "version": "2.1.0",
-  "description": "SwitchRadar — Comparador Inteligente Switch 2 & 1 (Amazon JP × eShop JP × eShop Brasil × Nuuvem × Eneba) com Calculadora Nubank PTAX e rastreador automático de 12h",
+  "description": "SwitchRadar — Comparador Inteligente Switch 2 & 1 (Amazon JP × eShop JP × eShop Brasil × Nuuvem × Eneba) com Calculadora PTAX para Cartão Internacional e rastreador automático de 12h",
   "scripts": {
     "update-prices": "node scripts/update-prices.mjs",
     "serve": "python -m http.server 8765"
