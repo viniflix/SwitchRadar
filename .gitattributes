@@ -1,0 +1,7 @@
+# Padroniza quebras de linha entre Windows (local) e Ubuntu (GitHub Actions 12h)
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
