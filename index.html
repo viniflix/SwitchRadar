@@ -60,25 +60,23 @@
         <div class="well popover-well">
           <div class="popover-grid">
             <div>
-              <div class="simple-title">CÂMBIO CARTÃO INTERNACIONAL (PTAX • BANCO CENTRAL)</div>
-              <div class="ptax-summary" id="ptax-summary-text">Buscando cotação no Banco Central...</div>
+              <div class="simple-title">CÂMBIO &amp; FORMA DE PAGAMENTO (MOTOR DUPLO AO VIVO)</div>
+              <div class="ptax-summary" id="ptax-summary-text">Buscando PTAX (Banco Central) + Comercial ao vivo...</div>
               <div class="yen-trend-box" id="yen-trend-box"></div>
-              <div style="margin-top:10px;">
-                <label class="mini-field" style="width:100%;">
-                  <span>Perfil do Cartão (ajusta Spread + IOF automaticamente)</span>
-                  <select id="select-card-preset" class="filter-select" style="height:34px;font-size:12.5px;">
-                    <option value="padrao_4">BB / PicPay / Nubank / Inter (Spread 4% + IOF 3,50%)</option>
-                    <option value="spread_zero">Spread Zero — Sicredi / Sicoob / Unicred (0% + IOF 3,50%)</option>
-                    <option value="bancos_trad">Itaú / Bradesco / Santander (Spread 5,5% + IOF 3,50%)</option>
-                    <option value="conta_global">Conta Global — Wise / Nomad / Inter Global (1,1% + IOF 1,10%)</option>
-                    <option value="custom">Personalizado (definir taxas abaixo)</option>
-                  </select>
+              <div class="popover-profile-row" style="margin-top:10px;">
+                <label class="mini-field" style="flex:1;min-width:210px;">
+                  <span>Banco / Conta Global</span>
+                  <select id="select-card-preset" class="filter-select" style="height:34px;font-size:12.5px;"></select>
+                </label>
+                <label class="mini-field" id="wrap-top-brand" style="min-width:140px;">
+                  <span>Bandeira (JPY→USD)</span>
+                  <select id="select-card-brand" class="filter-select" style="height:34px;font-size:12.5px;"></select>
                 </label>
               </div>
-              <div class="popover-inline-row" style="margin-top:10px;">
+              <div class="popover-inline-row" style="margin-top:8px;">
                 <label class="mini-field">
                   <span>Spread (%)</span>
-                  <input type="number" id="input-spread" value="4.0" min="0" max="20" step="0.1" />
+                  <input type="number" id="input-spread" value="4.0" min="0" max="20" step="0.01" />
                 </label>
                 <label class="mini-field">
                   <span>IOF (%)</span>
@@ -86,8 +84,9 @@
                 </label>
                 <button class="button button--brand" id="btn-apply-fees">Aplicar</button>
                 <button class="button" id="btn-reset-fees">Padrão (4%)</button>
-                <button class="button" id="btn-refresh-rate" title="Buscar PTAX agora">↻ Atualizar</button>
+                <button class="button" id="btn-refresh-rate" title="Atualizar PTAX + Câmbio Comercial agora">↻ Atualizar</button>
               </div>
+              <p class="fx-disclaimer-note" id="top-profile-note"></p>
             </div>
 
             <div class="popover-divider-col">
@@ -298,7 +297,7 @@
       <!-- Contador Limpo -->
       <div class="list-counter-bar">
         <span class="meta-right-counter" id="results-counter">EXIBINDO — JOGOS</span>
-        <span class="muted-small" style="margin:0;">💡 Dica: passe o mouse ou clique em um jogo para ver o histórico de preços multi-plataforma e o diagnóstico de compra.</span>
+        <span class="muted-small" style="margin:0;">💡 Preço garantido em Ienes (¥). Valores em <strong>≈ R$</strong> são estimativas ao vivo (±1%) conforme seu banco/bandeira.</span>
       </div>
 
       <!-- Lista Principal de Jogos -->
@@ -434,26 +433,27 @@
         <button type="button" class="nb-game-chip hidden" id="nb-calc-game-chip"></button>
 
         <div class="nb-field">
-          <label for="nb-calc-preset">Perfil do Cartão:</label>
-          <select id="nb-calc-preset">
-            <option value="padrao_4">BB / PicPay / Nubank / Inter (4% + 3,50%)</option>
-            <option value="spread_zero">Spread Zero — Cooperativas (0% + 3,50%)</option>
-            <option value="bancos_trad">Itaú / Bradesco / Santander (5,5% + 3,50%)</option>
-            <option value="conta_global">Conta Global — Wise / Nomad (1,1% + 1,10%)</option>
-            <option value="custom">Personalizado (configurado no topo)</option>
-          </select>
+          <label for="nb-calc-preset">Banco / Conta Global:</label>
+          <select id="nb-calc-preset"></select>
         </div>
 
-        <div class="nb-field">
-          <label for="nb-calc-moeda">Moeda:</label>
-          <select id="nb-calc-moeda">
-            <option value="JPY" selected>Iene Japonês (JPY)</option>
-            <option value="USD">Dólar Americano (USD)</option>
-            <option value="EUR">Euro (EUR)</option>
-            <option value="GBP">Libra Esterlina (GBP)</option>
-            <option value="CAD">Dólar Canadense (CAD)</option>
-            <option value="ARS">Peso Argentino (ARS)</option>
-          </select>
+        <div class="nb-row-2col">
+          <div class="nb-field">
+            <label for="nb-calc-moeda">Moeda:</label>
+            <select id="nb-calc-moeda">
+              <option value="JPY" selected>Iene (JPY)</option>
+              <option value="USD">Dólar (USD)</option>
+              <option value="EUR">Euro (EUR)</option>
+              <option value="GBP">Libra (GBP)</option>
+              <option value="CAD">Dólar CAD</option>
+              <option value="ARS">Peso ARS</option>
+            </select>
+          </div>
+
+          <div class="nb-field" id="wrap-nb-brand">
+            <label for="nb-calc-brand">Bandeira:</label>
+            <select id="nb-calc-brand"></select>
+          </div>
         </div>
 
         <div class="nb-field">
@@ -464,11 +464,13 @@
         <button type="button" class="nb-submit-btn" id="nb-calc-btn">Calcular Câmbio</button>
 
         <div class="nb-result-box hidden" id="nb-calc-result">
-          <div class="nb-res-line"><span>PTAX Oficial (Venda):</span><strong>R$ <span id="nb-cotacao-base">...</span></strong></div>
+          <div class="nb-res-line hidden" id="nb-row-usd-bridge"><span>Dupla conv. (JPY→USD):</span><strong id="nb-usd-bridge">—</strong></div>
+          <div class="nb-res-line"><span id="nb-base-label">PTAX Oficial (Venda):</span><strong>R$ <span id="nb-cotacao-base">...</span></strong></div>
           <div class="nb-res-line"><span>Data Cotação:</span><strong id="nb-data-ptax">...</strong></div>
-          <div class="nb-res-line"><span>Spread do Cartão:</span><strong id="nb-spread-label">4%</strong></div>
+          <div class="nb-res-line"><span>Spread:</span><strong id="nb-spread-label">4%</strong></div>
           <div class="nb-res-line"><span>IOF:</span><strong id="nb-iof-label">3,50%</strong></div>
-          <div class="nb-res-total">Total: ≈ R$ <span id="nb-total">...</span></div>
+          <div class="nb-res-total">Total estimado: ≈ R$ <span id="nb-total">...</span></div>
+          <div class="nb-res-disclaimer">Estimativa ao vivo (±1%); pode variar centavos conforme processamento do banco.</div>
         </div>
 
         <div class="nb-widget-foot">

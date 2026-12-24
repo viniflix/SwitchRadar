@@ -8,8 +8,11 @@
   const STORAGE_KEY_THEME = 'switch_jp_deals_theme_v1';
 
   const {
-    CARD_PRESETS,
+    CARD_BRANDS,
+    PAYMENT_PROFILES,
     DEFAULT_FEES,
+    getProfileById,
+    getBrandInfo,
     matchCardPresetId,
     loadFees,
     saveFees,
@@ -19,6 +22,8 @@
     analyzeYenTrend,
     convertJpyToBrl,
     formatBRL,
+    formatApproxBRL,
+    formatUSD,
     formatJPY,
   } = window.CardExchange;
 
@@ -195,7 +200,7 @@
     const brSaleEndsFmt = brOnSaleLive ? formatShortEndDate(live.brSaleEnds) : '';
     const jpSaleEndsFmt = jpOnSaleLive ? formatShortEndDate(live.jpSaleEnds) : '';
 
-    const conv = convertJpyToBrl(jpy, state.rate.ptax, state.fees);
+    const conv = convertJpyToBrl(jpy, state.rate, state.fees);
     const brl = conv.totalBrl;
     const savingsBrl = brPrice - brl;
     const savingsPct = brPrice > 0 ? (savingsBrl / brPrice) * 100 : 0;
@@ -228,7 +233,7 @@
     const nuuvemPrice = typeof alt.nuuvem === 'number' && alt.nuuvem > 0 ? alt.nuuvem : null;
 
     const dlcsComputed = (game.dlcs || []).map((dlc) => {
-      const dConv = convertJpyToBrl(dlc.priceJpy, state.rate.ptax, state.fees);
+      const dConv = convertJpyToBrl(dlc.priceJpy, state.rate, state.fees);
       const dSav = dlc.priceBr - dConv.totalBrl;
       const dPct = dlc.priceBr > 0 ? (dSav / dlc.priceBr) * 100 : 0;
       return {
@@ -368,14 +373,23 @@
     const trendBox = document.getElementById('yen-trend-box');
 
     const r = state.rate;
-    const per1000 = convertJpyToBrl(1000, r.ptax, state.fees);
+    const per1000 = convertJpyToBrl(1000, r, state.fees);
+    const activeProfile = getProfileById(matchCardPresetId(state.fees));
+    const profileShort = activeProfile ? activeProfile.shortName : `Personalizado (${state.fees.spreadPct}% + ${state.fees.iofPct}%)`;
     dot.className = 'status-dot ' + (r.source === 'live' ? 'live' : r.error ? 'error' : '');
-    lbl.textContent = `¥1.000 ≈ ${formatBRL(per1000.totalBrl)}`;
+    lbl.textContent = `¥1.000 ${formatApproxBRL(per1000.totalBrl)}`;
 
-    const src = r.source === 'live' ? 'Ao vivo (BCB)' : r.source === 'cache' ? 'Cache local' : 'Ref. 23/12';
+    const src = r.source === 'live' ? 'Ao vivo' : r.source === 'cache' ? 'Cache' : 'Ref.';
+    const comBadge = r.commercialSource && r.commercialSource !== 'fallback' ? ` · Comercial (${r.commercialSource}): USD R$ ${r.commercialUsd.toFixed(4).replace('.', ',')} / JPY R$ ${r.commercialJpy.toFixed(4).replace('.', ',')}` : '';
     summary.innerHTML =
-      `PTAX Venda JPY: <strong>R$ ${r.ptax.toFixed(4).replace('.', ',')}</strong> (${r.ptaxDate} • ${src})<br>` +
-      `<span class="muted-small">Spread ${state.fees.spreadPct}% + IOF ${state.fees.iofPct}% → ¥1.000 = <strong>${formatBRL(per1000.totalBrl)}</strong></span>`;
+      `PTAX Venda (BCB · ${src}): USD <strong>R$ ${r.ptaxUsd.toFixed(4).replace('.', ',')}</strong> · JPY <strong>R$ ${r.ptax.toFixed(4).replace('.', ',')}</strong> (${r.ptaxDate})<br>` +
+      `<span class="muted-small">${escapeHtml(profileShort)} → ¥1.000 = <strong>${formatApproxBRL(per1000.totalBrl)}</strong>${comBadge}</span>`;
+
+    const noteEl = document.getElementById('top-profile-note');
+    if (noteEl) {
+      const pNote = activeProfile ? activeProfile.note : `Modo ${state.fees.mode === 'global_jpy_direct' ? 'Câmbio Comercial JPY direto' : 'PTAX USD + Bandeira'} com Spread ${state.fees.spreadPct}% + IOF ${state.fees.iofPct}%.`;
+      noteEl.textContent = `ℹ️ ${pNote} Valores em ≈ R$ são estimativas (±1%); o valor oficial na loja é em ¥ (Ienes).`;
+    }
 
     const trend = analyzeYenTrend(r);
     const deltaSign = trend.deltaPct >= 0 ? '+' : '';
@@ -463,10 +477,10 @@
             <div class="spot-body">
               <div class="spot-title">${escapeHtml(g.title)}</div>
               <div class="spot-prices">
-                <span class="spot-price-now">${formatBRL(g.brl)}</span>
+                <span class="spot-price-now">${formatApproxBRL(g.brl)}</span>
                 <span class="spot-price-old">${formatBRL(g.effectiveBr)}</span>
               </div>
-              <div class="spot-save-line">✓ Economize ${formatBRL(g.savingsBrl)} (${formatJPY(g.effectiveJpy)})</div>
+              <div class="spot-save-line">✓ Economize ${formatApproxBRL(g.savingsBrl)} (${formatJPY(g.effectiveJpy)})</div>
             </div>
           </article>
         `
@@ -483,9 +497,10 @@
       sub.textContent = 'Digite um valor em ¥';
       return;
     }
-    const c = convertJpyToBrl(val, state.rate.ptax, state.fees);
-    out.textContent = formatBRL(c.totalBrl);
-    sub.textContent = `Base ${formatBRL(c.baseBrl)} + Spread ${formatBRL(c.spreadBrl)} + IOF ${formatBRL(c.iofBrl)}`;
+    const c = convertJpyToBrl(val, state.rate, state.fees);
+    out.textContent = formatApproxBRL(c.totalBrl);
+    const bridgeTxt = c.usedDoubleConversion ? `${formatUSD(c.usdAmount)} · ` : '';
+    sub.textContent = `${bridgeTxt}Base ${formatBRL(c.baseBrl)} + Spread ${formatBRL(c.spreadBrl)} + IOF ${formatBRL(c.iofBrl)}`;
   }
 
   async function refreshLiveRate(silent = false) {
@@ -760,13 +775,13 @@
       window.STANDALONE_PASSES.forEach((p) => {
         if (state.user.ownedDlcs[p.id]) {
           dlcCount++;
-          const c = convertJpyToBrl(p.priceJpy, state.rate.ptax, state.fees);
+          const c = convertJpyToBrl(p.priceJpy, state.rate, state.fees);
           spent += c.totalBrl;
           saved += p.priceBr - c.totalBrl;
         }
       });
       pillEl.classList.remove('hidden');
-      pillEl.innerHTML = `<strong>${ownedGames.length} jogos${dlcCount ? ` + ${dlcCount} DLCs` : ''}</strong> • Total: <strong>${formatBRL(spent)}</strong> • Economia: <strong style="color:var(--color-success)">${formatBRL(saved)}</strong>`;
+      pillEl.innerHTML = `<strong>${ownedGames.length} jogos${dlcCount ? ` + ${dlcCount} DLCs` : ''}</strong> • Total: <strong>${formatApproxBRL(spent)}</strong> • Economia: <strong style="color:var(--color-success)">${formatApproxBRL(saved)}</strong>`;
     } else if (state.section === 'wishlist') {
       titleEl.textContent = 'Minha Wishlist (Planejador de Compra)';
       subEl.textContent = 'Simulação na fatura do cartão internacional + auditoria automática contra o histórico de promoções no Brasil.';
@@ -775,7 +790,7 @@
       const totBrl = wish.reduce((s, g) => s + g.brl, 0);
       const totSav = wish.reduce((s, g) => s + g.savingsBrl, 0);
       pillEl.classList.remove('hidden');
-      pillEl.innerHTML = `<strong>${wish.length} jogos</strong> • Fatura Cartão: <strong>${formatJPY(totJpy)} (${formatBRL(totBrl)})</strong> • Economia: <strong style="color:var(--color-success)">${formatBRL(totSav)}</strong>`;
+      pillEl.innerHTML = `<strong>${wish.length} jogos</strong> • Fatura Cartão: <strong>${formatJPY(totJpy)} (${formatApproxBRL(totBrl)})</strong> • Economia: <strong style="color:var(--color-success)">${formatApproxBRL(totSav)}</strong>`;
 
       const risky = wish.filter((g) => g.verdict.code !== 'buy_jp');
       if (risky.length > 0) {
@@ -832,7 +847,7 @@
         const dlcLineHtml = g.dlcsComputed.length
           ? `<div class="row-dlc-line">
               <span>🎁 <strong>${g.dlcsComputed.length === 1 ? '1 DLC/Upgrade' : `${g.dlcsComputed.length} DLCs/Upgrades`}:</strong>
-                ${g.dlcsComputed.map((d) => `${escapeHtml(d.title)} (${formatBRL(d.brl)}${d.isOwned ? ' ✓' : ''})`).join(' • ')}
+                ${g.dlcsComputed.map((d) => `${escapeHtml(d.title)} (${formatApproxBRL(d.brl)}${d.isOwned ? ' ✓' : ''})`).join(' • ')}
               </span>
               <a class="row-dlc-amazon js-stop-prop" href="${g.dlcsComputed[0].amazonUrl}" target="_blank" rel="noopener noreferrer">Amazon JP &#8599;&#xFE0E;</a>
             </div>`
@@ -901,9 +916,9 @@
                 ${renderDiscountBadge(g.savingsPct, g.savingsBrl)}
               </div>
 
-              <div class="row-price-main" title="Total estimado no cartão internacional (PTAX + Spread + IOF)">
+              <div class="row-price-main" title="Estimativa no perfil selecionado (${escapeHtml(g.conv.baseRateLabel)} + Spread ${state.fees.spreadPct}% + IOF ${state.fees.iofPct}%). Preço oficial na loja: ${formatJPY(g.effectiveJpy)}.">
                 ${FLAG_JP}
-                <span class="row-brl-big">${formatBRL(g.brl)}</span>
+                <span class="row-brl-big">${formatApproxBRL(g.brl)}</span>
               </div>
 
               <div class="row-price-sub">
@@ -951,7 +966,7 @@
 
   function renderStandalonePassesList(container) {
     container.innerHTML = window.STANDALONE_PASSES.map((p) => {
-      const conv = convertJpyToBrl(p.priceJpy, state.rate.ptax, state.fees);
+      const conv = convertJpyToBrl(p.priceJpy, state.rate, state.fees);
       const savBrl = p.priceBr - conv.totalBrl;
       const savPct = p.priceBr > 0 ? (savBrl / p.priceBr) * 100 : 0;
       const isOwned = !!state.user.ownedDlcs[p.id];
@@ -984,7 +999,7 @@
             </div>
             <div class="row-price-main">
               ${FLAG_JP}
-              <span class="row-brl-big">${formatBRL(conv.totalBrl)}</span>
+              <span class="row-brl-big">${formatApproxBRL(conv.totalBrl)}</span>
             </div>
             <div class="row-price-sub">
               <span>${formatJPY(p.priceJpy)}</span>
@@ -1007,7 +1022,7 @@
     const jpSeries = game.history.map((h) => ({
       date: h.date,
       ts: new Date(h.date + 'T00:00:00').getTime(),
-      val: isBrl ? convertJpyToBrl(h.jpy, state.rate.ptax, state.fees).totalBrl : h.jpy,
+      val: isBrl ? convertJpyToBrl(h.jpy, state.rate, state.fees).totalBrl : h.jpy,
       jpy: h.jpy,
       note: h.note,
       platform: 'Amazon JP (Cartão)',
@@ -1144,7 +1159,7 @@
 
     const sw1 = computeGame(sw1Raw);
     const sw2 = computeGame(sw2Raw);
-    const upgBrl = convertJpyToBrl(combo.upgradeJpy, state.rate.ptax, state.fees).totalBrl;
+    const upgBrl = convertJpyToBrl(combo.upgradeJpy, state.rate, state.fees).totalBrl;
     const comboJpy = sw1.effectiveJpy + combo.upgradeJpy;
     const comboBrl = sw1.brl + upgBrl;
     const diff = sw2.brl - comboBrl;
@@ -1162,6 +1177,73 @@
           Switch 1 na Amazon JP (${formatBRL(sw1.brl)}) + Upgrade Pass (${formatBRL(upgBrl)}) = <strong>${formatJPY(comboJpy)} (${formatBRL(comboBrl)})</strong> — ${diff > 0 ? `<strong>${formatBRL(diff)} mais barato</strong>` : 'similar'} que a Switch 2 Edition direto (${formatBRL(sw2.brl)})!${nsoExtra}
         </div>
       </aside>
+    `;
+  }
+
+  function buildPaymentCompareCard(g) {
+    const activeId = matchCardPresetId(state.fees);
+    const compareIds = ['revolut_jpy', 'spread_zero', 'wise_jpy', 'picpay_global', 'bb_nubank', 'picpay_card'];
+    if (activeId !== 'custom' && !compareIds.includes(activeId)) {
+      compareIds.push(activeId);
+    }
+
+    const rows = compareIds
+      .map((id) => {
+        const p = getProfileById(id);
+        if (!p) return null;
+        const c = convertJpyToBrl(g.effectiveJpy, state.rate, {
+          profileId: p.id,
+          mode: p.mode,
+          brand: p.defaultBrand === 'direct' ? 'mastercard' : p.defaultBrand,
+          spreadPct: p.spreadPct,
+          iofPct: p.iofPct,
+        });
+        return {
+          id: p.id,
+          name: p.shortName,
+          sub: p.mode === 'global_jpy_direct' ? 'Comercial JPY (sem dólar)' : p.mode === 'global_usd_commercial' ? 'Comercial USD + bandeira' : 'PTAX USD + bandeira',
+          brl: c.totalBrl,
+          isActive: p.id === activeId,
+        };
+      })
+      .filter(Boolean)
+      .sort((a, b) => a.brl - b.brl);
+
+    const bestBrl = rows.length ? rows[0].brl : g.brl;
+    const maxExtraSave = g.brl - bestBrl;
+
+    return `
+      <div class="well detail-well">
+        <div class="simple-title">💡 ECONOMIA POR FORMA DE PAGAMENTO</div>
+        <div class="muted-small" style="margin-top:3px;">
+          ${maxExtraSave > 1.5 ? `Trocar para <strong>${escapeHtml(rows[0].name)}</strong> economiza até <strong style="color:var(--color-success)">${formatApproxBRL(maxExtraSave)}</strong> extras neste jogo!` : 'Você já está usando uma das formas de pagamento mais baratas!'}
+        </div>
+        <div class="payment-compare-list">
+          ${rows
+            .map((r, idx) => {
+              const diffVsActive = g.brl - r.brl;
+              return `
+                <div class="payment-compare-row ${r.isActive ? 'is-active' : idx === 0 ? 'is-best' : ''}">
+                  <div class="pc-left">
+                    <span class="pc-name">${escapeHtml(r.name)}</span>
+                    <span class="pc-sub">${escapeHtml(r.sub)}</span>
+                  </div>
+                  <div class="pc-right">
+                    <div style="text-align:right;">
+                      <div class="pc-price">${formatApproxBRL(r.brl)}</div>
+                      ${!r.isActive && diffVsActive > 0.5 ? `<div class="pc-save">-${formatBRL(diffVsActive)}</div>` : ''}
+                    </div>
+                    ${r.isActive ? '<span class="pc-active-tag">Ativo</span>' : `<button type="button" class="pc-use-btn js-use-payment-profile" data-profile-id="${r.id}">Usar</button>`}
+                  </div>
+                </div>
+              `;
+            })
+            .join('')}
+        </div>
+        <div class="dcc-tip-box">
+          <strong>⚠️ Atenção no checkout da Amazon JP:</strong> escolha sempre pagar em <strong>Ienes (JPY)</strong>. Nunca aceite a conversão automática para Reais (BRL/DCC) da Amazon — ela costuma sair 4% a 6% mais cara!
+        </div>
+      </div>
     `;
   }
 
@@ -1190,7 +1272,8 @@
           ? `🎉 -${g.discountAmazonPct}% na Amazon JP • ${formatJPY(g.effectiveJpy)}`
           : `Digital JP • ${formatJPY(g.effectiveJpy)}`,
         price: g.brl,
-        oldPrice: g.listPriceJpy && g.listPriceJpy > g.effectiveJpy ? convertJpyToBrl(g.listPriceJpy, state.rate.ptax, state.fees).totalBrl : null,
+        isApprox: true,
+        oldPrice: g.listPriceJpy && g.listPriceJpy > g.effectiveJpy ? convertJpyToBrl(g.listPriceJpy, state.rate, state.fees).totalBrl : null,
         actionHtml: g.isAmazonDirect
           ? `<a class="button button--brand button--sm" href="${urls.amazonJp}" target="_blank" rel="noopener noreferrer">Amazon JP &#8599;&#xFE0E;</a>`
           : `<a class="button button--brand button--sm" href="${urls.eshopJp}" target="_blank" rel="noopener noreferrer">eShop JP &#8599;&#xFE0E;</a>`,
@@ -1242,7 +1325,7 @@
           <td class="muted-small" style="margin:0;">${escapeHtml(r.detail)}</td>
           <td class="col-right">
             ${r.price != null
-              ? `<div class="price-cell-stack">${r.oldPrice ? `<del>${formatBRL(r.oldPrice)}</del>` : ''}<strong>${formatBRL(r.price)}</strong></div>`
+              ? `<div class="price-cell-stack">${r.oldPrice ? `<del>${r.isApprox ? formatApproxBRL(r.oldPrice) : formatBRL(r.oldPrice)}</del>` : ''}<strong>${r.isApprox ? formatApproxBRL(r.price) : formatBRL(r.price)}</strong></div>`
               : `<span class="muted-small" style="margin:0;">Conferir</span>`}
           </td>
           <td class="col-right">${r.actionHtml}</td>
@@ -1270,7 +1353,7 @@
                   <tr>
                     <td><strong>${escapeHtml(d.title)}</strong><div class="muted-small">${escapeHtml(d.note)}</div></td>
                     <td><span class="discount discount--info">${escapeHtml(d.type)}</span></td>
-                    <td class="col-right"><div class="price-cell-stack"><span style="font-size:11px;color:var(--color-text-light);">${formatJPY(d.priceJpy)}</span><strong>${formatBRL(d.brl)}</strong></div></td>
+                    <td class="col-right"><div class="price-cell-stack"><span style="font-size:11px;color:var(--color-text-light);">${formatJPY(d.priceJpy)}</span><strong>${formatApproxBRL(d.brl)}</strong></div></td>
                     <td class="col-right">${formatBRL(d.priceBr)}</td>
                     <td class="col-right">
                       <div style="display:inline-flex;gap:6px;">
@@ -1290,13 +1373,13 @@
     const historyRowsHtml = [...g.history]
       .reverse()
       .map((h) => {
-        const brl = convertJpyToBrl(h.jpy, state.rate.ptax, state.fees).totalBrl;
+        const brl = convertJpyToBrl(h.jpy, state.rate, state.fees).totalBrl;
         return `
           <div class="history-list-row">
             <span class="muted-small" style="margin:0;">${h.date.split('-').reverse().join('/')} · ${escapeHtml(h.note)}</span>
             <span style="display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;">
               <strong>${formatJPY(h.jpy)}</strong>
-              <span class="muted-small" style="margin:0;">(${formatBRL(brl)})</span>
+              <span class="muted-small" style="margin:0;">(${formatApproxBRL(brl)})</span>
               ${h.isCustom ? `<button class="history-del-btn js-delete-history" data-game-id="${g.id}" data-hist-id="${h.id}" title="Remover">✕</button>` : ''}
             </span>
           </div>
@@ -1327,7 +1410,7 @@
             </div>
 
             <div class="hero-actions">
-              <a class="button button--brand" href="${g.isAmazonDirect ? urls.amazonJp : urls.eshopJp}" target="_blank" rel="noopener noreferrer">🛒 ${g.isAmazonDirect ? 'Comprar na Amazon JP' : 'Ver na eShop JP'} (${formatBRL(g.brl)}) &#8599;&#xFE0E;</a>
+              <a class="button button--brand" href="${g.isAmazonDirect ? urls.amazonJp : urls.eshopJp}" target="_blank" rel="noopener noreferrer">🛒 ${g.isAmazonDirect ? 'Comprar na Amazon JP' : 'Ver na eShop JP'} (${formatApproxBRL(g.brl)}) &#8599;&#xFE0E;</a>
               ${g.brOnSaleLive ? `<a class="button" style="border-color:var(--color-info);color:var(--color-info);" href="${urls.eshopBr}" target="_blank" rel="noopener noreferrer">🇧🇷 Promo BR (${formatBRL(g.effectiveBr)}) &#8599;&#xFE0E;</a>` : ''}
               <button class="button js-toggle-owned ${g.isOwned ? 'button--owned' : ''}" data-game-id="${g.id}">${g.isOwned ? '✓ Já Comprado' : '○ Marcar Comprado'}</button>
               <button class="button js-toggle-wish ${g.isWish ? 'button--wishlist-active' : ''}" data-game-id="${g.id}">${g.isWish ? '♥ Na Wishlist' : '♡ Wishlist'}</button>
@@ -1439,18 +1522,22 @@
           ${dlcsBlockHtml}
         </div>
 
-        <!-- Coluna Direita Lateral (Resumo Financeiro Cartão + Ficha + Notas) -->
+        <!-- Coluna Direita Lateral (Resumo Financeiro Cartão + Economia por Pagamento + Ficha + Notas) -->
         <aside class="detail-side-col">
           <div class="well detail-well">
-            <div class="simple-title">💳 SIMULAÇÃO NA FATURA DO CARTÃO</div>
+            <div class="simple-title">💳 SIMULAÇÃO NA FATURA (${escapeHtml((getProfileById(matchCardPresetId(state.fees))?.shortName || 'Personalizado').toUpperCase())})</div>
             <div class="nubank-stack">
               <div class="nb-row"><span>${g.isAmazonDirect ? 'Preço Amazon JP' : 'Preço eShop JP'}</span><strong>${formatJPY(g.effectiveJpy)}</strong></div>
-              <div class="nb-row"><span>PTAX Base (${state.rate.ptax.toFixed(4).replace('.', ',')})</span><strong>${formatBRL(g.conv.baseBrl)}</strong></div>
-              <div class="nb-row"><span>Spread (${state.fees.spreadPct}%)</span><strong>+${formatBRL(g.conv.spreadBrl)}</strong></div>
-              <div class="nb-row"><span>IOF (${state.fees.iofPct}%)</span><strong>+${formatBRL(g.conv.iofBrl)}</strong></div>
-              <div class="nb-row nb-row--total"><span>Total Estimado</span><span>${formatBRL(g.brl)}</span></div>
+              ${g.conv.usedDoubleConversion ? `<div class="nb-row"><span>Dupla conv. ${escapeHtml(g.conv.brandLabel)}</span><strong>${formatUSD(g.conv.usdAmount)}</strong></div>` : `<div class="nb-row"><span>Conversão direta JPY</span><strong>Sem dólar ✓</strong></div>`}
+              <div class="nb-row"><span>${escapeHtml(g.conv.baseRateLabel)}</span><strong>${formatBRL(g.conv.baseBrl)}</strong></div>
+              <div class="nb-row"><span>Spread (${String(state.fees.spreadPct).replace('.', ',')}%)</span><strong>+${formatBRL(g.conv.spreadBrl)}</strong></div>
+              <div class="nb-row"><span>IOF (${state.fees.iofPct.toFixed(2).replace('.', ',')}%)</span><strong>+${formatBRL(g.conv.iofBrl)}</strong></div>
+              <div class="nb-row nb-row--total"><span>Total Estimado</span><span>${formatApproxBRL(g.brl)}</span></div>
             </div>
+            <p class="fx-disclaimer-note">Valor garantido na loja em Ienes (${formatJPY(g.effectiveJpy)}). Estimativa em R$ (±1%) sujeita à data de processamento.</p>
           </div>
+
+          ${buildPaymentCompareCard(g)}
 
           <div class="well detail-well">
             <div class="simple-title">ℹ️ INFORMAÇÕES &amp; AJUSTES BR</div>
@@ -1604,7 +1691,7 @@
       { label: 'Nota da Oferta', fn: (g) => `<strong>${g.insights.dealScore}/100</strong>` },
       { label: 'Veredito', fn: (g) => `<span class="verdict-pill ${g.verdict.cls}">${escapeHtml(g.verdict.label)}</span>` },
       { label: 'Amazon JP (¥)', fn: (g) => `<strong>${formatJPY(g.effectiveJpy)}</strong>` },
-      { label: 'Cartão Internacional (R$)', fn: (g) => `<strong style="font-size:15px;">${formatBRL(g.brl)}</strong>` },
+      { label: 'Cartão Internacional (R$)', fn: (g) => `<strong style="font-size:15px;">${formatApproxBRL(g.brl)}</strong>` },
       { label: 'eShop BR (Cheio)', fn: (g) => formatBRL(g.effectiveBr) },
       { label: 'Menor Promo BR', fn: (g) => `<strong>${formatBRL(g.brLowest)}</strong> <small class="muted-small">(${saleFreqLabel(g.saleFreq)})</small>` },
       { label: 'Economia vs BR', fn: (g) => renderDiscountBadge(g.savingsPct, g.savingsBrl) + ` <small>(${formatBRL(g.savingsBrl)})</small>` },
@@ -1789,31 +1876,7 @@
 
     document.getElementById('btn-theme-toggle').addEventListener('click', toggleTheme);
 
-    // Câmbio & Perfis de Cartão Internacional
-    function syncCardPresetUI() {
-      const presetId = matchCardPresetId(state.fees);
-      const topPreset = document.getElementById('select-card-preset');
-      const widPreset = document.getElementById('nb-calc-preset');
-      if (topPreset) topPreset.value = presetId;
-      if (widPreset) widPreset.value = presetId;
-      document.getElementById('input-spread').value = state.fees.spreadPct;
-      document.getElementById('input-iof').value = state.fees.iofPct;
-      const spreadLbl = document.getElementById('nb-spread-label');
-      const iofLbl = document.getElementById('nb-iof-label');
-      if (spreadLbl) spreadLbl.textContent = `${String(state.fees.spreadPct).replace('.', ',')}%`;
-      if (iofLbl) iofLbl.textContent = `${state.fees.iofPct.toFixed(2).replace('.', ',')}%`;
-    }
-
-    function applyCardPresetById(presetId, triggerToast = true) {
-      const preset = CARD_PRESETS.find((p) => p.id === presetId);
-      if (!preset) return;
-      state.fees = { spreadPct: preset.spreadPct, iofPct: preset.iofPct };
-      saveFees(state.fees);
-      syncCardPresetUI();
-      renderApp();
-      if (triggerToast) showToast(`Perfil aplicado: Spread ${preset.spreadPct}% + IOF ${preset.iofPct.toFixed(2).replace('.', ',')}%`);
-    }
-
+    // Câmbio & Perfis de Cartão Internacional / Contas Globais
     syncCardPresetUI();
     document.getElementById('quick-jpy').addEventListener('input', updateQuickCalc);
     document.getElementById('btn-refresh-rate').addEventListener('click', () => refreshLiveRate(false));
@@ -1825,11 +1888,28 @@
       });
     }
 
+    const topBrandEl = document.getElementById('select-card-brand');
+    if (topBrandEl) {
+      topBrandEl.addEventListener('change', (e) => {
+        state.fees = { ...state.fees, brand: e.target.value };
+        saveFees(state.fees);
+        syncCardPresetUI();
+        renderApp();
+        showToast(`Bandeira atualizada: ${getBrandInfo(e.target.value).label}`);
+      });
+    }
+
     document.getElementById('btn-apply-fees').addEventListener('click', () => {
       const sp = parseFloat(document.getElementById('input-spread').value);
       const iof = parseFloat(document.getElementById('input-iof').value);
       if (isNaN(sp) || isNaN(iof) || sp < 0 || iof < 0) return;
-      state.fees = { spreadPct: sp, iofPct: iof };
+      state.fees = {
+        ...state.fees,
+        profileId: 'custom',
+        spreadPct: sp,
+        iofPct: iof,
+      };
+      state.fees.profileId = matchCardPresetId(state.fees);
       saveFees(state.fees);
       syncCardPresetUI();
       renderApp();
@@ -1841,7 +1921,7 @@
       saveFees(state.fees);
       syncCardPresetUI();
       renderApp();
-      showToast('Restaurado para taxa padrão (Spread 4% + IOF 3,50%).');
+      showToast('Restaurado para Cartão Padrão (4% + 3,50% IOF · Mastercard).');
     });
 
     // Adicionar jogo customizado
@@ -1963,6 +2043,13 @@
     // Delegação global
     document.addEventListener('click', (e) => {
       if (e.target.closest('.js-stop-prop')) return;
+
+      const usePayProfile = e.target.closest('.js-use-payment-profile');
+      if (usePayProfile) {
+        e.stopPropagation();
+        applyCardPresetById(usePayProfile.dataset.profileId, true);
+        return;
+      }
 
       const pulseSales = e.target.closest('.js-pulse-sales');
       if (pulseSales) {
@@ -2106,7 +2193,88 @@
     bindNbCalcWidget();
   }
 
-  // ---------- Widget Flutuante: Calculadora Câmbio Nubank (PTAX Diária — 6 moedas) ----------
+  // ---------- Helpers de Perfis de Pagamento & Bandeiras (escopo do módulo) ----------
+  function populatePaymentSelects() {
+    const groups = new Map();
+    for (const p of PAYMENT_PROFILES) {
+      if (!groups.has(p.group)) groups.set(p.group, []);
+      groups.get(p.group).push(p);
+    }
+    let profileHtml = '';
+    for (const [grpLabel, list] of groups.entries()) {
+      profileHtml += `<optgroup label="${escapeHtml(grpLabel)}">`;
+      for (const p of list) {
+        profileHtml += `<option value="${p.id}">${escapeHtml(p.name)}</option>`;
+      }
+      profileHtml += `</optgroup>`;
+    }
+    profileHtml += `<option value="custom">Personalizado (definir Spread/IOF manuais)</option>`;
+
+    const brandHtml = CARD_BRANDS.map((b) => `<option value="${b.id}">${escapeHtml(b.label)}</option>`).join('');
+
+    ['select-card-preset', 'nb-calc-preset'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = profileHtml;
+    });
+    ['select-card-brand', 'nb-calc-brand'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = brandHtml;
+    });
+  }
+
+  function syncCardPresetUI() {
+    const presetId = matchCardPresetId(state.fees);
+    const isDirectJpy = state.fees.mode === 'global_jpy_direct';
+    const topPreset = document.getElementById('select-card-preset');
+    const widPreset = document.getElementById('nb-calc-preset');
+    const topBrand = document.getElementById('select-card-brand');
+    const widBrand = document.getElementById('nb-calc-brand');
+    const wrapTopBrand = document.getElementById('wrap-top-brand');
+    const wrapNbBrand = document.getElementById('wrap-nb-brand');
+
+    if (topPreset) topPreset.value = presetId;
+    if (widPreset) widPreset.value = presetId;
+    if (topBrand) {
+      topBrand.value = state.fees.brand || 'mastercard';
+      topBrand.disabled = isDirectJpy;
+    }
+    if (widBrand) {
+      widBrand.value = state.fees.brand || 'mastercard';
+      widBrand.disabled = isDirectJpy;
+    }
+    if (wrapTopBrand) wrapTopBrand.classList.toggle('is-disabled', isDirectJpy);
+    if (wrapNbBrand) wrapNbBrand.classList.toggle('is-disabled', isDirectJpy);
+
+    const inSp = document.getElementById('input-spread');
+    const inIof = document.getElementById('input-iof');
+    if (inSp) inSp.value = state.fees.spreadPct;
+    if (inIof) inIof.value = state.fees.iofPct;
+
+    const spreadLbl = document.getElementById('nb-spread-label');
+    const iofLbl = document.getElementById('nb-iof-label');
+    if (spreadLbl) spreadLbl.textContent = `${String(state.fees.spreadPct).replace('.', ',')}%`;
+    if (iofLbl) iofLbl.textContent = `${state.fees.iofPct.toFixed(2).replace('.', ',')}%`;
+  }
+
+  function applyCardPresetById(presetId, triggerToast = true) {
+    const preset = getProfileById(presetId);
+    if (!preset) return;
+    state.fees = {
+      profileId: preset.id,
+      mode: preset.mode,
+      brand: preset.defaultBrand === 'direct' ? (state.fees.brand || 'mastercard') : preset.defaultBrand,
+      spreadPct: preset.spreadPct,
+      iofPct: preset.iofPct,
+    };
+    saveFees(state.fees);
+    syncCardPresetUI();
+    renderApp();
+    if (triggerToast) {
+      showToast(`Forma de pagamento: ${preset.shortName} (IOF ${preset.iofPct.toFixed(2).replace('.', ',')}%)`);
+    }
+  }
+
+  // ---------- Widget Flutuante: Calculadora de Câmbio (PTAX + Comercial — 6 moedas) ----------
   function updateNbCalcGameChip(allGames) {
     const chip = document.getElementById('nb-calc-game-chip');
     if (!chip) return;
@@ -2135,12 +2303,7 @@
     if (menuPop) menuPop.classList.add('hidden');
     widget.classList.remove('hidden');
     fab.setAttribute('aria-expanded', 'true');
-    const spreadLbl = document.getElementById('nb-spread-label');
-    const iofLbl = document.getElementById('nb-iof-label');
-    if (spreadLbl) spreadLbl.textContent = `${String(state.fees.spreadPct).replace('.', ',')}%`;
-    if (iofLbl) iofLbl.textContent = `${state.fees.iofPct.toFixed(2).replace('.', ',')}%`;
-    const widPreset = document.getElementById('nb-calc-preset');
-    if (widPreset) widPreset.value = matchCardPresetId(state.fees);
+    syncCardPresetUI();
     const input = document.getElementById('nb-calc-valor');
     if (input) setTimeout(() => input.focus(), 60);
   }
@@ -2165,6 +2328,9 @@
     const selectMoeda = document.getElementById('nb-calc-moeda');
     const btn = document.getElementById('nb-calc-btn');
     const box = document.getElementById('nb-calc-result');
+    const rowBridge = document.getElementById('nb-row-usd-bridge');
+    const spanBridge = document.getElementById('nb-usd-bridge');
+    const baseLabel = document.getElementById('nb-base-label');
     const spanCotacao = document.getElementById('nb-cotacao-base');
     const spanData = document.getElementById('nb-data-ptax');
     const spanTotal = document.getElementById('nb-total');
@@ -2193,26 +2359,52 @@
     spanTotal.textContent = '...';
 
     try {
-      const live = await fetchLatestCurrencyPTAX(moeda);
-      const calculoBase = valor * live.ptax;
-      const totalComTaxas = calculoBase * spreadMult * iofMult;
-
-      spanData.textContent = live.ptaxDate;
-      spanCotacao.textContent = live.ptax.toFixed(4).replace('.', ',');
-      spanTotal.textContent = totalComTaxas.toFixed(2).replace('.', ',');
+      if (moeda === 'JPY') {
+        // Motor Duplo completo para Ienes (PTAX USD + Bandeira ou Câmbio Comercial JPY/USD)
+        state.rate = await fetchLivePTAX();
+        const conv = convertJpyToBrl(valor, state.rate, state.fees);
+        if (rowBridge && spanBridge) {
+          if (conv.usedDoubleConversion) {
+            rowBridge.classList.remove('hidden');
+            spanBridge.textContent = `${formatUSD(conv.usdAmount)} (${conv.brandLabel})`;
+          } else {
+            rowBridge.classList.add('hidden');
+          }
+        }
+        if (baseLabel) {
+          baseLabel.textContent =
+            conv.mode === 'global_jpy_direct'
+              ? 'Comercial JPY (ao vivo):'
+              : conv.mode === 'global_usd_commercial'
+              ? 'Comercial USD (ao vivo):'
+              : 'PTAX Oficial USD (Venda):';
+        }
+        spanCotacao.textContent = conv.ptax.toFixed(4).replace('.', ',');
+        spanData.textContent =
+          conv.mode === 'card_usd_ptax' ? state.rate.ptaxDate : (state.rate.commercialDate || state.rate.ptaxDate);
+        spanTotal.textContent = conv.totalBrl.toFixed(2).replace('.', ',');
+      } else {
+        // Outras moedas (USD, EUR, GBP, CAD, ARS): busca PTAX oficial do Banco Central do dia
+        if (rowBridge) rowBridge.classList.add('hidden');
+        if (baseLabel) baseLabel.textContent = `PTAX Oficial ${moeda} (Venda):`;
+        const live = await fetchLatestCurrencyPTAX(moeda);
+        const totalComTaxas = valor * live.ptax * spreadMult * iofMult;
+        spanData.textContent = live.ptaxDate;
+        spanCotacao.textContent = live.ptax.toFixed(4).replace('.', ',');
+        spanTotal.textContent = totalComTaxas.toFixed(2).replace('.', ',');
+      }
     } catch (err) {
-      // Fallback imediato caso JPY já esteja em cache e Bacen oscile
-      if (moeda === 'JPY' && state.rate && state.rate.ptax) {
-        const totalFallback = valor * state.rate.ptax * spreadMult * iofMult;
+      if (moeda === 'JPY' && state.rate) {
+        const conv = convertJpyToBrl(valor, state.rate, state.fees);
         spanData.textContent = `${state.rate.ptaxDate} (cache)`;
-        spanCotacao.textContent = state.rate.ptax.toFixed(4).replace('.', ',');
-        spanTotal.textContent = totalFallback.toFixed(2).replace('.', ',');
+        spanCotacao.textContent = conv.ptax.toFixed(4).replace('.', ',');
+        spanTotal.textContent = conv.totalBrl.toFixed(2).replace('.', ',');
       } else {
         spanCotacao.textContent = 'Erro de conexão';
         spanData.textContent = 'Tente novamente';
         spanTotal.textContent = 'Erro';
       }
-      console.error('[SwitchRadar PTAX Widget]', err);
+      console.error('[SwitchRadar FX Widget]', err);
     } finally {
       btn.textContent = 'Calcular Câmbio';
       btn.disabled = false;
@@ -2227,6 +2419,7 @@
     const inputValor = document.getElementById('nb-calc-valor');
     const selectMoeda = document.getElementById('nb-calc-moeda');
     const selectPreset = document.getElementById('nb-calc-preset');
+    const selectBrand = document.getElementById('nb-calc-brand');
     const gameChip = document.getElementById('nb-calc-game-chip');
 
     if (fab) fab.addEventListener('click', toggleNbCalcWidget);
@@ -2236,20 +2429,19 @@
 
     if (selectPreset) {
       selectPreset.addEventListener('change', (e) => {
-        const preset = CARD_PRESETS.find((p) => p.id === e.target.value);
-        if (!preset) return;
-        state.fees = { spreadPct: preset.spreadPct, iofPct: preset.iofPct };
+        if (e.target.value === 'custom') return;
+        applyCardPresetById(e.target.value, true);
+        if (inputValor && parseFloat(inputValor.value) > 0) runNbCalcQuery();
+      });
+    }
+
+    if (selectBrand) {
+      selectBrand.addEventListener('change', (e) => {
+        state.fees = { ...state.fees, brand: e.target.value };
         saveFees(state.fees);
-        const topPreset = document.getElementById('select-card-preset');
-        if (topPreset) topPreset.value = preset.id;
-        document.getElementById('input-spread').value = preset.spreadPct;
-        document.getElementById('input-iof').value = preset.iofPct;
-        const spreadLbl = document.getElementById('nb-spread-label');
-        const iofLbl = document.getElementById('nb-iof-label');
-        if (spreadLbl) spreadLbl.textContent = `${String(preset.spreadPct).replace('.', ',')}%`;
-        if (iofLbl) iofLbl.textContent = `${preset.iofPct.toFixed(2).replace('.', ',')}%`;
+        syncCardPresetUI();
         renderApp();
-        showToast(`Cartão atualizado: Spread ${preset.spreadPct}% + IOF ${preset.iofPct.toFixed(2).replace('.', ',')}%`);
+        showToast(`Bandeira: ${getBrandInfo(e.target.value).label}`);
         if (inputValor && parseFloat(inputValor.value) > 0) runNbCalcQuery();
       });
     }
@@ -2293,6 +2485,7 @@
 
   function init() {
     initTheme();
+    populatePaymentSelects();
     populateFilterOptions();
     bindEvents();
     renderApp();
