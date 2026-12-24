@@ -1354,7 +1354,14 @@
     const maxV = Math.max(...allVals) * 1.1;
     const vSpan = Math.max(maxV - minV, 1);
 
-    const W = 620, H = 225, padL = 76, padR = 18, padT = 18, padB = 30;
+    const isNarrow = window.innerWidth <= 640;
+    const W = isNarrow ? 360 : 620;
+    const H = isNarrow ? 205 : 225;
+    const padL = isNarrow ? 64 : 76;
+    const padR = isNarrow ? 12 : 18;
+    const padT = 16;
+    const padB = 28;
+    const axisFont = isNarrow ? 10.5 : 10.5;
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
 
@@ -1367,21 +1374,22 @@
       const frac = i / 3;
       const y = padT + frac * plotH;
       const v = maxV - frac * vSpan;
-      const lbl = isBrl ? formatBRL(v) : formatJPY(v);
+      const lbl = isBrl ? (isNarrow ? `R$ ${Math.round(v)}` : formatBRL(v)) : formatJPY(v);
       grid += `
         <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="var(--border-strong)" stroke-opacity="0.55" stroke-dasharray="3 4" stroke-width="1" />
-        <text x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--text-tertiary)" font-size="10.5">${escapeHtml(lbl)}</text>
+        <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--text-tertiary)" font-size="${axisFont}">${escapeHtml(lbl)}</text>
       `;
     }
 
     // Eixo X (4 datas distribuídas)
     let xAxis = '';
-    for (let i = 0; i <= 3; i++) {
-      const ts = minTs + (i / 3) * tsSpan;
+    const xTicks = isNarrow ? 2 : 3;
+    for (let i = 0; i <= xTicks; i++) {
+      const ts = minTs + (i / xTicks) * tsSpan;
       const d = new Date(ts);
       const lbl = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getFullYear()).slice(2)}`;
       const x = toX(ts);
-      xAxis += `<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="${i === 0 ? 'start' : i === 3 ? 'end' : 'middle'}" fill="var(--color-text-light)" font-size="10.5">${lbl}</text>`;
+      xAxis += `<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="${i === 0 ? 'start' : i === xTicks ? 'end' : 'middle'}" fill="var(--text-tertiary)" font-size="${axisFont}">${lbl}</text>`;
     }
 
     // Linha eShop Brasil (stepped / promo cycles em azul-turquesa #4fc8c0)
@@ -1571,9 +1579,9 @@
     if (resolvedTab === 'amazon_jp') {
       bodyHtml = `
         <div class="buy-guide-meta-strip">
-          <span>${icon('clock', { size: 13 })} Chave enviada por e-mail em <strong>até 2 horas</strong></span>
+          <span>${icon('clock', { size: 13 })}<span>Chave por e-mail em <strong>até 2 horas</strong></span></span>
           <span class="meta-sep">·</span>
-          <span>${icon('credit-card', { size: 13 })} Cartão BR ou conta global (pague em <strong>JPY</strong>)</span>
+          <span>${icon('credit-card', { size: 13 })}<span>Cartão BR ou conta global (pague em <strong>JPY</strong>)</span></span>
         </div>
         <ol class="buy-guide-steps">
           <li><strong>Conta na Amazon JP:</strong> crie ou acesse sua conta em <code>amazon.co.jp</code> e cadastre um <strong>endereço japonês aleatório</strong> (ex.: CEP de Tóquio <code>100-0001</code>). Não precisa de VPN nem documento japonês.</li>
@@ -1651,28 +1659,38 @@
       `;
     }
 
+    const isMobile = window.innerWidth <= 720;
+    const openByDefault = !isMobile || Boolean(state.buyGuideTab);
+
     return `
       <div class="well detail-well" id="buy-guide-section">
-        <div class="buy-guide-head">
-          <div class="simple-title">${icon('book-open', { size: 13 })} Como comprar passo a passo</div>
-          <span class="buy-guide-best-hint">Melhor hoje: <strong>${escapeHtml(g.bestOverall.label)}</strong> (${g.bestOverall.isApprox ? formatApproxBRL(g.bestOverall.brl) : formatBRL(g.bestOverall.brl)})</span>
-        </div>
-        <div class="buy-guide-tabs" role="tablist" aria-label="Escolher guia por loja">
-          ${tabs
-            .map(
-              (t) => `
-                <button type="button" role="tab" aria-selected="${t.id === resolvedTab}" class="buy-guide-tab js-buy-guide-tab ${t.id === resolvedTab ? 'is-active' : ''}" data-guide-tab="${t.id}">
-                  ${t.flag}
-                  <span>${escapeHtml(t.label)}</span>
-                  ${t.isWinner ? '<span class="buy-guide-win-dot" title="Menor preço hoje"></span>' : ''}
-                </button>
-              `
-            )
-            .join('')}
-        </div>
-        <div class="buy-guide-body">
-          ${bodyHtml}
-        </div>
+        <details class="buy-guide-disclosure" id="buy-guide-disclosure" ${openByDefault ? 'open' : ''}>
+          <summary class="buy-guide-summary">
+            <div class="buy-guide-head" style="margin-bottom:0;flex:1;">
+              <div class="simple-title">${icon('book-open', { size: 13 })} Como comprar passo a passo</div>
+              <span class="buy-guide-best-hint">Melhor hoje: <strong>${escapeHtml(g.bestOverall.label)}</strong> (${g.bestOverall.isApprox ? formatApproxBRL(g.bestOverall.brl) : formatBRL(g.bestOverall.brl)})</span>
+            </div>
+            ${icon('chevron-down', { size: 15, className: 'nb-summary-caret' })}
+          </summary>
+          <div class="buy-guide-content">
+            <div class="buy-guide-tabs" role="tablist" aria-label="Escolher guia por loja">
+              ${tabs
+                .map(
+                  (t) => `
+                    <button type="button" role="tab" aria-selected="${t.id === resolvedTab}" class="buy-guide-tab js-buy-guide-tab ${t.id === resolvedTab ? 'is-active' : ''}" data-guide-tab="${t.id}">
+                      ${t.flag}
+                      <span>${escapeHtml(t.label)}</span>
+                      ${t.isWinner ? '<span class="buy-guide-win-dot" title="Menor preço hoje"></span>' : ''}
+                    </button>
+                  `
+                )
+                .join('')}
+            </div>
+            <div class="buy-guide-body">
+              ${bodyHtml}
+            </div>
+          </div>
+        </details>
       </div>
     `;
   }
@@ -2862,6 +2880,8 @@
           renderApp();
         }
         requestAnimationFrame(() => {
+          const disc = document.getElementById('buy-guide-disclosure');
+          if (disc) disc.open = true;
           const el = document.getElementById('buy-guide-section');
           if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });

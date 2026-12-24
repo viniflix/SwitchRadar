@@ -1630,6 +1630,20 @@ h1, h2, h3, h4, h5 { margin: 0; font-weight: 600; letter-spacing: -0.015em; }
 }
 
 /* Guia Contextual: Como Comprar Passo a Passo (Flat · Hairline 1px) */
+.buy-guide-disclosure { display: block; }
+.buy-guide-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+.buy-guide-summary::-webkit-details-marker { display: none; }
+.buy-guide-summary .nb-summary-caret { color: var(--text-tertiary); transition: transform 0.14s ease; flex-shrink: 0; }
+.buy-guide-disclosure[open] .buy-guide-summary .nb-summary-caret { transform: rotate(180deg); }
+.buy-guide-content { margin-top: 12px; }
 .buy-guide-head {
   display: flex;
   align-items: center;
@@ -2246,7 +2260,7 @@ body.has-compare-bar .toast-container { bottom: 76px; }
 
 @media (max-width: 720px) {
   .wrapper { padding: 0 12px; }
-  .page-main { padding: 14px 0 64px; }
+  .page-main { padding: 12px 0 48px; }
 
   /* Anti auto-zoom no iPhone Safari (inputs >= 16px) */
   .search-wide-input,
@@ -2298,57 +2312,92 @@ body.has-compare-bar .toast-container { bottom: 76px; }
     border-top-color: rgba(255, 255, 255, 0.14);
   }
   .nav-badge { display: none; }
-  .rate-trigger { padding: 0 8px; font-size: 11.5px; height: 32px; gap: 5px; }
+  .rate-trigger { padding: 0 9px; font-size: 11.5px; height: 34px; gap: 5px; }
   .rate-caret { display: none; }
-  .button--icon { width: 32px; height: 32px; }
+  .button--icon { width: 34px; height: 34px; }
 
-  /* Market Pulse & Quick Pills em faixa horizontal deslizável */
+  /* Market Pulse & Quick Pills em faixa horizontal deslizável com fade suave */
   .market-pulse-bar {
     flex-direction: column;
     align-items: stretch;
-    gap: 10px;
-    padding-bottom: 12px;
-    margin-bottom: 16px;
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
   }
-  .pulse-left { width: 100%; gap: 4px 8px; }
+  .pulse-left { width: 100%; gap: 2px 8px; font-size: 11.5px; }
   .pulse-fx-status,
   .pulse-sync { white-space: normal; }
   .pulse-sep { display: none; }
   .pulse-stats,
-  .quick-pills-row {
+  .quick-pills-row,
+  .buy-guide-tabs {
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
+    padding-right: 24px;
     padding-bottom: 2px;
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 88%, transparent 100%);
   }
   .pulse-stats::-webkit-scrollbar,
-  .quick-pills-row::-webkit-scrollbar { display: none; }
+  .quick-pills-row::-webkit-scrollbar,
+  .buy-guide-tabs::-webkit-scrollbar { display: none; }
+  .pulse-stat-btn { height: 32px; font-size: 12px; flex-shrink: 0; }
+  .qpill { height: 32px; font-size: 12px; flex-shrink: 0; }
 
-  /* Toolbar empilhada com busca 100% + ordenação e filtros lado a lado */
-  .toolbar-card { padding: 12px; gap: 10px; }
-  .toolbar-top-row { gap: 8px; }
-  .search-wide-wrap { flex: 1 1 100%; min-width: 0; }
-  .button--select { flex: 1 1 0; min-width: 0; max-width: none; }
-  #btn-toggle-filters { flex-shrink: 0; }
-
-  /* Destaques carrossel */
-  .spotlight-section { margin-bottom: 18px; }
+  /* Destaques mais compactos (libera muito espaço acima da dobra no iPhone) */
+  .spotlight-section { margin-bottom: 14px; }
+  .spotlight-head { margin-bottom: 8px; }
   .spotlight-sub { display: none; }
-  .spot-card { flex: 0 0 228px; }
+  .spot-card { flex: 0 0 184px; }
+  .spot-cover-wrap { height: 102px; }
+  .spot-body { padding: 9px 10px; gap: 4px; }
+  .spot-title { font-size: 12.5px; }
+  .spot-price-now { font-size: 14.5px; }
+  .spot-save-line {
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+  }
+  .spot-save-line .icon { display: none; }
   .spot-nav-btn { display: none; }
 
-  /* Card de jogo no mobile: Capa + Info no topo; Preço (esq) + Ações (dir) embaixo */
+  /* Cabeçalho catálogo + Toolbar ergonômica (alvos >= 40px) */
+  .page-heading-row { margin-bottom: 8px; }
+  .page-title { font-size: 16px; }
+  .toolbar-card { padding: 10px; gap: 8px; margin-bottom: 10px; }
+  .toolbar-top-row { gap: 8px; }
+  .search-wide-wrap { flex: 1 1 100%; min-width: 0; }
+  .search-wide-input { height: 40px; }
+  .button--select { flex: 1 1 0; min-width: 0; max-width: none; height: 40px; font-size: 13.5px; }
+  #btn-toggle-filters { flex-shrink: 0; height: 40px; padding: 0 14px; }
+  .list-counter-bar { margin-bottom: 6px; }
+  .list-fx-note { display: none; }
+
+  /* Card de jogo enxuto e ergonômico no iPhone */
   .games-list-item {
-    grid-template-columns: 72px minmax(0, 1fr);
-    gap: 10px 12px;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 8px 10px;
     padding: 12px;
     align-items: start;
   }
-  .games-list-item-image { width: 72px; height: 72px; }
-  .row-title-line { gap: 6px; }
-  .row-title-line h5 { font-size: 14px; }
-  .row-meta-line { font-size: 11.5px; gap: 4px; }
+  .games-list-item-image { width: 64px; height: 64px; }
+  .switch2-ribbon { height: 13px; font-size: 8px; }
+  .row-info-col { gap: 4px; }
+  .row-title-line { gap: 5px; }
+  .row-title-line h5 { font-size: 14px; line-height: 1.25; }
+  .row-meta-line {
+    font-size: 11.5px;
+    gap: 3px 5px;
+    flex-wrap: wrap;
+    line-height: 1.3;
+  }
+  .br-low-hint { display: none; }
+  .row-dlc-line { font-size: 11px; padding: 5px 8px; }
+  .row-dlc-amazon { padding: 4px 0; }
   .row-price-col {
     grid-column: 1 / -1;
     display: grid;
@@ -2358,10 +2407,10 @@ body.has-compare-bar .toast-container { bottom: 76px; }
       "sub sub"
       "actions actions";
     align-items: center;
-    gap: 4px 8px;
+    gap: 3px 8px;
     border-left: none;
     border-top: 1px solid var(--border-hairline);
-    padding: 10px 0 0;
+    padding: 8px 0 0;
   }
   .row-price-main { grid-area: main; justify-content: flex-start; white-space: nowrap; }
   .row-brl-big { font-size: 17px; white-space: nowrap; }
@@ -2371,57 +2420,101 @@ body.has-compare-bar .toast-container { bottom: 76px; }
     grid-area: actions;
     justify-content: flex-start;
     margin-top: 6px;
-    gap: 6px;
+    gap: 8px;
     width: 100%;
+  }
+  .row-actions-bar .mini-icon-btn {
+    width: 38px;
+    height: 38px;
   }
   .row-actions-bar .amazon-pill-link {
     margin-left: auto;
-    height: 30px;
-    padding: 0 11px;
-  }
-  .row-actions-bar .mini-icon-btn {
-    width: 30px;
-    height: 30px;
+    height: 38px;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 600;
   }
 
-  /* Página interna do jogo no mobile */
-  .game-hero { padding: 106px 0 72px; min-height: 260px; }
-  .hero-inner { flex-direction: column; gap: 14px; }
-  .hero-cover { width: 124px; height: 124px; }
-  .hero-meta h1 { font-size: 21px; }
-  .hero-actions { gap: 6px; }
-  .hero-actions .button { height: 36px; font-size: 12.5px; }
-  .detail-well { padding: 14px 12px; }
-  .prices-table { font-size: 11.5px; }
-  .prices-table th, .prices-table td { padding: 8px 4px; }
-  .prices-table--stores th:nth-child(3),
-  .prices-table--stores td:nth-child(3) { display: none; }
-  .prices-table--stores .medal-cell { width: 22px; padding-left: 0; padding-right: 2px; }
-  .prices-table--stores .country-cell { gap: 5px; font-size: 11.5px; line-height: 1.25; }
-  .prices-table--stores .price-cell-stack strong { font-size: 12.5px; }
-  .prices-table--stores .button--sm { padding: 0 7px; font-size: 11px; height: 26px; }
-  .buy-guide-tabs {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+  /* Página interna do jogo no iPhone: Hero compacto horizontal + Lojas em cards empilhados */
+  .game-hero { padding: 102px 0 58px; min-height: 0; }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
   }
-  .buy-guide-tabs::-webkit-scrollbar { display: none; }
-  .buy-guide-tab { flex-shrink: 0; }
-  .buy-guide-steps { overflow-wrap: anywhere; }
+  .hero-cover { width: 88px; height: 88px; margin-top: 24px; }
+  .hero-meta { display: contents; }
+  .hero-back-link { grid-column: 1 / -1; grid-row: 1; margin-bottom: 0; }
+  .hero-cover { grid-column: 1; grid-row: 2 / span 3; margin-top: 0; }
+  .hero-meta h1 { grid-column: 2; grid-row: 2; font-size: 19px; line-height: 1.2; margin-bottom: 2px; }
+  .hero-publisher { grid-column: 2; grid-row: 3; font-size: 12px; margin-bottom: 0; }
+  .hero-jp-line { display: none; }
+  .hero-release { grid-column: 2; grid-row: 4; font-size: 11.5px; margin-bottom: 0; }
+  .hero-actions {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .hero-actions .button { height: 40px; font-size: 13px; flex: 1 1 auto; }
+  .main-wrapper { margin-top: -32px; gap: 12px; }
+  .detail-well { padding: 14px 12px; }
+
+  /* Tabela Comparativa de Lojas vira cards limpos no mobile (zero scrollbar horizontal) */
+  .prices-table--stores thead { display: none; }
+  .prices-table--stores,
+  .prices-table--stores tbody { display: block; width: 100%; }
+  .prices-table--stores tr {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "rank name price"
+      "detail detail action";
+    align-items: center;
+    gap: 6px 8px;
+    padding: 10px 0;
+    border-top: 1px solid var(--border-hairline);
+  }
+  .prices-table--stores tr:first-child { border-top: none; padding-top: 2px; }
+  .prices-table--stores td {
+    display: block;
+    border: none;
+    padding: 0;
+    white-space: normal;
+  }
+  .prices-table--stores td:nth-child(1) { grid-area: rank; width: auto; }
+  .prices-table--stores td:nth-child(2) { grid-area: name; min-width: 0; }
+  .prices-table--stores td:nth-child(3) {
+    grid-area: detail;
+    display: block;
+    font-size: 11.5px;
+    color: var(--text-tertiary);
+    line-height: 1.35;
+  }
+  .prices-table--stores td:nth-child(4) { grid-area: price; text-align: right; white-space: nowrap; }
+  .prices-table--stores td:nth-child(5) { grid-area: action; text-align: right; white-space: nowrap; }
+  .prices-table--stores .country-cell { font-size: 13px; font-weight: 600; gap: 6px; }
+  .prices-table--stores .price-cell-stack strong { font-size: 14px; }
+  .prices-table--stores .button--sm { height: 32px; padding: 0 10px; font-size: 12px; }
+
+  .buy-guide-tab { flex-shrink: 0; height: 34px; }
+  .buy-guide-steps { overflow-wrap: anywhere; font-size: 12.5px; gap: 6px; }
+  .chart-svg { height: 205px; }
   .history-list-row { flex-direction: column; align-items: flex-start; gap: 2px; }
 
-  /* Widget PTAX, FAB, Compare Bar, Modais e Toasts com Safe Area do iPhone */
+  /* FAB redundante oculto no mobile (o botão de câmbio já está fixo no topo!) */
   .nb-calc-dock {
     left: 12px;
     right: 12px;
     bottom: calc(12px + env(safe-area-inset-bottom));
     pointer-events: none;
   }
-  .nb-fab, .nb-widget { pointer-events: auto; }
-  .nb-fab-text { display: none; }
-  .nb-fab { width: 44px; height: 44px; padding: 0; justify-content: center; }
+  .nb-fab { display: none; }
   .nb-widget {
+    pointer-events: auto;
     width: 100%;
     max-width: 100%;
     max-height: calc(100dvh - 88px);
@@ -2430,7 +2523,7 @@ body.has-compare-bar .toast-container { bottom: 76px; }
   .toast-container {
     left: 12px;
     right: 12px;
-    bottom: calc(64px + env(safe-area-inset-bottom));
+    bottom: calc(16px + env(safe-area-inset-bottom));
   }
   body.has-compare-bar .nb-calc-dock { bottom: calc(82px + env(safe-area-inset-bottom)); }
   body.has-compare-bar .toast-container { bottom: calc(82px + env(safe-area-inset-bottom)); }
