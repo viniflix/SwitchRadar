@@ -157,7 +157,19 @@
     iofPct: 3.5,
   };
 
-  // Fallback real verificado em 23/12/2026
+  // Fallback real verificado (incluindo moedas das eShops das Américas via USD-base)
+  const FALLBACK_RATES_PER_USD = {
+    USD: 1,
+    JPY: 161.754,
+    COP: 3480.0,
+    CLP: 1017.7,
+    MXN: 19.93,
+    PEN: 3.49,
+    EUR: 0.96,
+    GBP: 0.80,
+    CAD: 1.44,
+  };
+
   const FALLBACK_RATE = {
     ptax: 0.03493965,          // PTAX JPY Venda (usado para sparkline 30d e referência)
     ptaxUsd: 5.6568,           // PTAX USD Venda (usado para cartões de crédito BR)
@@ -165,6 +177,7 @@
     commercialUsd: 5.6458,     // Comercial USD-BRL ao vivo (PicPay Global / Nomad / ARQ)
     usdPerJpy: 1 / 161.754,    // Paridade comercial JPY -> USD
     jpyPerUsd: 161.754,        // Paridade comercial USD -> JPY
+    ratesPerUsd: { ...FALLBACK_RATES_PER_USD },
     ptaxDate: '23/12/2026 13:09:22',
     commercialDate: '23/12/2026 19:06:17',
     commercialSource: 'fallback',
@@ -258,7 +271,13 @@
     } catch (_) {}
   }
 
+  function getInitialRatesPerUsd() {
+    const snap = global.LIVE_PRICES?.fxSnapshot?.ratesPerUsd;
+    return snap ? { ...FALLBACK_RATES_PER_USD, ...snap } : { ...FALLBACK_RATES_PER_USD };
+  }
+
   function loadCachedRate() {
+    const baseRates = getInitialRatesPerUsd();
     try {
       const raw = localStorage.getItem(STORAGE_KEY_RATE);
       if (raw) {
@@ -267,12 +286,13 @@
           return {
             ...FALLBACK_RATE,
             ...parsed,
+            ratesPerUsd: { ...baseRates, ...(parsed.ratesPerUsd || {}) },
             source: 'cache',
           };
         }
       }
     } catch (_) {}
-    return { ...FALLBACK_RATE };
+    return { ...FALLBACK_RATE, ratesPerUsd: baseRates };
   }
 
   function saveCachedRate(rateObj) {
@@ -370,18 +390,47 @@
     return null;
   }
 
+  async function fetchMultiCurrencyRates() {
+    try {
+      const controller = new AbortController();
+      const tid = setTimeout(() => controller.abort(), 7000);
+      const resp = await fetch('https://open.er-api.com/v6/latest/USD', { signal: controller.signal });
+      clearTimeout(tid);
+      if (resp.ok) {
+        const d = await resp.json();
+        if (d?.rates?.BRL && d?.rates?.JPY) {
+          return {
+            USD: 1,
+            BRL: Number(d.rates.BRL),
+            JPY: Number(d.rates.JPY),
+            COP: Number(d.rates.COP) || FALLBACK_RATES_PER_USD.COP,
+            CLP: Number(d.rates.CLP) || FALLBACK_RATES_PER_USD.CLP,
+            MXN: Number(d.rates.MXN) || FALLBACK_RATES_PER_USD.MXN,
+            PEN: Number(d.rates.PEN) || FALLBACK_RATES_PER_USD.PEN,
+            EUR: Number(d.rates.EUR) || FALLBACK_RATES_PER_USD.EUR,
+            GBP: Number(d.rates.GBP) || FALLBACK_RATES_PER_USD.GBP,
+            CAD: Number(d.rates.CAD) || FALLBACK_RATES_PER_USD.CAD,
+          };
+        }
+      }
+    } catch (_) {}
+    return null;
+  }
+
   /**
    * Busca simultaneamente:
    *  - PTAX JPY 38d (Bacen) -> sparkline + referência JPY
-   *  - PTAX USD 10d (Bacen) -> base real dos cartões de crédito brasileiros
+   *  - PTAX USD 12d (Bacen) -> base real dos cartões de crédito brasileiros
    *  - Câmbio Comercial ao vivo (AwesomeAPI / OpenER) -> base real para Contas Globais e conversão JPY→USD da bandeira
+   *  - Taxas multi-moeda USD-base (OpenER) -> COP, CLP, MXN, PEN para eShops das Américas
    */
   async function fetchLivePTAX() {
     const cached = loadCachedRate();
-    const [jpyRes, usdRes, comRes] = await Promise.allSettled([
+    const [jpyRes, usdRes, comRes, multiRes] = await Promise.allSettled([
       fetchBacenSeries('JPY', 38),
       fetchBacenSeries('USD', 12),
       fetchCommercialLive(),
+      fetchMultiCurrencyRates(),
     ]);
 
     let ptax = cached.ptax;
@@ -435,6 +484,13 @@
       commercialJpy = ptax;
     }
 
+    const ratesPerUsd = {
+      ...getInitialRatesPerUsd(),
+      ...(cached.ratesPerUsd || {}),
+      ...(multiRes.status === 'fulfilled' && multiRes.value ? multiRes.value : {}),
+      JPY: jpyPerUsd || cached.jpyPerUsd || FALLBACK_RATES_PER_USD.JPY,
+    };
+
     const result = {
       ptax,
       ptaxUsd,
@@ -442,6 +498,7 @@
       commercialUsd,
       jpyPerUsd,
       usdPerJpy,
+      ratesPerUsd,
       ptaxDate,
       commercialDate,
       commercialSource,
@@ -567,6 +624,91 @@
     };
   }
 
+  /**
+   * Converte qualquer moeda estrangeira (USD, COP, CLP, MXN, PEN, JPY, EUR, GBP, CAD) para BRL
+   * usando o perfil de pagamento ativo (Cartão BR via PTAX USD ou Conta Global via Câmbio Comercial).
+   */
+  function convertCurrencyToBrl(amount, currencyCode, rateOrPtax, fees = DEFAULT_FEES) {
+    const cur = String(currencyCode || 'USD').toUpperCase();
+    if (cur === 'JPY') return convertJpyToBrl(amount, rateOrPtax, fees);
+    if (cur === 'BRL') {
+      return {
+        amount,
+        currency: 'BRL',
+        usedDoubleConversion: false,
+        usdAmount: null,
+        baseBrl: amount,
+        spreadBrl: 0,
+        iofBrl: 0,
+        totalBrl: amount,
+        baseRateLabel: 'Moeda local (BRL)',
+      };
+    }
+
+    const rate =
+      typeof rateOrPtax === 'object' && rateOrPtax !== null ? rateOrPtax : { ...FALLBACK_RATE };
+    const mode = fees.mode || 'card_usd_ptax';
+    const spreadPct = Number(fees.spreadPct) || 0;
+    const iofPct = Number(fees.iofPct) || 0;
+    const spreadMult = 1 + spreadPct / 100;
+    const iofMult = 1 + iofPct / 100;
+
+    const isGlobal = mode === 'global_jpy_direct' || mode === 'global_usd_commercial';
+    const usdRate = isGlobal ? (rate.commercialUsd || rate.ptaxUsd) : (rate.ptaxUsd || rate.commercialUsd);
+
+    let usdAmount = amount;
+    let usedDoubleConversion = false;
+    let brandMarkupPct = 0;
+    let brandLabel = 'Direto USD';
+
+    if (cur !== 'USD') {
+      const ratesMap = rate.ratesPerUsd || getInitialRatesPerUsd();
+      const unitsPerUsd = Number(ratesMap[cur]) || FALLBACK_RATES_PER_USD[cur] || 1;
+      const brand = getBrandInfo(fees.brand || 'mastercard');
+      brandMarkupPct = mode === 'global_jpy_direct' ? 0.15 : brand.markupPct;
+      brandLabel = mode === 'global_jpy_direct' ? 'Câmbio comercial' : brand.label;
+      usdAmount = (amount / unitsPerUsd) * (1 + brandMarkupPct / 100);
+      usedDoubleConversion = true;
+    }
+
+    const baseBrl = usdAmount * usdRate;
+    const afterSpread = baseBrl * spreadMult;
+    const spreadBrl = afterSpread - baseBrl;
+    const totalBrl = afterSpread * iofMult;
+    const iofBrl = totalBrl - afterSpread;
+
+    return {
+      amount,
+      currency: cur,
+      mode,
+      usedDoubleConversion,
+      usdAmount,
+      brandMarkupPct,
+      brandLabel,
+      baseRateLabel: isGlobal
+        ? `Comercial USD (R$ ${usdRate.toFixed(4).replace('.', ',')})`
+        : `PTAX USD (R$ ${usdRate.toFixed(4).replace('.', ',')})`,
+      ptax: usdRate,
+      baseBrl,
+      spreadBrl,
+      iofBrl,
+      totalBrl,
+    };
+  }
+
+  function formatForeignCurrency(value, currencyCode) {
+    if (value == null || isNaN(value)) return '—';
+    const cur = String(currencyCode || 'USD').toUpperCase();
+    if (cur === 'JPY') return formatJPY(value);
+    if (cur === 'BRL') return formatBRL(value);
+    if (cur === 'USD') return formatUSD(value);
+    if (cur === 'COP') return `COP ${Math.round(value).toLocaleString('pt-BR')}`;
+    if (cur === 'CLP') return `CLP ${Math.round(value).toLocaleString('pt-BR')}`;
+    if (cur === 'MXN') return `MX$ ${value.toLocaleString('pt-BR', { minimumFractionDigits: value % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
+    if (cur === 'PEN') return `S/ ${value.toFixed(2).replace('.', ',')}`;
+    return `${cur} ${value.toFixed(2).replace('.', ',')}`;
+  }
+
   function formatBRL(value) {
     if (value == null || isNaN(value)) return '—';
     return value.toLocaleString('pt-BR', {
@@ -608,6 +750,8 @@
     fetchLatestCurrencyPTAX,
     analyzeYenTrend,
     convertJpyToBrl,
+    convertCurrencyToBrl,
+    formatForeignCurrency,
     formatBRL,
     formatApproxBRL,
     formatUSD,

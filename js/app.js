@@ -23,6 +23,8 @@
     fetchLatestCurrencyPTAX,
     analyzeYenTrend,
     convertJpyToBrl,
+    convertCurrencyToBrl,
+    formatForeignCurrency,
     formatBRL,
     formatApproxBRL,
     formatUSD,
@@ -41,9 +43,22 @@
 
   const FLAG_JP = `<svg class="flag-icon" viewBox="0 0 24 24" aria-label="Japão"><rect width="24" height="24" fill="#ffffff"/><circle cx="12" cy="12" r="5.5" fill="#bc002d"/></svg>`;
   const FLAG_BR = `<svg class="flag-icon" viewBox="0 0 24 24" aria-label="Brasil"><rect width="24" height="24" fill="#009c3b"/><polygon points="12,3.5 21.5,12 12,20.5 2.5,12" fill="#ffdf00"/><circle cx="12" cy="12" r="4.2" fill="#002776"/></svg>`;
+  const FLAG_CL = `<svg class="flag-icon" viewBox="0 0 24 24" aria-label="Chile"><rect width="24" height="12" fill="#ffffff"/><rect y="12" width="24" height="12" fill="#d52b1e"/><rect width="11" height="12" fill="#0039a6"/><circle cx="5.5" cy="6" r="2.2" fill="#ffffff"/></svg>`;
+  const FLAG_CO = `<svg class="flag-icon" viewBox="0 0 24 24" aria-label="Colômbia"><rect width="24" height="12" fill="#fcd116"/><rect y="12" width="24" height="6" fill="#003893"/><rect y="18" width="24" height="6" fill="#ce1126"/></svg>`;
+  const FLAG_MX = `<svg class="flag-icon" viewBox="0 0 24 24" aria-label="México"><rect width="8" height="24" fill="#006847"/><rect x="8" width="8" height="24" fill="#ffffff"/><rect x="16" width="8" height="24" fill="#ce1126"/><circle cx="12" cy="12" r="2" fill="#8c5b32"/></svg>`;
+  const FLAG_PE = `<svg class="flag-icon" viewBox="0 0 24 24" aria-label="Peru"><rect width="8" height="24" fill="#d91023"/><rect x="8" width="8" height="24" fill="#ffffff"/><rect x="16" width="8" height="24" fill="#d91023"/></svg>`;
+  const FLAG_US = `<svg class="flag-icon" viewBox="0 0 24 24" aria-label="EUA"><rect width="24" height="24" fill="#b22234"/><rect y="3" width="24" height="2.5" fill="#ffffff"/><rect y="8" width="24" height="2.5" fill="#ffffff"/><rect y="13" width="24" height="2.5" fill="#ffffff"/><rect y="18" width="24" height="2.5" fill="#ffffff"/><rect width="12" height="13" fill="#3c3b6e"/></svg>`;
   const ICON_PROMO = `<span class="flag-icon" style="display:inline-flex;align-items:center;justify-content:center;background:var(--sem-info-bg);color:var(--sem-info);">${icon('trending-down', { size: 10 })}</span>`;
   const ICON_NUUVEM = `<span class="flag-icon" style="display:inline-flex;align-items:center;justify-content:center;background:rgba(56,189,248,0.18);color:#38bdf8;font-size:10.5px;font-weight:800;">N</span>`;
   const ICON_ENEBA = `<span class="flag-icon" style="display:inline-flex;align-items:center;justify-content:center;background:rgba(168,85,247,0.22);color:#c084fc;font-size:10.5px;font-weight:800;">E</span>`;
+
+  const AMERICAS_META = {
+    CL: { code: 'CL', label: 'Chile', nintendoCountry: 'Chile', currency: 'CLP', flag: FLAG_CL, cardNote: 'Cartão BR / conta global direto no Switch (varia por banco)' },
+    CO: { code: 'CO', label: 'Colômbia', nintendoCountry: 'Colômbia', currency: 'COP', flag: FLAG_CO, cardNote: 'Cartão BR / conta global direto no Switch (varia por banco)' },
+    MX: { code: 'MX', label: 'México', nintendoCountry: 'México', currency: 'MXN', flag: FLAG_MX, cardNote: 'Cartão BR / conta global direto no Switch (alta aprovação)' },
+    PE: { code: 'PE', label: 'Peru', nintendoCountry: 'Peru', currency: 'PEN', flag: FLAG_PE, cardNote: 'Cartão BR / conta global direto no Switch (varia por banco)' },
+    US: { code: 'US', label: 'EUA', nintendoCountry: 'Estados Unidos', currency: 'USD', flag: FLAG_US, cardNote: 'Cartão BR / Wise / Nomad (use ZIP 99701 Alasca sem imposto)' },
+  };
 
   const state = {
     rate: loadCachedRate(),
@@ -52,6 +67,7 @@
     section: 'games',
     preset: 'popular',
     detailGameId: null,
+    buyGuideTab: null,
     chartCurrency: 'BRL',
     showSpotlight: true,
     page: 1,
@@ -221,10 +237,99 @@
 
     const saleFreq = game.saleFreq || basePromo.saleFreq;
     const brLowestNote = brOnSaleLive
-      ? `EM PROMOÇÃO ATIVA AGORA na eShop BR (-${brDiscountPctLive}%${brSaleEndsFmt ? ` até ${brSaleEndsFmt}` : ''})!`
+      ? `Oferta ativa na eShop BR (-${brDiscountPctLive}%${brSaleEndsFmt ? ` · até ${brSaleEndsFmt}` : ''})`
       : basePromo.brLowestNote;
     const savingsVsLow = brLowest - brl;
-    const verdict = computeVerdict(brl, brPrice, brLowest, saleFreq);
+
+    // eShops das Américas sincronizadas pela API oficial Nintendo (CO, CL, MX, PE, US — cartão BR direto no Switch)
+    const americasDeals = [];
+    if (live && live.americas) {
+      for (const [code, entry] of Object.entries(live.americas)) {
+        const meta = AMERICAS_META[code];
+        if (!meta || !entry || !(entry.curP > 0)) continue;
+        const cur = entry.cur || meta.currency;
+        const amConv = convertCurrencyToBrl(entry.curP, cur, state.rate, state.fees);
+        const amRegConv = entry.reg && entry.reg > entry.curP ? convertCurrencyToBrl(entry.reg, cur, state.rate, state.fees) : null;
+        americasDeals.push({
+          code,
+          label: meta.label,
+          nintendoCountry: meta.nintendoCountry,
+          flag: meta.flag,
+          cardNote: meta.cardNote,
+          currency: cur,
+          rawPrice: entry.curP,
+          regPrice: entry.reg || entry.curP,
+          rawFormatted: formatForeignCurrency(entry.curP, cur),
+          regFormatted: formatForeignCurrency(entry.reg || entry.curP, cur),
+          onSale: Boolean(entry.sale),
+          discountPct: entry.pct || 0,
+          saleEndsFmt: entry.sale ? formatShortEndDate(entry.ends) : '',
+          conv: amConv,
+          brl: amConv.totalBrl,
+          regBrl: amRegConv ? amRegConv.totalBrl : null,
+        });
+      }
+      americasDeals.sort((a, b) => a.brl - b.brl);
+    }
+    const bestAmericas = americasDeals[0] || null;
+    const americasOnSaleLive = americasDeals.some((d) => d.onSale);
+
+    const verdict = computeVerdict(brl, brPrice, brLowest, saleFreq, bestAmericas);
+
+    // Melhor opção real disponível hoje (entre Amazon JP / eShop JP, eShop BR e eShops das Américas)
+    const jpIsEshopBetter = !isAmazonDirect || (jpLiveCurrent && jpLiveCurrent < baseJpy && !(typeof manualJpy === 'number' && manualJpy > 0));
+    const jpStoreId = jpIsEshopBetter ? 'eshop_jp' : 'amazon_jp';
+    const storeUrls = buildStoreUrls(game);
+
+    const candidates = [
+      {
+        storeId: jpStoreId,
+        country: 'JP',
+        label: jpStoreId === 'amazon_jp' ? 'Amazon JP' : 'eShop JP',
+        shortLabel: jpStoreId === 'amazon_jp' ? 'Amazon JP' : 'eShop JP',
+        brl,
+        isApprox: true,
+        rawFormatted: formatJPY(jpy),
+        flag: FLAG_JP,
+        url: jpStoreId === 'amazon_jp' ? game.amazonUrl : storeUrls.eshopJp,
+        isExternal: true,
+      },
+      {
+        storeId: 'eshop_br',
+        country: 'BR',
+        label: 'eShop Brasil',
+        shortLabel: 'eShop BR',
+        brl: brPrice,
+        isApprox: false,
+        rawFormatted: formatBRL(brPrice),
+        flag: FLAG_BR,
+        url: storeUrls.eshopBr,
+        isExternal: true,
+      },
+    ];
+    if (bestAmericas) {
+      candidates.push({
+        storeId: 'eshop_americas',
+        country: bestAmericas.code,
+        label: `eShop ${bestAmericas.label}`,
+        shortLabel: `eShop ${bestAmericas.code}`,
+        brl: bestAmericas.brl,
+        isApprox: true,
+        rawFormatted: bestAmericas.rawFormatted,
+        flag: bestAmericas.flag,
+        url: null,
+        isExternal: false,
+        americas: bestAmericas,
+      });
+    }
+    candidates.sort((a, b) => a.brl - b.brl);
+    let bestOverall = candidates[0];
+    // Se eShop BR empata (diferença <= R$ 1,50), prioriza BR pela praticidade (0% IOF, sem trocar país)
+    if (bestOverall.storeId !== 'eshop_br' && brPrice - bestOverall.brl <= 1.5) {
+      bestOverall = candidates.find((c) => c.storeId === 'eshop_br') || bestOverall;
+    }
+    bestOverall.savingsVsBr = brPrice - bestOverall.brl;
+    bestOverall.savingsPctVsBr = brPrice > 0 ? (bestOverall.savingsVsBr / brPrice) * 100 : 0;
 
     const alt = state.user.altStorePrices[game.id] || {};
     const enebaFeePct = typeof alt.enebaFeePct === 'number' ? alt.enebaFeePct : 9;
@@ -289,6 +394,10 @@
       saleFreq,
       brLowestNote,
       savingsVsLow,
+      americasDeals,
+      bestAmericas,
+      americasOnSaleLive,
+      bestOverall,
       verdict,
       alt: {
         enebaRaw: alt.enebaRaw || null,
@@ -296,7 +405,7 @@
         enebaFinal,
         nuuvemPrice,
       },
-      storeUrls: buildStoreUrls(game),
+      storeUrls,
       isOwned: !!state.user.ownedGames[game.id],
       isWish: !!state.user.wishlist[game.id],
       isCompared: state.compareIds.includes(game.id),
@@ -331,6 +440,7 @@
 
   function verdictTone(code) {
     if (code === 'buy_jp') return 'positive';
+    if (code === 'buy_americas') return 'info';
     if (code === 'wait_br') return 'warning';
     return 'negative';
   }
@@ -422,9 +532,10 @@
     bar.classList.remove('hidden');
     const trend = analyzeYenTrend(state.rate);
     const cJp = allGames.filter((g) => g.verdict.code === 'buy_jp').length;
+    const cAmericas = allGames.filter((g) => g.verdict.code === 'buy_americas').length;
     const cWait = allGames.filter((g) => g.verdict.code === 'wait_br').length;
     const cBr = allGames.filter((g) => g.verdict.code === 'buy_br').length;
-    const cSales = allGames.filter((g) => g.brOnSaleLive || g.jpOnSaleLive).length;
+    const cSales = allGames.filter((g) => g.brOnSaleLive || g.jpOnSaleLive || g.americasOnSaleLive).length;
     const sign = trend.deltaPct >= 0 ? '+' : '';
     const syncDate = window.LIVE_PRICES?.updatedAt
       ? new Date(window.LIVE_PRICES.updatedAt).toLocaleDateString('pt-BR') + ' ' + new Date(window.LIVE_PRICES.updatedAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
@@ -439,6 +550,7 @@
         : 'Iene na média';
     const isSalesActive = Boolean(state.filters.liveSaleOnly);
     const isJpActive = state.filters.verdict === 'buy_jp';
+    const isAmericasActive = state.filters.verdict === 'buy_americas';
     const isWaitActive = state.filters.verdict === 'wait_br';
     const isBrActive = state.filters.verdict === 'buy_br';
 
@@ -454,6 +566,7 @@
       <div class="pulse-stats" role="group" aria-label="Filtros rápidos de decisão">
         <button type="button" class="pulse-stat-btn pulse-stat-btn--sale js-pulse-sales ${isSalesActive ? 'is-active' : ''}" data-preset="live_sales" aria-pressed="${isSalesActive}">${semDot('info')}<strong>${cSales}</strong> Em oferta</button>
         <button type="button" class="pulse-stat-btn pulse-stat-btn--jp js-pulse-verdict ${isJpActive ? 'is-active' : ''}" data-verdict="buy_jp" data-preset="buy_jp" aria-pressed="${isJpActive}">${semDot('positive')}<strong>${cJp}</strong> Melhor no JP</button>
+        ${cAmericas > 0 ? `<button type="button" class="pulse-stat-btn pulse-stat-btn--americas js-pulse-verdict ${isAmericasActive ? 'is-active' : ''}" data-verdict="buy_americas" aria-pressed="${isAmericasActive}">${semDot('info')}<strong>${cAmericas}</strong> Américas</button>` : ''}
         <button type="button" class="pulse-stat-btn pulse-stat-btn--wait js-pulse-verdict ${isWaitActive ? 'is-active' : ''}" data-verdict="wait_br" aria-pressed="${isWaitActive}">${semDot('warning')}<strong>${cWait}</strong> Aguardar BR</button>
         <button type="button" class="pulse-stat-btn pulse-stat-btn--br js-pulse-verdict ${isBrActive ? 'is-active' : ''}" data-verdict="buy_br" aria-pressed="${isBrActive}">${semDot('negative')}<strong>${cBr}</strong> Melhor BR</button>
       </div>
@@ -493,10 +606,10 @@
     grid.classList.toggle('hidden', !state.showSpotlight);
     if (!state.showSpotlight) return;
 
-    // Seleciona até 10 melhores economias reais frente ao piso BR (variando franquias até 2 por franquia)
+    // Seleciona até 10 melhores economias reais frente ao piso BR (Amazon JP + eShops Américas, até 2 por franquia)
     const ranked = allGames
-      .filter((g) => !g.isOwned && g.verdict.code === 'buy_jp' && g.language !== 'jp-only')
-      .sort((a, b) => b.insights.dealScore - a.insights.dealScore || b.savingsBrl - a.savingsBrl);
+      .filter((g) => !g.isOwned && (g.verdict.code === 'buy_jp' || g.verdict.code === 'buy_americas') && g.language !== 'jp-only')
+      .sort((a, b) => b.insights.dealScore - a.insights.dealScore || b.bestOverall.savingsVsBr - a.bestOverall.savingsVsBr);
 
     const picks = [];
     const franchiseCount = {};
@@ -509,25 +622,27 @@
     }
 
     grid.innerHTML = picks
-      .map(
-        (g) => `
+      .map((g) => {
+        const best = g.bestOverall;
+        const bestPriceStr = best.isApprox ? formatApproxBRL(best.brl) : formatBRL(best.brl);
+        return `
           <article class="spot-card" data-open-game="${g.id}">
             <div class="spot-cover-wrap">
               ${renderCoverImg(g)}
               <span class="spot-badge-tl">${platformText(g.platform)}</span>
-              <span class="spot-badge-tr">${renderDiscountBadge(g.savingsPct, g.savingsBrl)}</span>
+              <span class="spot-badge-tr">${renderDiscountBadge(best.savingsPctVsBr, best.savingsVsBr)}</span>
             </div>
             <div class="spot-body">
               <div class="spot-title">${escapeHtml(g.title)}</div>
               <div class="spot-prices">
-                <span class="spot-price-now">${formatApproxBRL(g.brl)}</span>
+                <span class="spot-price-now">${bestPriceStr}</span>
                 <span class="spot-price-old">${formatBRL(g.effectiveBr)}</span>
               </div>
-              <div class="spot-save-line">${icon('check', { size: 12 })} Economize ${formatApproxBRL(g.savingsBrl)} · ${formatJPY(g.effectiveJpy)}</div>
+              <div class="spot-save-line">${icon('check', { size: 12 })} ${escapeHtml(best.shortLabel)} · -${formatBRL(best.savingsVsBr)} (${escapeHtml(best.rawFormatted)})</div>
             </div>
           </article>
-        `
-      )
+        `;
+      })
       .join('');
 
     requestAnimationFrame(updateSpotlightNavState);
@@ -712,7 +827,7 @@
       if (state.section === 'owned' && !g.isOwned) return false;
       if (state.section === 'wishlist' && !(g.isWish && !g.isOwned)) return false;
 
-      if (smartMaxPrice != null && g.brl > smartMaxPrice) return false;
+      if (smartMaxPrice != null && g.bestOverall.brl > smartMaxPrice) return false;
 
       if (textQ) {
         const dlcStr = g.dlcsComputed.map((d) => `${d.title} ${d.id}`).join(' ');
@@ -739,10 +854,10 @@
 
       if (f.genre !== 'all' && g.genre !== f.genre) return false;
       if (f.franchise !== 'all' && g.franchise !== f.franchise) return false;
-      if (f.maxBudgetBrl < 420 && g.brl > f.maxBudgetBrl) return false;
-      if (f.liveSaleOnly && !(g.brOnSaleLive || g.jpOnSaleLive)) return false;
+      if (f.maxBudgetBrl < 420 && g.bestOverall.brl > f.maxBudgetBrl) return false;
+      if (f.liveSaleOnly && !(g.brOnSaleLive || g.jpOnSaleLive || g.americasOnSaleLive)) return false;
       if (f.amazonOnly && !g.isAmazonDirect) return false;
-      if (f.worthItOnly && g.savingsPct < 15) return false;
+      if (f.worthItOnly && Math.max(g.savingsPct, g.bestOverall.savingsPctVsBr) < 15) return false;
       if (f.hasDlcOnly && g.dlcsComputed.length === 0) return false;
       if (f.hideOwned && g.isOwned && state.section !== 'owned') return false;
 
@@ -752,17 +867,17 @@
     list.sort((a, b) => {
       switch (f.sort) {
         case 'deal_score':
-          return b.insights.dealScore - a.insights.dealScore || b.savingsBrl - a.savingsBrl;
+          return b.insights.dealScore - a.insights.dealScore || b.bestOverall.savingsVsBr - a.bestOverall.savingsVsBr;
         case 'savings_brl':
-          return b.savingsBrl - a.savingsBrl;
+          return b.bestOverall.savingsVsBr - a.bestOverall.savingsVsBr;
         case 'savings_vs_low':
-          return b.savingsVsLow - a.savingsVsLow;
+          return (b.brLowest - b.bestOverall.brl) - (a.brLowest - a.bestOverall.brl);
         case 'savings_pct':
-          return b.savingsPct - a.savingsPct;
+          return b.bestOverall.savingsPctVsBr - a.bestOverall.savingsPctVsBr;
         case 'price_asc':
-          return a.brl - b.brl;
+          return a.bestOverall.brl - b.bestOverall.brl;
         case 'price_desc':
-          return b.brl - a.brl;
+          return b.bestOverall.brl - a.bestOverall.brl;
         case 'rating':
           return (b.rating || 0) - (a.rating || 0) || (b.reviews || 0) - (a.reviews || 0);
         case 'alpha':
@@ -915,7 +1030,9 @@
         if (g.rankJp && g.rankJp <= 77) metaParts.push(`#${g.rankJp} JP`);
 
         const brLowHint =
-          g.verdict.code === 'wait_br'
+          g.verdict.code === 'buy_americas' && g.bestAmericas
+            ? `<span class="br-low-hint">Cartão BR direto no Switch · JP ${formatApproxBRL(g.brl)}</span>`
+            : g.verdict.code === 'wait_br'
             ? `<span class="br-low-hint">Piso BR: <strong>${formatBRL(g.brLowest)}</strong> (${saleFreqLabel(g.saleFreq)})</span>`
             : g.verdict.code === 'buy_jp' && g.savingsVsLow >= 0
             ? `<span class="br-low-hint">Abaixo do piso BR (${formatBRL(g.brLowest)})</span>`
@@ -925,12 +1042,33 @@
         if (g.brOnSaleLive) {
           liveBadges.push(`<span class="live-sale-badge">Oferta BR -${g.brDiscountPctLive}%${g.brSaleEndsFmt ? ` · até ${g.brSaleEndsFmt}` : ''}</span>`);
         }
-        if (g.jpOnSaleLive) {
+        if (g.jpOnSaleLive && liveBadges.length < 2) {
           liveBadges.push(`<span class="live-sale-badge live-sale-badge--jp">Oferta JP -${g.jpDiscountPctLive}%${g.jpSaleEndsFmt ? ` · até ${g.jpSaleEndsFmt}` : ''}</span>`);
         }
+        if (g.verdict.code === 'buy_americas' && g.bestAmericas?.onSale && liveBadges.length < 2) {
+          liveBadges.push(`<span class="live-sale-badge">Oferta ${g.bestAmericas.code} -${g.bestAmericas.discountPct}%</span>`);
+        }
 
-        const primaryCtaText = g.isAmazonDirect ? 'Amazon JP' : 'eShop JP';
-        const primaryCtaUrl = g.isAmazonDirect ? g.amazonUrl : g.storeUrls.eshopJp;
+        const best = g.bestOverall;
+        const mainPriceHtml = best.isApprox ? formatApproxBRL(best.brl) : formatBRL(best.brl);
+        const topDiscountHtml =
+          best.storeId === 'eshop_br'
+            ? g.brOnSaleLive
+              ? `<span class="discount discount--info">-${g.brDiscountPctLive}% BR</span>`
+              : `<span class="discount discount--muted">Melhor BR</span>`
+            : renderDiscountBadge(best.savingsPctVsBr, best.savingsVsBr);
+
+        const subLineHtml =
+          best.storeId === 'eshop_americas'
+            ? `<span>${escapeHtml(best.rawFormatted)}</span><span>·</span><span>BR <del>${formatBRL(g.effectiveBr)}</del></span>`
+            : best.storeId === 'eshop_br'
+            ? `<span>eShop BR${g.brOnSaleLive ? ` <del>${formatBRL(g.brReg)}</del>` : ''}</span><span>·</span><span>JP ${formatApproxBRL(g.brl)}</span>`
+            : `<span>${formatJPY(g.effectiveJpy)}</span><span>·</span><span>BR ${g.brOnSaleLive ? `<strong style="color:var(--sem-info)">${formatBRL(g.effectiveBr)}</strong>` : `<del>${formatBRL(g.effectiveBr)}</del>`}</span>`;
+
+        const rowCtaHtml =
+          best.storeId === 'eshop_americas'
+            ? `<button type="button" class="amazon-pill-link js-open-buy-guide" data-game-id="${g.id}" title="Ver passo a passo para comprar na ${escapeHtml(best.label)}">${escapeHtml(best.shortLabel)} ${icon('book-open', { size: 12 })}</button>`
+            : `<a class="amazon-pill-link js-stop-prop" href="${best.url}" target="_blank" rel="noopener noreferrer" title="Abrir melhor preço em ${escapeHtml(best.label)}">${escapeHtml(best.shortLabel)} ${icon('external-link', { size: 12 })}</a>`;
 
         return `
           <article class="games-list-item ${g.isOwned ? 'is-owned' : ''}" data-open-game="${g.id}">
@@ -961,29 +1099,27 @@
               ${dlcLineHtml}
             </div>
 
-            <!-- Zona 3: Preço & Ações -->
+            <!-- Zona 3: Melhor Preço & Ações -->
             <div class="row-price-col">
               <div class="row-price-top">
-                ${g.savingsBrl > 5 ? `<span class="savings-cash-tag">-${formatBRL(g.savingsBrl)}</span>` : ''}
-                ${renderDiscountBadge(g.savingsPct, g.savingsBrl)}
+                ${best.savingsVsBr > 5 ? `<span class="savings-cash-tag">-${formatBRL(best.savingsVsBr)}</span>` : ''}
+                ${topDiscountHtml}
               </div>
 
-              <div class="row-price-main" title="Estimativa no perfil selecionado (${escapeHtml(g.conv.baseRateLabel)} + Spread ${state.fees.spreadPct}% + IOF ${state.fees.iofPct}%). Preço oficial na loja: ${formatJPY(g.effectiveJpy)}.">
-                ${FLAG_JP}
-                <span class="row-brl-big">${formatApproxBRL(g.brl)}</span>
+              <div class="row-price-main" title="Melhor preço hoje: ${escapeHtml(best.label)} (${escapeHtml(best.rawFormatted)}).">
+                ${best.flag}
+                <span class="row-brl-big">${mainPriceHtml}</span>
               </div>
 
               <div class="row-price-sub">
-                <span>${formatJPY(g.effectiveJpy)}</span>
-                <span>·</span>
-                <span>BR ${g.brOnSaleLive ? `<strong style="color:var(--sem-info)">${formatBRL(g.effectiveBr)}</strong>` : `<del>${formatBRL(g.effectiveBr)}</del>`}</span>
+                ${subLineHtml}
               </div>
 
               <div class="row-actions-bar">
                 <button class="mini-icon-btn js-toggle-owned ${g.isOwned ? 'is-active-owned' : ''}" data-game-id="${g.id}" title="${g.isOwned ? 'Desmarcar como comprado' : 'Marcar como comprado'}" aria-label="Marcar como comprado">${icon('check', { size: 14 })}</button>
                 <button class="mini-icon-btn js-toggle-wish ${g.isWish ? 'is-active-wish' : ''}" data-game-id="${g.id}" title="${g.isWish ? 'Remover da Wishlist' : 'Adicionar à Wishlist'}" aria-label="Wishlist">${icon('heart', { size: 14, filled: g.isWish })}</button>
                 <button class="mini-icon-btn js-toggle-compare ${g.isCompared ? 'is-active-compare' : ''}" data-game-id="${g.id}" title="Comparar lado a lado (até 3 jogos)" aria-label="Comparar">${icon('columns-2', { size: 14 })}</button>
-                <a class="amazon-pill-link js-stop-prop" href="${primaryCtaUrl}" target="_blank" rel="noopener noreferrer" title="${g.isAmazonDirect ? 'Abrir código online na Amazon JP' : 'Abrir página oficial na eShop Japão'}">${primaryCtaText} ${icon('external-link', { size: 12 })}</a>
+                ${rowCtaHtml}
               </div>
             </div>
           </article>
@@ -1120,8 +1256,8 @@
       const v = maxV - frac * vSpan;
       const lbl = isBrl ? formatBRL(v) : formatJPY(v);
       grid += `
-        <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="rgba(241,232,222,0.1)" stroke-dasharray="3 4" stroke-width="1" />
-        <text x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--color-text-light)" font-size="10.5">${escapeHtml(lbl)}</text>
+        <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="var(--border-strong)" stroke-opacity="0.55" stroke-dasharray="3 4" stroke-width="1" />
+        <text x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--text-tertiary)" font-size="10.5">${escapeHtml(lbl)}</text>
       `;
     }
 
@@ -1296,6 +1432,138 @@
     `;
   }
 
+  // ---------- Guia Contextual: Como Comprar Passo a Passo (Amazon JP / eShop Américas / eShop BR / eShop JP) ----------
+  function buildBuyGuideCard(g) {
+    const urls = g.storeUrls;
+    const am = g.bestAmericas;
+    const defaultTab = g.bestOverall.storeId; // 'amazon_jp' | 'eshop_americas' | 'eshop_br' | 'eshop_jp'
+    const validTabs = ['amazon_jp', 'eshop_americas', 'eshop_br', 'eshop_jp'];
+    const activeTab = validTabs.includes(state.buyGuideTab) ? state.buyGuideTab : defaultTab;
+
+    const tabs = [];
+    if (g.isAmazonDirect) {
+      tabs.push({ id: 'amazon_jp', label: 'Amazon JP', flag: FLAG_JP, isWinner: defaultTab === 'amazon_jp' });
+    }
+    if (am) {
+      tabs.push({ id: 'eshop_americas', label: `eShop ${am.label}`, flag: am.flag, isWinner: defaultTab === 'eshop_americas' });
+    }
+    tabs.push({ id: 'eshop_br', label: 'eShop Brasil', flag: FLAG_BR, isWinner: defaultTab === 'eshop_br' });
+    if (!g.isAmazonDirect || g.jpOnSaleLive || defaultTab === 'eshop_jp') {
+      tabs.push({ id: 'eshop_jp', label: 'eShop JP (Gift Card)', flag: FLAG_JP, isWinner: defaultTab === 'eshop_jp' });
+    }
+
+    const resolvedTab = tabs.some((t) => t.id === activeTab) ? activeTab : tabs[0].id;
+
+    let bodyHtml = '';
+    if (resolvedTab === 'amazon_jp') {
+      bodyHtml = `
+        <div class="buy-guide-meta-strip">
+          <span>${icon('clock', { size: 13 })} Chave enviada por e-mail em <strong>até 2 horas</strong></span>
+          <span class="meta-sep">·</span>
+          <span>${icon('credit-card', { size: 13 })} Cartão BR ou conta global (pague em <strong>JPY</strong>)</span>
+        </div>
+        <ol class="buy-guide-steps">
+          <li><strong>Conta na Amazon JP:</strong> crie ou acesse sua conta em <code>amazon.co.jp</code> e cadastre um <strong>endereço japonês aleatório</strong> (ex.: CEP de Tóquio <code>100-0001</code>). Não precisa de VPN nem documento japonês.</li>
+          <li><strong>Checkout em Ienes (JPY):</strong> pague com cartão internacional brasileiro ou conta global (Wise, Revolut, Nomad, PicPay, BB, Nubank). Na tela final, <strong>escolha sempre pagar em JPY</strong> — nunca aceite a conversão automática para BRL.</li>
+          <li><strong>Recebimento do código (até 2h):</strong> após a aprovação antifraude, o código de <strong>16 dígitos</strong> chega no seu <strong>e-mail</strong> em alguns minutos (podendo levar <strong>até 2 horas</strong>) e também fica disponível em <em>Meus Pedidos → Biblioteca de Jogos</em> na Amazon JP.</li>
+          <li><strong>Trocar país da Conta Nintendo:</strong> acesse <a href="${urls.nintendoAccount}" target="_blank" rel="noopener noreferrer">accounts.nintendo.com</a> → <em>Perfil → País/região</em> → altere para <strong>Japão</strong>. <em>Requisito: saldo zerado (R$ 0,00) e sem renovação automática do NSO.</em></li>
+          <li><strong>Resgatar no Switch e voltar ao Brasil:</strong> abra a <strong>Nintendo eShop</strong> no console → <em>Inserir código</em> → digite os 16 dígitos e baixe o jogo. Em seguida, volte o país para <strong>Brasil</strong> em <code>accounts.nintendo.com</code> — o jogo continua na sua conta principal e no idioma disponível.</li>
+        </ol>
+        <div class="buy-guide-actions">
+          <a class="button button--brand button--sm" href="${urls.amazonJp}" target="_blank" rel="noopener noreferrer">Abrir na Amazon JP (${formatJPY(g.effectiveJpy)}) ${icon('external-link', { size: 12 })}</a>
+          <a class="button button--sm" href="${urls.nintendoAccount}" target="_blank" rel="noopener noreferrer">${icon('map-pin', { size: 12 })} Trocar país na Nintendo ${icon('external-link', { size: 11 })}</a>
+        </div>
+      `;
+    } else if (resolvedTab === 'eshop_americas' && am) {
+      const zipTip =
+        am.code === 'US'
+          ? '<li><strong>ZIP Code sem imposto (EUA):</strong> quando a eShop pedir código postal, informe um estado sem imposto digital — como <code>99701</code> (Alasca) ou <code>19701</code> (Delaware) — para pagar 0% de sales tax.</li>'
+          : '';
+      const bankNote =
+        am.code === 'CO' || am.code === 'CL' || am.code === 'PE'
+          ? `A aprovação em <strong>${escapeHtml(am.label)}</strong> pode variar conforme o antifraude do banco emissor; caso recuse, tente outro cartão BR ou conta global.`
+          : `Região com boa taxa de aprovação para cartões internacionais brasileiros e contas globais (Wise, Nomad, Revolut, ARQ).`;
+
+      bodyHtml = `
+        <div class="buy-guide-meta-strip">
+          <span>${icon('map-pin', { size: 13 })} Compra direta no Switch · <strong>sem saldo preso</strong></span>
+          <span class="meta-sep">·</span>
+          <span>${icon('credit-card', { size: 13 })} ${escapeHtml(am.rawFormatted)} (${formatApproxBRL(am.brl)})</span>
+        </div>
+        <ol class="buy-guide-steps">
+          <li><strong>Conferir pré-requisitos:</strong> sua Conta Nintendo precisa estar com <strong>saldo R$ 0,00</strong> na carteira e sem renovação automática do Nintendo Switch Online ativa.</li>
+          <li><strong>Trocar país da conta:</strong> acesse <a href="${urls.nintendoAccount}" target="_blank" rel="noopener noreferrer">accounts.nintendo.com</a> → <em>Informações do usuário → Perfil → País/região</em> → mude para <strong>${escapeHtml(am.nintendoCountry)}</strong> e salve.</li>
+          <li><strong>Comprar direto no Switch:</strong> abra a <strong>Nintendo eShop</strong> no próprio Switch (faça login novamente quando solicitado), busque por <strong>${escapeHtml(g.title)}</strong> e pague direto com seu cartão internacional BR ou conta global (<strong>${escapeHtml(am.rawFormatted)}</strong>).</li>
+          ${zipTip}
+          <li><strong>Voltar para o Brasil imediatamente:</strong> como o cartão cobra o valor exato (não sobra nenhum centavo preso na carteira), assim que iniciar o download você já pode retornar o país para <strong>Brasil</strong> em <code>accounts.nintendo.com</code>.</li>
+        </ol>
+        <div class="buy-guide-note">${icon('info', { size: 13 })}<span>${bankNote}</span></div>
+        <div class="buy-guide-actions">
+          <a class="button button--brand button--sm" href="${urls.nintendoAccount}" target="_blank" rel="noopener noreferrer">${icon('map-pin', { size: 12 })} Abrir accounts.nintendo.com ${icon('external-link', { size: 12 })}</a>
+          <a class="button button--sm" href="${urls.eshopPrices}" target="_blank" rel="noopener noreferrer">Ver no eShop-Prices ${icon('external-link', { size: 11 })}</a>
+        </div>
+      `;
+    } else if (resolvedTab === 'eshop_br') {
+      bodyHtml = `
+        <div class="buy-guide-meta-strip">
+          <span>${icon('check-circle-2', { size: 13 })} <strong>0% IOF</strong> · sem trocar país da conta</span>
+          <span class="meta-sep">·</span>
+          <span>${icon('credit-card', { size: 13 })} PIX ou cartão nacional (${formatBRL(g.effectiveBr)})</span>
+        </div>
+        <ol class="buy-guide-steps">
+          <li><strong>Compra direta oficial:</strong> abra a <strong>Nintendo eShop Brasil</strong> no Switch ou pelo navegador e finalize em reais via cartão nacional ou saldo da carteira.</li>
+          <li><strong>Desconto extra com Gift Card BR (opcional):</strong> antes de pagar direto, verifique se há cupom (5%–10% OFF no PIX) para <strong>Gift Card oficial eShop Brasil</strong> na <strong>Nuuvem</strong> ou <strong>Hype Games</strong> — o desconto acumula com promoções ativas da eShop BR.</li>
+        </ol>
+        <div class="buy-guide-actions">
+          <a class="button button--brand button--sm" href="${urls.eshopBr}" target="_blank" rel="noopener noreferrer">Abrir na eShop Brasil ${icon('external-link', { size: 12 })}</a>
+          <a class="button button--sm" href="${urls.nuuvem}" target="_blank" rel="noopener noreferrer">Nuuvem BR ${icon('external-link', { size: 11 })}</a>
+          <a class="button button--sm" href="${urls.hypeGames}" target="_blank" rel="noopener noreferrer">Hype Games ${icon('external-link', { size: 11 })}</a>
+        </div>
+      `;
+    } else {
+      bodyHtml = `
+        <div class="buy-guide-meta-strip">
+          <span>${icon('alert-triangle', { size: 13 })} eShop JP bloqueia cartão BR direto — use <strong>Gift Card em ¥</strong></span>
+        </div>
+        <ol class="buy-guide-steps">
+          <li><strong>Crie um perfil secundário japonês:</strong> para evitar ficar com ienes sobrando presos na sua conta principal do Brasil, recomenda-se criar uma <strong>Conta Nintendo secundária no Japão</strong> e vinculá-la a um usuário extra no Switch.</li>
+          <li><strong>Compre Gift Card eShop JP (em ¥):</strong> adquira o valor em ienes necessário em revendedores confiáveis de estoque próprio como <strong>Play-Asia</strong> (cartão internacional/PayPal) ou <strong>SEAGM</strong> (aceita PIX), ou confira na Eneba.</li>
+          <li><strong>Resgate e jogue no perfil principal:</strong> resgate o Gift Card na conta JP, compre <strong>${escapeHtml(g.title)}</strong> (${formatJPY(g.effectiveJpy)}) e jogue normalmente no seu perfil brasileiro no mesmo console.</li>
+        </ol>
+        <div class="buy-guide-actions">
+          <a class="button button--brand button--sm" href="${urls.eshopJp}" target="_blank" rel="noopener noreferrer">Ver na eShop JP ${icon('external-link', { size: 12 })}</a>
+          <a class="button button--sm" href="${urls.playAsiaJp}" target="_blank" rel="noopener noreferrer">Gift Card JP (Play-Asia) ${icon('external-link', { size: 11 })}</a>
+          <a class="button button--sm" href="${urls.seagmJp}" target="_blank" rel="noopener noreferrer">Gift Card JP (SEAGM/PIX) ${icon('external-link', { size: 11 })}</a>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="well detail-well" id="buy-guide-section">
+        <div class="buy-guide-head">
+          <div class="simple-title">${icon('book-open', { size: 13 })} Como comprar passo a passo</div>
+          <span class="buy-guide-best-hint">Melhor hoje: <strong>${escapeHtml(g.bestOverall.label)}</strong> (${g.bestOverall.isApprox ? formatApproxBRL(g.bestOverall.brl) : formatBRL(g.bestOverall.brl)})</span>
+        </div>
+        <div class="buy-guide-tabs" role="tablist" aria-label="Escolher guia por loja">
+          ${tabs
+            .map(
+              (t) => `
+                <button type="button" role="tab" aria-selected="${t.id === resolvedTab}" class="buy-guide-tab js-buy-guide-tab ${t.id === resolvedTab ? 'is-active' : ''}" data-guide-tab="${t.id}">
+                  ${t.flag}
+                  <span>${escapeHtml(t.label)}</span>
+                  ${t.isWinner ? '<span class="buy-guide-win-dot" title="Menor preço hoje"></span>' : ''}
+                </button>
+              `
+            )
+            .join('')}
+        </div>
+        <div class="buy-guide-body">
+          ${bodyHtml}
+        </div>
+      </div>
+    `;
+  }
+
   // ---------- Página Interna do Jogo ----------
   function renderDetailView(gameId) {
     const raw = getRawCatalog().find((x) => x.id === gameId);
@@ -1312,7 +1580,7 @@
     const hasAltQuote = Boolean(g.alt.enebaRaw || g.alt.nuuvemPrice);
     const hasUserNote = Boolean((state.user.notes[g.id] || '').trim());
 
-    // Tabela Multi-Loja ordenada
+    // Tabela Multi-Loja ordenada (JP + BR + Melhor eShop Américas + Piso BR + Nuuvem/Hype + Eneba)
     const storeRows = [
       {
         icon: FLAG_JP,
@@ -1320,14 +1588,14 @@
         detail: g.jpOnSaleLive
           ? `Oferta ativa eShop JP (-${g.jpDiscountPctLive}%${g.jpSaleEndsFmt ? ` · até ${g.jpSaleEndsFmt}` : ''}) · ${formatJPY(g.effectiveJpy)}`
           : g.discountAmazonPct > 0
-          ? `-${g.discountAmazonPct}% na Amazon JP · ${formatJPY(g.effectiveJpy)}`
+          ? `-${g.discountAmazonPct}% na Amazon JP · ${formatJPY(g.effectiveJpy)} (key até 2h)`
           : `Digital JP · ${formatJPY(g.effectiveJpy)}`,
         price: g.brl,
         isApprox: true,
         oldPrice: g.listPriceJpy && g.listPriceJpy > g.effectiveJpy ? convertJpyToBrl(g.listPriceJpy, state.rate, state.fees).totalBrl : null,
         actionHtml: g.isAmazonDirect
-          ? `<a class="button button--brand button--sm" href="${urls.amazonJp}" target="_blank" rel="noopener noreferrer">Amazon JP ${icon('external-link', { size: 12 })}</a>`
-          : `<a class="button button--brand button--sm" href="${urls.eshopJp}" target="_blank" rel="noopener noreferrer">eShop JP ${icon('external-link', { size: 12 })}</a>`,
+          ? `<a class="button ${g.bestOverall.storeId === 'amazon_jp' ? 'button--brand' : ''} button--sm" href="${urls.amazonJp}" target="_blank" rel="noopener noreferrer">Amazon JP ${icon('external-link', { size: 12 })}</a>`
+          : `<a class="button ${g.bestOverall.storeId === 'eshop_jp' ? 'button--brand' : ''} button--sm" href="${urls.eshopJp}" target="_blank" rel="noopener noreferrer">eShop JP ${icon('external-link', { size: 12 })}</a>`,
       },
       {
         icon: FLAG_BR,
@@ -1337,8 +1605,24 @@
           : g.priceBrNote,
         price: g.effectiveBr,
         oldPrice: g.brOnSaleLive ? g.brReg : null,
-        actionHtml: `<a class="button ${g.brOnSaleLive ? 'button--brand' : ''} button--sm" href="${urls.eshopBr}" target="_blank" rel="noopener noreferrer">eShop BR ${icon('external-link', { size: 12 })}</a>`,
+        actionHtml: `<a class="button ${g.bestOverall.storeId === 'eshop_br' ? 'button--brand' : ''} button--sm" href="${urls.eshopBr}" target="_blank" rel="noopener noreferrer">eShop BR ${icon('external-link', { size: 12 })}</a>`,
       },
+    ];
+
+    if (g.bestAmericas) {
+      const am = g.bestAmericas;
+      storeRows.push({
+        icon: am.flag,
+        name: `eShop ${am.label} (${am.code} · Live API)`,
+        detail: `${am.rawFormatted}${am.onSale ? ` · -${am.discountPct}%${am.saleEndsFmt ? ` até ${am.saleEndsFmt}` : ''}` : ''} · Cartão BR direto no Switch`,
+        price: am.brl,
+        isApprox: true,
+        oldPrice: am.regBrl,
+        actionHtml: `<button type="button" class="button ${g.bestOverall.storeId === 'eshop_americas' ? 'button--brand' : ''} button--sm js-jump-buy-guide" data-guide-tab="eshop_americas">Como comprar</button>`,
+      });
+    }
+
+    storeRows.push(
       {
         icon: ICON_PROMO,
         name: 'eShop Brasil (Piso histórico)',
@@ -1349,21 +1633,58 @@
       },
       {
         icon: ICON_NUUVEM,
-        name: 'Nuuvem Brasil',
-        detail: g.alt.nuuvemPrice ? 'Cotação salva · PIX ou parcelado' : 'Parceiro oficial Nintendo BR (PIX e cupons)',
+        name: 'Nuuvem / Hype Games (BR)',
+        detail: g.alt.nuuvemPrice ? 'Cotação salva · PIX ou parcelado (0% IOF)' : 'Gift Cards oficiais BR com PIX, parcelamento e cupons',
         price: g.alt.nuuvemPrice,
         oldPrice: null,
-        actionHtml: `<a class="button button--sm" href="${urls.nuuvem}" target="_blank" rel="noopener noreferrer">Nuuvem ${icon('external-link', { size: 12 })}</a>`,
+        actionHtml: `<div style="display:inline-flex;gap:4px;"><a class="button button--sm" href="${urls.nuuvem}" target="_blank" rel="noopener noreferrer">Nuuvem ${icon('external-link', { size: 11 })}</a><a class="button button--sm" href="${urls.hypeGames}" target="_blank" rel="noopener noreferrer">Hype ${icon('external-link', { size: 11 })}</a></div>`,
       },
       {
         icon: ICON_ENEBA,
         name: 'Eneba (Keys e Gift Cards)',
-        detail: g.alt.enebaFinal ? `Vitrine ${formatBRL(g.alt.enebaRaw)} + ${g.alt.enebaFeePct}% checkout` : 'Keys ou Gift Cards (~9% taxa no checkout)',
+        detail: g.alt.enebaFinal ? `Vitrine ${formatBRL(g.alt.enebaRaw)} + ${g.alt.enebaFeePct}% checkout` : 'Marketplace P2P (~9% taxa; verifique reputação)',
         price: g.alt.enebaFinal,
         oldPrice: null,
         actionHtml: `<a class="button button--sm" href="${urls.enebaGame}" target="_blank" rel="noopener noreferrer">Eneba ${icon('external-link', { size: 12 })}</a>`,
-      },
-    ];
+      }
+    );
+
+    const americasAllHtml = g.americasDeals.length
+      ? `
+        <details class="detail-disclosure">
+          <summary>
+            <span class="detail-disclosure-title">${icon('globe', { size: 13 })} Comparar todas as ${g.americasDeals.length} eShops das Américas (CO, CL, MX, PE, US)</span>
+            ${icon('chevron-down', { size: 14, className: 'nb-summary-caret' })}
+          </summary>
+          <div class="detail-disclosure-body">
+            <table class="prices-table americas-mini-table">
+              <thead>
+                <tr>
+                  <th>Região</th>
+                  <th>Moeda local</th>
+                  <th>Status</th>
+                  <th class="col-right">Estimativa</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${g.americasDeals
+                  .map(
+                    (d, idx) => `
+                      <tr>
+                        <td><div class="country-cell">${d.flag}<span>eShop ${escapeHtml(d.label)} (${d.code})</span></div></td>
+                        <td class="muted-small" style="margin:0;font-variant-numeric:tabular-nums;">${escapeHtml(d.rawFormatted)}</td>
+                        <td class="muted-small" style="margin:0;">${d.onSale ? `<span style="color:var(--sem-info);font-weight:600;">-${d.discountPct}%${d.saleEndsFmt ? ` · até ${d.saleEndsFmt}` : ''}</span>` : 'Tabela padrão'}</td>
+                        <td class="col-right"><strong style="${idx === 0 ? 'color:var(--sem-positive);' : ''}">${formatApproxBRL(d.brl)}</strong></td>
+                      </tr>
+                    `
+                  )
+                  .join('')}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      `
+      : '';
 
     const priced = storeRows.filter((r) => r.price != null).sort((a, b) => a.price - b.price);
     const unpriced = storeRows.filter((r) => r.price == null);
@@ -1443,6 +1764,29 @@
 
     const actionDotTone = ins.actionTone === 'good' ? 'positive' : ins.actionTone === 'warn' ? 'warning' : 'negative';
 
+    const best = g.bestOverall;
+    const heroPrimaryCta =
+      best.storeId === 'eshop_americas'
+        ? `<button type="button" class="button button--brand js-jump-buy-guide" data-guide-tab="eshop_americas">${escapeHtml(best.label)} · ${formatApproxBRL(best.brl)} ${icon('book-open', { size: 13 })}</button>`
+        : `<a class="button button--brand" href="${best.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(best.label)} · ${best.isApprox ? formatApproxBRL(best.brl) : formatBRL(best.brl)} ${icon('external-link', { size: 13 })}</a>`;
+
+    const heroSecondaryStoreCta =
+      best.storeId !== 'amazon_jp' && g.isAmazonDirect
+        ? `<a class="button" href="${urls.amazonJp}" target="_blank" rel="noopener noreferrer">Amazon JP · ${formatApproxBRL(g.brl)} ${icon('external-link', { size: 13 })}</a>`
+        : best.storeId !== 'eshop_br' && g.brOnSaleLive
+        ? `<a class="button" style="border-color:rgba(56,189,248,0.45);color:var(--sem-info);" href="${urls.eshopBr}" target="_blank" rel="noopener noreferrer">Oferta BR · ${formatBRL(g.effectiveBr)} ${icon('external-link', { size: 13 })}</a>`
+        : '';
+
+    const invoiceIsAmericas = best.storeId === 'eshop_americas' && g.bestAmericas;
+    const invoiceConv = invoiceIsAmericas ? g.bestAmericas.conv : g.conv;
+    const invoiceRawLabel = invoiceIsAmericas
+      ? `Preço eShop ${g.bestAmericas.label}`
+      : g.isAmazonDirect
+      ? 'Preço Amazon JP'
+      : 'Preço eShop JP';
+    const invoiceRawVal = invoiceIsAmericas ? g.bestAmericas.rawFormatted : formatJPY(g.effectiveJpy);
+    const invoiceTotalBrl = invoiceIsAmericas ? g.bestAmericas.brl : g.brl;
+
     document.getElementById('detail-view').innerHTML = `
       <div class="game-hero">
         <div class="hero-background" style="${heroBgStyle}"></div>
@@ -1464,8 +1808,8 @@
             </div>
 
             <div class="hero-actions">
-              <a class="button button--brand" href="${g.isAmazonDirect ? urls.amazonJp : urls.eshopJp}" target="_blank" rel="noopener noreferrer">${g.isAmazonDirect ? 'Amazon JP' : 'eShop JP'} · ${formatApproxBRL(g.brl)} ${icon('external-link', { size: 13 })}</a>
-              ${g.brOnSaleLive ? `<a class="button" style="border-color:rgba(56,189,248,0.45);color:var(--sem-info);" href="${urls.eshopBr}" target="_blank" rel="noopener noreferrer">Oferta BR · ${formatBRL(g.effectiveBr)} ${icon('external-link', { size: 13 })}</a>` : ''}
+              ${heroPrimaryCta}
+              ${heroSecondaryStoreCta}
               <button class="button js-toggle-owned ${g.isOwned ? 'button--owned' : ''}" data-game-id="${g.id}">${icon('check', { size: 14 })} ${g.isOwned ? 'Comprado' : 'Marcar comprado'}</button>
               <button class="button js-toggle-wish ${g.isWish ? 'button--wishlist-active' : ''}" data-game-id="${g.id}">${icon('heart', { size: 14, filled: g.isWish })} ${g.isWish ? 'Na Wishlist' : 'Wishlist'}</button>
               ${g.isUserCustom ? `<button class="button button--sm js-delete-custom-game" data-game-id="${g.id}">${icon('trash-2', { size: 13 })} Remover</button>` : ''}
@@ -1475,7 +1819,7 @@
       </div>
 
       <div class="wrapper main-wrapper">
-        <!-- Coluna Principal (Prioridade: Lojas → Diagnóstico → Histórico → DLCs) -->
+        <!-- Coluna Principal (Prioridade: Lojas → Como Comprar → Diagnóstico → Histórico → DLCs) -->
         <div class="detail-primary-col">
           <!-- 1. Tabela Comparativa Multi-Loja -->
           <div class="well detail-well">
@@ -1494,6 +1838,8 @@
               </thead>
               <tbody>${comparisonRowsHtml}</tbody>
             </table>
+
+            ${americasAllHtml}
 
             <details class="detail-disclosure" ${hasAltQuote ? 'open' : ''}>
               <summary>
@@ -1519,6 +1865,9 @@
               </div>
             </details>
           </div>
+
+          <!-- 2. Guia Contextual Passo a Passo: Como Comprar -->
+          ${buildBuyGuideCard(g)}
 
           ${buildComboBanner(g)}
 
@@ -1591,17 +1940,17 @@
           <div class="well detail-well">
             <div class="simple-title">${icon('credit-card', { size: 13 })} Fatura · ${escapeHtml(getProfileById(matchCardPresetId(state.fees))?.shortName || 'Personalizado')}</div>
             <div class="nubank-stack">
-              <div class="nb-row"><span>${g.isAmazonDirect ? 'Preço Amazon JP' : 'Preço eShop JP'}</span><strong>${formatJPY(g.effectiveJpy)}</strong></div>
-              ${g.conv.usedDoubleConversion ? `<div class="nb-row"><span>Dupla conv. ${escapeHtml(g.conv.brandLabel)}</span><strong>${formatUSD(g.conv.usdAmount)}</strong></div>` : `<div class="nb-row"><span>Conversão direta JPY</span><strong>Sem dólar</strong></div>`}
-              <div class="nb-row"><span>${escapeHtml(g.conv.baseRateLabel)}</span><strong>${formatBRL(g.conv.baseBrl)}</strong></div>
-              <div class="nb-row"><span>Spread (${String(state.fees.spreadPct).replace('.', ',')}%)</span><strong>+${formatBRL(g.conv.spreadBrl)}</strong></div>
-              <div class="nb-row"><span>IOF (${state.fees.iofPct.toFixed(2).replace('.', ',')}%)</span><strong>+${formatBRL(g.conv.iofBrl)}</strong></div>
-              <div class="nb-row nb-row--total"><span>Total estimado</span><span>${formatApproxBRL(g.brl)}</span></div>
+              <div class="nb-row"><span>${escapeHtml(invoiceRawLabel)}</span><strong>${escapeHtml(invoiceRawVal)}</strong></div>
+              ${invoiceConv.usedDoubleConversion ? `<div class="nb-row"><span>Dupla conv. ${escapeHtml(invoiceConv.brandLabel)}</span><strong>${formatUSD(invoiceConv.usdAmount)}</strong></div>` : `<div class="nb-row"><span>Conversão direta</span><strong>${invoiceIsAmericas ? 'Direto USD' : 'Sem dólar'}</strong></div>`}
+              <div class="nb-row"><span>${escapeHtml(invoiceConv.baseRateLabel)}</span><strong>${formatBRL(invoiceConv.baseBrl)}</strong></div>
+              <div class="nb-row"><span>Spread (${String(state.fees.spreadPct).replace('.', ',')}%)</span><strong>+${formatBRL(invoiceConv.spreadBrl)}</strong></div>
+              <div class="nb-row"><span>IOF (${state.fees.iofPct.toFixed(2).replace('.', ',')}%)</span><strong>+${formatBRL(invoiceConv.iofBrl)}</strong></div>
+              <div class="nb-row nb-row--total"><span>Total estimado</span><span>${formatApproxBRL(invoiceTotalBrl)}</span></div>
             </div>
-            <p class="fx-disclaimer-note">Valor garantido na loja em ¥ (${formatJPY(g.effectiveJpy)}). Estimativa em R$ (±1%) sujeita ao processamento.</p>
+            <p class="fx-disclaimer-note">Valor garantido na loja em moeda local (${escapeHtml(invoiceRawVal)}). Estimativa em R$ (±1%) sujeita ao processamento.</p>
             <div class="dcc-tip-box">
               ${icon('alert-triangle', { size: 14 })}
-              <span><strong>Checkout Amazon JP:</strong> pague sempre em <strong>JPY</strong> (recuse a conversão automática para BRL).</span>
+              <span>${invoiceIsAmericas ? `<strong>eShop ${escapeHtml(g.bestAmericas.label)}:</strong> cobra o valor exato em ${escapeHtml(g.bestAmericas.currency)} direto no Switch, sem saldo preso.` : '<strong>Checkout Amazon JP:</strong> pague sempre em <strong>JPY</strong> (recuse a conversão automática para BRL).'}</span>
             </div>
           </div>
 
@@ -1652,6 +2001,8 @@
     document.getElementById('btn-back-to-list').addEventListener('click', (e) => {
       e.preventDefault();
       state.detailGameId = null;
+      state.buyGuideTab = null;
+      syncUrlHash();
       renderApp();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
@@ -1766,13 +2117,14 @@
     }
 
     const rows = [
+      { label: 'Melhor loja hoje', fn: (g) => `<div class="country-cell">${g.bestOverall.flag}<strong>${escapeHtml(g.bestOverall.shortLabel)} · ${g.bestOverall.isApprox ? formatApproxBRL(g.bestOverall.brl) : formatBRL(g.bestOverall.brl)}</strong></div>` },
       { label: 'Índice', fn: (g) => `<strong>${g.insights.dealScore}/100</strong>` },
       { label: 'Veredito', fn: (g) => `<span class="verdict-pill ${g.verdict.cls}">${semDot(verdictTone(g.verdict.code))}${escapeHtml(g.verdict.shortLabel)}</span>` },
-      { label: 'Japão (¥)', fn: (g) => `<strong>${formatJPY(g.effectiveJpy)}</strong>` },
-      { label: 'Cartão (estimativa)', fn: (g) => `<strong style="font-size:14.5px;">${formatApproxBRL(g.brl)}</strong>` },
+      { label: 'Japão (¥)', fn: (g) => `<strong>${formatJPY(g.effectiveJpy)}</strong> <small class="muted-small">(${formatApproxBRL(g.brl)})</small>` },
       { label: 'eShop BR', fn: (g) => formatBRL(g.effectiveBr) },
+      { label: 'Melhor Américas', fn: (g) => (g.bestAmericas ? `<strong>${escapeHtml(g.bestAmericas.code)} ${formatApproxBRL(g.bestAmericas.brl)}</strong> <small class="muted-small">(${escapeHtml(g.bestAmericas.rawFormatted)})</small>` : '—') },
       { label: 'Piso histórico BR', fn: (g) => `<strong>${formatBRL(g.brLowest)}</strong> <small class="muted-small">(${saleFreqLabel(g.saleFreq)})</small>` },
-      { label: 'Economia vs BR', fn: (g) => renderDiscountBadge(g.savingsPct, g.savingsBrl) + ` <small>(${formatApproxBRL(g.savingsBrl)})</small>` },
+      { label: 'Economia vs BR', fn: (g) => renderDiscountBadge(g.bestOverall.savingsPctVsBr, g.bestOverall.savingsVsBr) + ` <small>(${formatApproxBRL(g.bestOverall.savingsVsBr)})</small>` },
       { label: 'Idioma eShop JP', fn: (g) => langMetaHtml(g.language) },
       { label: 'Plataforma', fn: (g) => platformText(g.platform) },
       { label: 'DLCs / Upgrades', fn: (g) => (g.dlcsComputed.length ? `${g.dlcsComputed.length} disponível(is)` : 'Nenhum') },
@@ -1885,10 +2237,59 @@
     reader.readAsText(file);
   }
 
+  function syncUrlHash() {
+    const targetHash = state.detailGameId
+      ? `#game=${encodeURIComponent(state.detailGameId)}`
+      : `#${state.section || 'games'}`;
+    if (window.location.hash !== targetHash) {
+      try {
+        window.history.pushState(null, '', targetHash);
+      } catch (_) {
+        window.location.hash = targetHash;
+      }
+    }
+  }
+
+  function applyHashFromLocation() {
+    const h = (window.location.hash || '').replace(/^#/, '');
+    if (h.startsWith('game=')) {
+      const id = decodeURIComponent(h.slice(5));
+      if (getRawCatalog().some((x) => x.id === id)) {
+        state.detailGameId = id;
+        state.buyGuideTab = null;
+        return;
+      }
+    }
+    state.detailGameId = null;
+    state.buyGuideTab = null;
+    if (['games', 'passes', 'owned', 'wishlist'].includes(h)) {
+      state.section = h;
+    } else {
+      state.section = 'games';
+    }
+  }
+
+  function openGameDetail(gameId, guideTab = null, scrollToGuide = false) {
+    state.detailGameId = gameId;
+    state.buyGuideTab = guideTab;
+    syncUrlHash();
+    renderApp();
+    if (scrollToGuide) {
+      requestAnimationFrame(() => {
+        const el = document.getElementById('buy-guide-section');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
   function resetAllFilters() {
     state.section = 'games';
     state.preset = 'popular';
     state.detailGameId = null;
+    state.buyGuideTab = null;
     state.page = 1;
     state.filters = {
       search: '',
@@ -1905,6 +2306,7 @@
       hasDlcOnly: false,
       hideOwned: false,
     };
+    syncUrlHash();
     syncFilterInputs();
     renderApp();
   }
@@ -1928,8 +2330,10 @@
         e.preventDefault();
         state.section = link.dataset.section;
         state.detailGameId = null;
+        state.buyGuideTab = null;
         state.page = 1;
         closePopovers();
+        syncUrlHash();
         renderApp();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
@@ -2039,6 +2443,9 @@
     });
     document.getElementById('btn-cancel-add-game').addEventListener('click', () => {
       document.getElementById('add-game-modal').classList.add('hidden');
+    });
+    document.getElementById('add-game-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'add-game-modal') document.getElementById('add-game-modal').classList.add('hidden');
     });
     document.getElementById('form-add-custom-game').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -2282,22 +2689,88 @@
         return;
       }
 
+      const buyGuideTabBtn = e.target.closest('.js-buy-guide-tab');
+      if (buyGuideTabBtn) {
+        e.stopPropagation();
+        state.buyGuideTab = buyGuideTabBtn.dataset.guideTab;
+        renderApp();
+        return;
+      }
+
+      const jumpGuideBtn = e.target.closest('.js-jump-buy-guide');
+      if (jumpGuideBtn) {
+        e.stopPropagation();
+        if (jumpGuideBtn.dataset.guideTab) {
+          state.buyGuideTab = jumpGuideBtn.dataset.guideTab;
+          renderApp();
+        }
+        requestAnimationFrame(() => {
+          const el = document.getElementById('buy-guide-section');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        return;
+      }
+
+      const openBuyGuideBtn = e.target.closest('.js-open-buy-guide');
+      if (openBuyGuideBtn) {
+        e.stopPropagation();
+        closePopovers();
+        openGameDetail(openBuyGuideBtn.dataset.gameId, 'eshop_americas', true);
+        return;
+      }
+
       const gameRow = e.target.closest('[data-open-game]');
       if (gameRow) {
         closePopovers();
-        state.detailGameId = gameRow.dataset.openGame;
-        renderApp();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        openGameDetail(gameRow.dataset.openGame, null, false);
       }
     });
 
+    window.addEventListener('hashchange', () => {
+      applyHashFromLocation();
+      renderApp();
+    });
+
     document.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) || '';
+      const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable;
+
+      if (e.key === '/' && !isTyping && !state.detailGameId && state.section !== 'passes') {
+        e.preventDefault();
+        const si = document.getElementById('search-input');
+        if (si) { si.focus(); si.select(); }
+        return;
+      }
+
       if (e.key === 'Escape') {
-        closePopovers();
-        closeNbCalcWidget();
-        document.getElementById('compare-modal').classList.add('hidden');
-        document.getElementById('add-game-modal').classList.add('hidden');
-        if (state.detailGameId) { state.detailGameId = null; renderApp(); }
+        const cmpModal = document.getElementById('compare-modal');
+        const addModal = document.getElementById('add-game-modal');
+        const menuPop = document.getElementById('menu-popover');
+        const calcWid = document.getElementById('nb-calc-widget');
+
+        // Fecha em camadas: primeiro modais/popovers/calculadora; só sai da página do jogo se nenhum overlay estiver aberto
+        if (cmpModal && !cmpModal.classList.contains('hidden')) {
+          cmpModal.classList.add('hidden');
+          return;
+        }
+        if (addModal && !addModal.classList.contains('hidden')) {
+          addModal.classList.add('hidden');
+          return;
+        }
+        if (menuPop && !menuPop.classList.contains('hidden')) {
+          closePopovers();
+          return;
+        }
+        if (calcWid && !calcWid.classList.contains('hidden')) {
+          closeNbCalcWidget();
+          return;
+        }
+        if (state.detailGameId) {
+          state.detailGameId = null;
+          state.buyGuideTab = null;
+          syncUrlHash();
+          renderApp();
+        }
       }
     });
 
@@ -2452,6 +2925,7 @@
     const btn = document.getElementById('nb-calc-btn');
     const box = document.getElementById('nb-calc-result');
     const rowBridge = document.getElementById('nb-row-usd-bridge');
+    const rowBridgeLabel = document.getElementById('nb-row-usd-bridge-label');
     const spanBridge = document.getElementById('nb-usd-bridge');
     const baseLabel = document.getElementById('nb-base-label');
     const spanCotacao = document.getElementById('nb-cotacao-base');
@@ -2489,6 +2963,7 @@
         if (rowBridge && spanBridge) {
           if (conv.usedDoubleConversion) {
             rowBridge.classList.remove('hidden');
+            if (rowBridgeLabel) rowBridgeLabel.textContent = 'Dupla conv. (JPY→USD)';
             spanBridge.textContent = `${formatUSD(conv.usdAmount)} (${conv.brandLabel})`;
           } else {
             rowBridge.classList.add('hidden');
@@ -2506,8 +2981,21 @@
         spanData.textContent =
           conv.mode === 'card_usd_ptax' ? state.rate.ptaxDate : (state.rate.commercialDate || state.rate.ptaxDate);
         spanTotal.textContent = conv.totalBrl.toFixed(2).replace('.', ',');
+      } else if (['CLP', 'COP', 'MXN', 'PEN'].includes(moeda)) {
+        // Moedas das eShops das Américas: motor multi-moeda (moeda -> USD via OpenER + bandeira -> PTAX/Comercial USD + Spread + IOF)
+        state.rate = await fetchLivePTAX();
+        const conv = convertCurrencyToBrl(valor, moeda, state.rate, state.fees);
+        if (rowBridge && spanBridge) {
+          rowBridge.classList.remove('hidden');
+          if (rowBridgeLabel) rowBridgeLabel.textContent = `Dupla conv. (${moeda}→USD)`;
+          spanBridge.textContent = `${formatUSD(conv.usdAmount)} (${conv.brandLabel})`;
+        }
+        if (baseLabel) baseLabel.textContent = `${conv.baseRateLabel}:`;
+        spanCotacao.textContent = conv.ptax.toFixed(4).replace('.', ',');
+        spanData.textContent = state.rate.ptaxDate;
+        spanTotal.textContent = conv.totalBrl.toFixed(2).replace('.', ',');
       } else {
-        // Outras moedas (USD, EUR, GBP, CAD, ARS): busca PTAX oficial do Banco Central do dia
+        // Outras moedas (USD, EUR, GBP, CAD): busca PTAX oficial do Banco Central do dia
         if (rowBridge) rowBridge.classList.add('hidden');
         if (baseLabel) baseLabel.textContent = `PTAX Oficial ${moeda} (Venda):`;
         const live = await fetchLatestCurrencyPTAX(moeda);
@@ -2598,15 +3086,25 @@
 
     if (selectMoeda) {
       selectMoeda.addEventListener('change', () => {
+        const cur = selectMoeda.value;
+        const brandLbl = document.querySelector('label[for="nb-calc-brand"]');
+        if (brandLbl) {
+          brandLbl.textContent = ['JPY', 'CLP', 'COP', 'MXN', 'PEN'].includes(cur)
+            ? `Bandeira (${cur}→USD)`
+            : 'Bandeira';
+        }
         const placeholders = {
           JPY: 'Ex: 7182',
           USD: 'Ex: 59.99',
+          CLP: 'Ex: 61990',
+          COP: 'Ex: 239900',
+          MXN: 'Ex: 1229',
+          PEN: 'Ex: 239',
           EUR: 'Ex: 59.99',
           GBP: 'Ex: 49.99',
           CAD: 'Ex: 79.99',
-          ARS: 'Ex: 45000',
         };
-        if (inputValor) inputValor.placeholder = placeholders[selectMoeda.value] || 'Ex: 100';
+        if (inputValor) inputValor.placeholder = placeholders[cur] || 'Ex: 100';
         if (inputValor && parseFloat(inputValor.value) > 0) {
           runNbCalcQuery();
         }
@@ -2628,6 +3126,7 @@
     initTheme();
     populatePaymentSelects();
     populateFilterOptions();
+    applyHashFromLocation();
     bindEvents();
     renderApp();
     refreshLiveRate(true);

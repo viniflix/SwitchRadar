@@ -1,12 +1,13 @@
 /**
- * SwitchRadar — Rastreador Automático de Preços (12h) via APIs Oficiais da Nintendo + Banco Central
+ * SwitchRadar — Rastreador Automático de Preços (12h) via APIs Oficiais da Nintendo + Banco Central + OpenER
  *
  * Como funciona (mesma técnica usada pelo eShop-Prices e Deku Deals):
  *  1. Lê todos os jogos de data/games.js que possuem nsuidBr e/ou nsuidJp.
  *  2. Consulta a API oficial de preços da Nintendo (api.ec.nintendo.com/v1/price) em lotes de 50 NSUIDs:
- *     - country=BR&lang=pt -> preço regular BR + promoção ativa BR + % desconto + data de término!
- *     - country=JP&lang=ja -> preço regular JP + promoção ativa JP + % desconto + data de término!
- *  3. Consulta a PTAX JPY do Banco Central (olinda.bcb.gov.br) para registro.
+ *     - BR (Brasil, BRL) + JP (Japão, JPY)
+ *     - Américas com cartão BR direto: CO (Colômbia, COP), CL (Chile, CLP), MX (México, MXN), PE (Peru, PEN), US (EUA, USD)
+ *       (todas compartilham exatamente os mesmos NSUIDs do bloco Nintendo of America!)
+ *  3. Consulta PTAX JPY (Banco Central Olinda) e taxas de câmbio USD-base (OpenER) para referência estática.
  *  4. Acumula histórico real em data/live-prices.json e gera data/live-prices.js para o frontend estático.
  *
  * Uso local:   node scripts/update-prices.mjs
@@ -21,6 +22,14 @@ const ROOT = path.resolve(__dirname, '..');
 const GAMES_FILE = path.join(ROOT, 'data', 'games.js');
 const LIVE_JSON = path.join(ROOT, 'data', 'live-prices.json');
 const LIVE_JS = path.join(ROOT, 'data', 'live-prices.js');
+
+const AMERICAS_REGIONS = [
+  { code: 'CO', lang: 'es', currency: 'COP', label: 'Colômbia' },
+  { code: 'CL', lang: 'es', currency: 'CLP', label: 'Chile' },
+  { code: 'MX', lang: 'es', currency: 'MXN', label: 'México' },
+  { code: 'PE', lang: 'es', currency: 'PEN', label: 'Peru' },
+  { code: 'US', lang: 'en', currency: 'USD', label: 'EUA' },
+];
 
 function loadCatalog() {
   const code = fs.readFileSync(GAMES_FILE, 'utf8');
@@ -48,7 +57,7 @@ async function fetchNintendoPriceBatch(country, lang, ids) {
     const url = `https://api.ec.nintendo.com/v1/price?country=${country}&lang=${lang}&ids=${chunk.join(',')}`;
     try {
       const resp = await fetch(url, {
-        headers: { 'User-Agent': 'SwitchJPDeals-PriceTracker/2.0' },
+        headers: { 'User-Agent': 'SwitchRadar-PriceTracker/3.0' },
       });
       if (!resp.ok) {
         console.warn(`[WARN] Nintendo Price API (${country}) HTTP ${resp.status} no lote ${i}`);
@@ -58,12 +67,14 @@ async function fetchNintendoPriceBatch(country, lang, ids) {
       for (const p of data.prices || []) {
         const reg = p.regular_price ? Number(p.regular_price.raw_value) : null;
         const disc = p.discount_price ? Number(p.discount_price.raw_value) : null;
+        const currency = p.regular_price?.currency || p.discount_price?.currency || null;
         const activePrice = disc != null && disc > 0 ? disc : reg;
         const discountPct =
           reg && disc && disc < reg ? Math.round(((reg - disc) / reg) * 100) : 0;
 
         map[String(p.title_id)] = {
           status: p.sales_status || 'unknown',
+          currency,
           regPrice: reg,
           salePrice: disc,
           currentPrice: activePrice,
@@ -75,8 +86,7 @@ async function fetchNintendoPriceBatch(country, lang, ids) {
     } catch (err) {
       console.warn(`[WARN] Falha ao consultar lote ${country} (${i}):`, err.message);
     }
-    // Pausa gentil de 180ms entre lotes
-    await new Promise((r) => setTimeout(r, 180));
+    await new Promise((r) => setTimeout(r, 140));
   }
   return map;
 }
@@ -106,10 +116,34 @@ async function fetchPtaxSnapshot() {
   return null;
 }
 
+async function fetchFxSnapshot() {
+  try {
+    const r = await fetch('https://open.er-api.com/v6/latest/USD');
+    if (!r.ok) return null;
+    const d = await r.json();
+    if (!d?.rates?.BRL) return null;
+    return {
+      updatedAt: d.time_last_update_utc || new Date().toISOString(),
+      ratesPerUsd: {
+        USD: 1,
+        BRL: Number(d.rates.BRL),
+        JPY: Number(d.rates.JPY),
+        COP: Number(d.rates.COP),
+        CLP: Number(d.rates.CLP),
+        MXN: Number(d.rates.MXN),
+        PEN: Number(d.rates.PEN),
+        EUR: Number(d.rates.EUR),
+        GBP: Number(d.rates.GBP),
+        CAD: Number(d.rates.CAD),
+      },
+    };
+  } catch (_) {}
+  return null;
+}
+
 function appendHistoryPoint(arr, date, price, note) {
   const list = Array.isArray(arr) ? [...arr] : [];
   const last = list[list.length - 1];
-  // Evita duplicar o mesmo preço consecutivo na mesma data ou sem alteração
   if (last && last.date === date) {
     last.price = price;
     last.note = note;
@@ -119,7 +153,6 @@ function appendHistoryPoint(arr, date, price, note) {
     return list;
   }
   list.push({ date, price, note });
-  // Mantém até os últimos 90 registros de mudança de preço por jogo
   return list.slice(-90);
 }
 
@@ -131,14 +164,23 @@ async function main() {
   const brIds = [...new Set(games.map((g) => g.nsuidBr).filter((id) => id && !String(id).startsWith('7005')).map(String))];
   const jpIds = [...new Set(games.map((g) => g.nsuidJp).filter((id) => id && !String(id).startsWith('7005')).map(String))];
 
-  console.log(`🔄 Iniciando sincronização oficial Nintendo Price API...`);
-  console.log(`   Jogos no catálogo: ${games.length} | NSUIDs BR: ${brIds.length} | NSUIDs JP: ${jpIds.length}`);
+  console.log(`Iniciando sincronização oficial Nintendo Price API (BR, JP + Américas: CO, CL, MX, PE, US)...`);
+  console.log(`   Jogos no catálogo: ${games.length} | NSUIDs Américas/BR: ${brIds.length} | NSUIDs JP: ${jpIds.length}`);
 
-  const [brMap, jpMap, ptax] = await Promise.all([
+  const [brMap, jpMap, ptax, fxSnapshot, ...americasResults] = await Promise.all([
     fetchNintendoPriceBatch('BR', 'pt', brIds),
     fetchNintendoPriceBatch('JP', 'ja', jpIds),
     fetchPtaxSnapshot(),
+    fetchFxSnapshot(),
+    ...AMERICAS_REGIONS.map((reg) => fetchNintendoPriceBatch(reg.code, reg.lang, brIds)),
   ]);
+
+  const americasMaps = {};
+  const americasStats = {};
+  AMERICAS_REGIONS.forEach((reg, idx) => {
+    americasMaps[reg.code] = americasResults[idx] || {};
+    americasStats[reg.code] = { synced: 0, activeSales: 0 };
+  });
 
   let brActiveSales = 0;
   let jpActiveSales = 0;
@@ -148,8 +190,11 @@ async function main() {
   const items = {};
   for (const g of games) {
     const oldItem = prev.items?.[g.id] || {};
-    const br = g.nsuidBr ? brMap[String(g.nsuidBr)] : null;
-    const jp = g.nsuidJp ? jpMap[String(g.nsuidJp)] : null;
+    const validBrId = g.nsuidBr && !String(g.nsuidBr).startsWith('7005') ? String(g.nsuidBr) : null;
+    const validJpId = g.nsuidJp && !String(g.nsuidJp).startsWith('7005') ? String(g.nsuidJp) : null;
+
+    const br = validBrId ? brMap[validBrId] : null;
+    const jp = validJpId ? jpMap[validJpId] : null;
 
     if (br && br.currentPrice != null) brMatched++;
     if (jp && jp.currentPrice != null) jpMatched++;
@@ -184,32 +229,57 @@ async function main() {
           )
         : oldItem.jpHistory || [];
 
+    // Preços das eShops das Américas (CO, CL, MX, PE, US)
+    const americas = {};
+    if (validBrId) {
+      for (const reg of AMERICAS_REGIONS) {
+        const entry = americasMaps[reg.code][validBrId];
+        if (entry && entry.currentPrice != null && entry.currentPrice > 0) {
+          americasStats[reg.code].synced++;
+          if (entry.onSale) americasStats[reg.code].activeSales++;
+          americas[reg.code] = {
+            cur: entry.currency || reg.currency,
+            reg: entry.regPrice,
+            curP: entry.currentPrice,
+            sale: entry.onSale,
+            pct: entry.discountPct || 0,
+            ends: entry.saleEnds || null,
+          };
+        } else if (oldItem.americas?.[reg.code]) {
+          americas[reg.code] = oldItem.americas[reg.code];
+        }
+      }
+    }
+
     items[g.id] = {
-      brReg: g.nsuidBr ? (br?.regPrice ?? oldItem.brReg ?? null) : null,
-      brCurrent: g.nsuidBr ? (br?.currentPrice ?? oldItem.brCurrent ?? null) : null,
-      brOnSale: Boolean(g.nsuidBr && br?.onSale),
-      brDiscountPct: g.nsuidBr ? (br?.discountPct || 0) : 0,
-      brSaleEnds: g.nsuidBr ? (br?.saleEnds || null) : null,
-      brLowestObserved: g.nsuidBr ? brLowestObserved : null,
-      jpReg: g.nsuidJp ? (jp?.regPrice ?? oldItem.jpReg ?? null) : null,
-      jpCurrent: g.nsuidJp ? (jp?.currentPrice ?? oldItem.jpCurrent ?? null) : null,
-      jpOnSale: Boolean(g.nsuidJp && jp?.onSale),
-      jpDiscountPct: g.nsuidJp ? (jp?.discountPct || 0) : 0,
-      jpSaleEnds: g.nsuidJp ? (jp?.saleEnds || null) : null,
-      brHistory: g.nsuidBr ? brHistory : [],
-      jpHistory: g.nsuidJp ? jpHistory : [],
+      brReg: validBrId ? (br?.regPrice ?? oldItem.brReg ?? null) : null,
+      brCurrent: validBrId ? (br?.currentPrice ?? oldItem.brCurrent ?? null) : null,
+      brOnSale: Boolean(validBrId && br?.onSale),
+      brDiscountPct: validBrId ? (br?.discountPct || 0) : 0,
+      brSaleEnds: validBrId ? (br?.saleEnds || null) : null,
+      brLowestObserved: validBrId ? brLowestObserved : null,
+      jpReg: validJpId ? (jp?.regPrice ?? oldItem.jpReg ?? null) : null,
+      jpCurrent: validJpId ? (jp?.currentPrice ?? oldItem.jpCurrent ?? null) : null,
+      jpOnSale: Boolean(validJpId && jp?.onSale),
+      jpDiscountPct: validJpId ? (jp?.discountPct || 0) : 0,
+      jpSaleEnds: validJpId ? (jp?.saleEnds || null) : null,
+      americas,
+      brHistory: validBrId ? brHistory : [],
+      jpHistory: validJpId ? jpHistory : [],
     };
   }
 
   const output = {
     updatedAt: new Date().toISOString(),
     ptaxSnapshot: ptax,
+    fxSnapshot: fxSnapshot || prev.fxSnapshot || null,
     stats: {
       totalGames: games.length,
       brSynced: brMatched,
       jpSynced: jpMatched,
       brActiveSales,
       jpActiveSales,
+      americas: americasStats,
     },
     items,
   };
@@ -221,13 +291,16 @@ async function main() {
     'utf8'
   );
 
-  console.log(`✅ Sincronização concluída!`);
-  console.log(`   BR sincronizados: ${brMatched} (${brActiveSales} em promoção ativa!)`);
-  console.log(`   JP sincronizados: ${jpMatched} (${jpActiveSales} em promoção ativa!)`);
+  console.log(`Sincronização concluída.`);
+  console.log(`   BR: ${brMatched} (${brActiveSales} em oferta) | JP: ${jpMatched} (${jpActiveSales} em oferta)`);
+  for (const reg of AMERICAS_REGIONS) {
+    const st = americasStats[reg.code];
+    console.log(`   ${reg.code} (${reg.label}): ${st.synced} sincronizados (${st.activeSales} em oferta)`);
+  }
   console.log(`   Arquivos atualizados: data/live-prices.json e data/live-prices.js`);
 }
 
 main().catch((err) => {
-  console.error('❌ Erro no rastreador de preços:', err);
+  console.error('Erro no rastreador de preços:', err);
   process.exit(1);
 });

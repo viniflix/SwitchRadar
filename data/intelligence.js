@@ -190,13 +190,31 @@
 
   /**
    * Motor de Veredito Inteligente:
-   * - 'buy_jp': Amazon JP é mais barato que o BR cheio E (mais barato que o menor histórico BR OU no máximo R$ 15 acima de uma promo rara anual)
-   * - 'wait_br': Amazon JP ganha do BR cheio hoje, MAS a eShop Brasil costuma fazer promoções bem mais baratas!
-   * - 'buy_br': Já está mais barato (ou empatado) comprando no Brasil hoje mesmo!
+   * - 'buy_americas': Uma eShop das Américas (CO/CL/MX/PE/US, cartão BR direto no Switch) vence tanto JP quanto BR hoje (e fica próxima/abaixo do piso BR)
+   * - 'buy_jp': Amazon JP é mais barato que o BR cheio E (mais barato que o menor histórico BR OU no máximo R$ 16 acima de uma promo rara anual)
+   * - 'wait_br': Ganha do BR cheio hoje, MAS a eShop Brasil costuma fazer promoções bem mais baratas
+   * - 'buy_br': Já está mais barato (ou empatado) comprando no Brasil hoje mesmo
    */
-  function computeVerdict(jpBrl, effectiveBr, brLowest, saleFreq) {
+  function computeVerdict(jpBrl, effectiveBr, brLowest, saleFreq, bestAmericas = null) {
     const fmt = global.CardExchange.formatBRL;
     const fmtApprox = global.CardExchange.formatApproxBRL;
+    const rareTolerance = saleFreq === 'rare' || saleFreq === 'never' ? 16 : 6;
+
+    if (
+      bestAmericas &&
+      bestAmericas.brl < Math.min(jpBrl, effectiveBr) - 2 &&
+      bestAmericas.brl <= brLowest + rareTolerance
+    ) {
+      const saveVsBr = effectiveBr - bestAmericas.brl;
+      return {
+        code: 'buy_americas',
+        label: `Melhor na eShop ${bestAmericas.label}`,
+        shortLabel: `eShop ${bestAmericas.code}`,
+        cls: 'verdict--americas',
+        reason: `A eShop ${bestAmericas.label} (${fmtApprox(bestAmericas.brl)}) supera tanto o Japão (${fmtApprox(jpBrl)}) quanto o Brasil (${fmt(effectiveBr)}) hoje — economia de ${fmtApprox(saveVsBr)} comprando direto no Switch.`,
+      };
+    }
+
     if (jpBrl >= effectiveBr - 3) {
       return {
         code: 'buy_br',
@@ -208,8 +226,8 @@
     }
 
     // Se JP ganha até do menor histórico BR (ou passa por menos de R$ 16 numa promo rara da Nintendo)
-    const rareTolerance = saleFreq === 'rare' || saleFreq === 'never' ? 16 : 0;
-    if (jpBrl <= brLowest + rareTolerance) {
+    const jpRareTol = saleFreq === 'rare' || saleFreq === 'never' ? 16 : 0;
+    if (jpBrl <= brLowest + jpRareTol) {
       const beatsAllTime = jpBrl <= brLowest;
       return {
         code: 'buy_jp',
@@ -254,6 +272,10 @@
       eshopBr: game.eshopBrUrl || `https://www.nintendo.com/pt-br/search/#q=${q}&p=1&cat=gme&sort=df`,
       eshopJp: game.nsuidJp ? `https://store-jp.nintendo.com/item/software/D${game.nsuidJp}` : `https://store-jp.nintendo.com/search/?q=${q}`,
       nuuvem: `https://www.nuuvem.com/br-pt/catalog/platforms/nintendo/search/${q}`,
+      hypeGames: `https://hype.games/br/nintendo-eshop`,
+      playAsiaJp: `https://www.play-asia.com/search/nintendo+eshop+card+japan`,
+      seagmJp: `https://www.seagm.com/nintendo-eshop-card-japan`,
+      nintendoAccount: `https://accounts.nintendo.com/`,
       enebaGame: `https://www.eneba.com/br/store/all?text=${q}&platforms[]=NINTENDO`,
       enebaJpGiftCard: `https://www.eneba.com/br/store/nintendo-eshop-cards?regions[]=japan`,
       enebaBrGiftCard: `https://www.eneba.com/br/store/nintendo-eshop-cards?regions[]=brazil`,
@@ -336,7 +358,14 @@
     let priceTitle = `${jpStore} abaixo do piso histórico BR`;
     let priceBody = `${fmtApprox(game.brl)} (${fmtY(game.effectiveJpy)}), economia de ${fmtApprox(game.savingsBrl)} (-${game.savingsPct.toFixed(0)}%) sobre a eShop BR (${fmt(game.effectiveBr)}) e ${fmtApprox(Math.max(0, game.savingsVsLow))} abaixo do piso BR (${fmt(game.brLowest)}).`;
 
-    if (game.verdict.code === 'buy_br') {
+    if (game.verdict.code === 'buy_americas' && game.bestAmericas) {
+      const am = game.bestAmericas;
+      const saveVsBr = game.effectiveBr - am.brl;
+      const saveVsJp = game.brl - am.brl;
+      priceSignal = 'good';
+      priceTitle = `Menor preço na eShop ${am.label} (${am.rawFormatted})`;
+      priceBody = `${fmtApprox(am.brl)} já com câmbio + taxas — economiza ${fmtApprox(saveVsBr)} sobre a eShop BR (${fmt(game.effectiveBr)}) e ${fmtApprox(saveVsJp)} sobre o Japão (${fmtApprox(game.brl)}).`;
+    } else if (game.verdict.code === 'buy_br') {
       priceSignal = 'bad';
       priceTitle = game.brOnSaleLive
         ? `Oferta ativa na eShop Brasil (-${game.brDiscountPctLive}%)`
@@ -373,16 +402,29 @@
     let actionTone = 'good';
     let strategySteps = [];
 
-    if (game.verdict.code === 'buy_jp') {
+    if (game.verdict.code === 'buy_americas' && game.bestAmericas) {
+      const am = game.bestAmericas;
+      actionHeadline = `Melhor na eShop ${am.label} · ${fmtApprox(am.brl)}`;
+      actionTone = 'good';
+      strategySteps = [
+        `Altere o país da sua Conta Nintendo para ${am.label} em accounts.nintendo.com (necessário saldo R$ 0,00 e sem renovação automática do NSO).`,
+        `Abra a Nintendo eShop direto no Switch e pague ${am.rawFormatted} (${fmtApprox(am.brl)}) com seu cartão internacional BR ou conta global (Wise, Nomad, Revolut, ARQ).`,
+        am.code === 'US'
+          ? `Nos EUA, informe um ZIP Code sem imposto estadual (ex.: 99701 Alasca ou 19701 Delaware) e volte para o Brasil logo após o download.`
+          : `Como cobra o valor exato no cartão (sem sobrar saldo preso), volte o país da conta para Brasil imediatamente após comprar.`,
+      ];
+    } else if (game.verdict.code === 'buy_jp') {
       actionHeadline =
         game.savingsVsLow >= 0
           ? `Melhor no Japão · ${jpStore} abaixo do piso BR`
           : `Melhor no Japão · boa economia na ${jpStore}`;
       actionTone = 'good';
       strategySteps = [
-        `${game.isAmazonDirect ? 'Código online na Amazon JP' : 'Digital na eShop JP'} por ${fmtApprox(game.brl)} (${fmtY(game.effectiveJpy)} — pague sempre em JPY no checkout).`,
-        `Para parcelar em reais ou usar PIX: verifique cupons na Nuuvem BR (tabela ${fmt(brRegVal)}).`,
-        `Gift Card JP na Eneba só compensa abaixo de ${fmtApprox(game.brl)} já incluindo ~9% de taxa.`,
+        game.isAmazonDirect
+          ? `Compre o código online na Amazon JP (${fmtY(game.effectiveJpy)} · ${fmtApprox(game.brl)}) pagando sempre em JPY. A chave chega por e-mail em até 2 horas.`
+          : `Oferta na eShop JP (${fmtY(game.effectiveJpy)} · ${fmtApprox(game.brl)}). Como a eShop JP não aceita cartão BR direto, use Gift Card JP (Play-Asia/SEAGM) em conta secundária japonesa.`,
+        `Para resgatar código da Amazon JP: troque o país para Japão em accounts.nintendo.com (saldo zerado), ative os 16 dígitos no Switch e volte para o Brasil.`,
+        `Se preferir PIX ou parcelamento em reais: verifique cupons na Nuuvem BR ou Hype Games (tabela BR ${fmt(brRegVal)}).`,
       ];
     } else if (game.verdict.code === 'wait_br') {
       actionHeadline = `Aguardar promoção BR · piso de ${fmt(game.brLowest)}`;
@@ -390,7 +432,7 @@
       strategySteps = [
         `Consulte o histórico no eShop-Prices — descontos para ~${fmt(game.brLowest)} ocorrem com frequência "${saleFreqLabel(game.saleFreq)}".`,
         `Evite pagar ${fmtApprox(game.brl)} na ${jpStore} fora de oferta se não houver urgência.`,
-        `Acompanhe também Nuuvem BR e Eneba (somando ~9% no checkout).`,
+        `Quando entrar em oferta no Brasil, acumule com Gift Card BR com cupom na Nuuvem ou Hype Games.`,
       ];
     } else {
       actionHeadline = game.brOnSaleLive
@@ -400,14 +442,19 @@
       strategySteps = [
         game.brOnSaleLive
           ? `A eShop Brasil está com -${game.brDiscountPctLive}% (${fmt(game.effectiveBr)} vs. ${fmt(brRegVal)}), abaixo da ${jpStore} (${fmtApprox(game.brl)}).`
-          : `A eShop Brasil (${fmt(game.effectiveBr)}) supera a ${jpStore} (${fmtApprox(game.brl)}) sem IOF.`,
-        `Verifique cupons ou cashback na Nuuvem BR e gift cards BR com desconto.`,
+          : `A eShop Brasil (${fmt(game.effectiveBr)}) supera a ${jpStore} (${fmtApprox(game.brl)}) sem IOF nem troca de região.`,
+        `Verifique cupons ou cashback em Gift Cards oficiais BR na Nuuvem ou Hype Games para economizar ainda mais no PIX.`,
       ];
     }
 
     // Score de Oportunidade (0-100)
     let dealScore = 0;
-    if (game.verdict.code === 'buy_jp') {
+    if (game.verdict.code === 'buy_americas' && game.bestAmericas) {
+      const amPct = game.effectiveBr > 0 ? ((game.effectiveBr - game.bestAmericas.brl) / game.effectiveBr) * 100 : 0;
+      dealScore = 52 + Math.min(36, amPct) + (game.bestAmericas.brl <= game.brLowest ? 12 : 4);
+      if (game.language === 'pt-br') dealScore += 6;
+      if (game.platform === 'switch2' || game.platform === 'switch2_edition') dealScore += 5;
+    } else if (game.verdict.code === 'buy_jp') {
       dealScore = 50 + Math.min(35, game.savingsPct) + (game.savingsVsLow >= 0 ? 15 : 5);
       if (game.language === 'pt-br') dealScore += 8;
       if (game.language === 'jp-only') dealScore -= 25;
