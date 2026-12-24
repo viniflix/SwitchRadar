@@ -1,0 +1,37 @@
+name: Atualizar Preços Nintendo eShop (BR & JP) a cada 12h
+
+on:
+  schedule:
+    # Roda automaticamente todo dia às 08:00 e 20:00 (UTC) = 05:00 e 17:00 (Brasília)
+    - cron: '0 8,20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Buscar preços ao vivo nas APIs oficiais da Nintendo (BR & JP) + BCB PTAX
+        run: node scripts/update-prices.mjs
+
+      - name: Commit e push se houve atualização de preços
+        run: |
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/live-prices.json data/live-prices.js
+          if git diff --staged --quiet; then
+            echo "Nenhuma alteração de preço detectada."
+          else
+            git commit -m "chore: atualiza preços ao vivo Nintendo eShop BR & JP"
+            git push
+          fi
