@@ -62,7 +62,11 @@
               <p class="muted-small">Adicione novos códigos online ou exporte seus jogos comprados, wishlist e cotações salvas.</p>
             </div>
             <div class="popover-inline-row">
-              <button class="button button--brand" id="btn-open-add-game">
+              <button class="button button--brand" id="btn-open-verify">
+                <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                <span>Verificar preços Amazon JP</span>
+              </button>
+              <button class="button" id="btn-open-add-game">
                 <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
                 <span>Adicionar jogo</span>
               </button>
@@ -370,6 +374,22 @@
           <button type="submit" class="button button--brand">Salvar no catálogo</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Modal: Fila de verificação de preços da Amazon JP -->
+  <div class="modal-backdrop hidden" id="verify-modal" role="dialog" aria-modal="true" aria-labelledby="verify-title">
+    <div class="well modal-well modal-well--wide">
+      <div class="modal-head">
+        <h3 class="modal-title-row" id="verify-title">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>Verificar preços na Amazon JP</span>
+        </h3>
+        <button class="button button--icon" id="btn-close-verify" aria-label="Fechar">
+          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div id="verify-modal-body" class="modal-body-scroll"></div>
     </div>
   </div>
 

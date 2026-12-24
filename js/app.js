@@ -102,6 +102,8 @@
       altStorePrices: {},
       customGames: [],
       notes: {},
+      amazonCaptures: {},
+      amazonAsin: {},
     };
   }
 
@@ -190,15 +192,117 @@
     }
   }
 
+  // ---------- Frescor do preço Amazon JP: verificado, estimado ou desatualizado ----------
+  const AMAZON_STALE_DAYS = 7;
+  let amazonFactorCache = { key: '', byPublisher: {}, global: 0.9 };
+
+  function daysSinceIso(iso) {
+    const t = new Date(iso).getTime();
+    if (!t) return 999;
+    return Math.max(0, Math.floor((Date.now() - t) / 86400000));
+  }
+
+  function medianOf(arr) {
+    const s = [...arr].sort((a, b) => a - b);
+    const m = Math.floor(s.length / 2);
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  }
+
+  function getAmazonFactors() {
+    const caps = state.user.amazonCaptures || {};
+    const key = `${Object.keys(caps).length}:${Object.values(caps).reduce((s, c) => s + (c.ts || 0), 0)}:${window.LIVE_PRICES?.updatedAt || ''}`;
+    if (amazonFactorCache.key === key) return amazonFactorCache;
+    const samples = {};
+    const all = [];
+    for (const g of window.CATALOG_GAMES) {
+      const live = getLiveEntry(g.id);
+      if (!live || !(live.jpReg > 0)) continue;
+      const cap = caps[g.id];
+      let price = null;
+      if (cap && cap.price > 0) price = cap.price;
+      else if (g.sourceType !== 'eshop_jp' && g.priceJpy > 0) price = g.priceJpy;
+      if (!price) continue;
+      const ratio = price / live.jpReg;
+      if (ratio < 0.5 || ratio > 1.05) continue;
+      const pub = (g.publisher || 'x').toLowerCase();
+      (samples[pub] = samples[pub] || []).push(ratio);
+      all.push(ratio);
+    }
+    const byPublisher = {};
+    for (const [pub, arr] of Object.entries(samples)) {
+      if (arr.length >= 3) byPublisher[pub] = medianOf(arr);
+    }
+    amazonFactorCache = { key, byPublisher, global: all.length >= 5 ? medianOf(all) : 0.9 };
+    return amazonFactorCache;
+  }
+
+  /**
+   * Define o preço da Amazon JP usado nos cálculos e o seu nível de confiança:
+   *  - verified: capturado/curado há até 7 dias
+   *  - estimated: mais antigo, recalculado pelo preço ao vivo da eShop JP × fator de desconto aprendido por publisher
+   *  - stale: mais antigo e sem referência ao vivo para estimar
+   */
+  function resolveAmazonPrice(game, live, capture) {
+    const histLast = (game.priceHistory || []).slice(-1)[0];
+    const catalogDate = histLast ? histLast.date : null;
+    const sources = [];
+    if (capture && capture.price > 0) {
+      sources.push({ price: capture.price, ageDays: daysSinceIso(capture.ts), checkedAt: capture.ts, kind: 'capture' });
+    }
+    if (game.sourceType !== 'eshop_jp' && game.priceJpy > 0 && catalogDate) {
+      sources.push({ price: game.priceJpy, ageDays: daysSinceIso(catalogDate + 'T12:00:00'), checkedAt: catalogDate, kind: 'catalog' });
+    }
+    sources.sort((a, b) => a.ageDays - b.ageDays);
+    const newest = sources[0];
+    if (newest && newest.ageDays <= AMAZON_STALE_DAYS) {
+      return { price: newest.price, status: 'verified', ageDays: newest.ageDays, checkedAt: newest.checkedAt };
+    }
+    const ref = live && live.jpCurrent > 0 ? live.jpCurrent : null;
+    if (ref) {
+      const f = getAmazonFactors();
+      const factor = f.byPublisher[(game.publisher || 'x').toLowerCase()] || f.global;
+      return {
+        price: Math.round(ref * factor),
+        status: 'estimated',
+        ageDays: newest ? newest.ageDays : null,
+        checkedAt: newest ? newest.checkedAt : null,
+        factor,
+      };
+    }
+    return {
+      price: newest ? newest.price : game.priceJpy,
+      status: 'stale',
+      ageDays: newest ? newest.ageDays : null,
+      checkedAt: newest ? newest.checkedAt : null,
+    };
+  }
+
+  function freshnessBadge(g) {
+    if (!g.isAmazonDirect || !g.amazonStatus) return '';
+    if (g.amazonStatus === 'verified') {
+      const d = g.amazonAgeDays || 0;
+      return `<span class="fresh-badge fresh-badge--ok" title="Preço da Amazon JP confirmado">${d === 0 ? 'Verificado hoje' : `Verificado há ${d}d`}</span>`;
+    }
+    if (g.amazonStatus === 'estimated') {
+      return `<span class="fresh-badge fresh-badge--est" title="Estimado pela eShop JP × desconto típico da Amazon. Confirme antes de comprar.">Estimado</span>`;
+    }
+    return `<span class="fresh-badge fresh-badge--stale" title="Sem verificação recente e sem referência ao vivo">Desatualizado</span>`;
+  }
+
   function computeGame(game) {
     const live = getLiveEntry(game.id);
-    const isAmazonDirect = game.sourceType !== 'eshop_jp';
 
-    // Preço JP: respeita override manual; senão pega o menor entre Amazon JP e promoção ao vivo na eShop JP!
+    // Preço JP: respeita override manual; senão usa o preço Amazon (verificado/capturado/estimado) ou a promoção ao vivo na eShop JP
     const manualJpy = state.user.overridePriceJpy[game.id];
-    const baseJpy = typeof manualJpy === 'number' && manualJpy > 0 ? manualJpy : game.priceJpy;
     const jpLiveCurrent = live && live.jpCurrent > 0 ? live.jpCurrent : null;
     const jpOnSaleLive = Boolean(live && live.jpOnSale);
+
+    const capture = state.user.amazonCaptures[game.id] || null;
+    const linkedAsin = state.user.amazonAsin[game.id] || null;
+    const isAmazonDirect = game.sourceType !== 'eshop_jp' || Boolean(capture);
+    const amazonUrl = linkedAsin ? `https://www.amazon.co.jp/dp/${linkedAsin}` : game.amazonUrl;
+    const amz = isAmazonDirect ? resolveAmazonPrice(game, live, capture) : null;
+    const baseJpy = typeof manualJpy === 'number' && manualJpy > 0 ? manualJpy : amz ? amz.price : game.priceJpy;
     const jpy =
       typeof manualJpy === 'number' && manualJpy > 0
         ? manualJpy
@@ -207,6 +311,9 @@
         : jpLiveCurrent && jpLiveCurrent < baseJpy
         ? jpLiveCurrent
         : baseJpy;
+    const amazonStatus = amz ? amz.status : null;
+    const amazonAgeDays = amz ? amz.ageDays : null;
+    const amazonPromoHint = Boolean(isAmazonDirect && jpOnSaleLive && amz && amz.status !== 'verified');
 
     // Preço BR: usa preço ao vivo sincronizado da API oficial da Nintendo BR (incluindo promoção ativa!)
     const manualBr = state.user.overridePriceBr[game.id];
@@ -279,7 +386,7 @@
     // Melhor opção real disponível hoje (entre Amazon JP / eShop JP, eShop BR e eShops das Américas)
     const jpIsEshopBetter = !isAmazonDirect || (jpLiveCurrent && jpLiveCurrent < baseJpy && !(typeof manualJpy === 'number' && manualJpy > 0));
     const jpStoreId = jpIsEshopBetter ? 'eshop_jp' : 'amazon_jp';
-    const storeUrls = buildStoreUrls(game);
+    const storeUrls = buildStoreUrls({ ...game, amazonUrl });
 
     const candidates = [
       {
@@ -376,6 +483,12 @@
 
     const computed = {
       ...game,
+      amazonUrl,
+      amazonStatus,
+      amazonAgeDays,
+      amazonCheckedAt: amz ? amz.checkedAt : null,
+      amazonPromoHint,
+      isAmazonLinked: Boolean(linkedAsin),
       isAmazonDirect,
       effectiveJpy: jpy,
       effectiveBr: brPrice,
@@ -405,7 +518,7 @@
         enebaFinal,
         nuuvemPrice,
       },
-      storeUrls,
+      storeUrls: buildStoreUrls({ ...game, amazonUrl }),
       isOwned: !!state.user.ownedGames[game.id],
       isWish: !!state.user.wishlist[game.id],
       isCompared: state.compareIds.includes(game.id),
@@ -1063,7 +1176,7 @@
             ? `<span>${escapeHtml(best.rawFormatted)}</span><span>·</span><span>BR <del>${formatBRL(g.effectiveBr)}</del></span>`
             : best.storeId === 'eshop_br'
             ? `<span>eShop BR${g.brOnSaleLive ? ` <del>${formatBRL(g.brReg)}</del>` : ''}</span><span>·</span><span>JP ${formatApproxBRL(g.brl)}</span>`
-            : `<span>${formatJPY(g.effectiveJpy)}</span><span>·</span><span>BR ${g.brOnSaleLive ? `<strong style="color:var(--sem-info)">${formatBRL(g.effectiveBr)}</strong>` : `<del>${formatBRL(g.effectiveBr)}</del>`}</span>`;
+            : `<span>${formatJPY(g.effectiveJpy)}</span><span>·</span><span>BR ${g.brOnSaleLive ? `<strong style="color:var(--sem-info)">${formatBRL(g.effectiveBr)}</strong>` : `<del>${formatBRL(g.effectiveBr)}</del>`}</span>${best.storeId === 'amazon_jp' ? freshnessBadge(g) : ''}`;
 
         const rowCtaHtml =
           best.storeId === 'eshop_americas'
@@ -1590,6 +1703,7 @@
           : g.discountAmazonPct > 0
           ? `-${g.discountAmazonPct}% na Amazon JP · ${formatJPY(g.effectiveJpy)} (key até 2h)`
           : `Digital JP · ${formatJPY(g.effectiveJpy)}`,
+        freshHtml: g.isAmazonDirect ? freshnessBadge(g) : '',
         price: g.brl,
         isApprox: true,
         oldPrice: g.listPriceJpy && g.listPriceJpy > g.effectiveJpy ? convertJpyToBrl(g.listPriceJpy, state.rate, state.fees).totalBrl : null,
@@ -1693,7 +1807,7 @@
         <tr>
           <td class="medal-cell">${r.price != null ? `<span class="rank-num ${i === 0 ? 'rank-num--1' : ''}">${i + 1}</span>` : '<span class="meta-sep">–</span>'}</td>
           <td><div class="country-cell">${r.icon}<span>${escapeHtml(r.name)}</span></div></td>
-          <td class="muted-small" style="margin:0;">${escapeHtml(r.detail)}</td>
+          <td class="muted-small" style="margin:0;">${escapeHtml(r.detail)}${r.freshHtml ? ` ${r.freshHtml}` : ''}</td>
           <td class="col-right">
             ${r.price != null
               ? `<div class="price-cell-stack">${r.oldPrice ? `<del>${r.isApprox ? formatApproxBRL(r.oldPrice) : formatBRL(r.oldPrice)}</del>` : ''}<strong>${r.isApprox ? formatApproxBRL(r.price) : formatBRL(r.price)}</strong></div>`
@@ -1825,6 +1939,9 @@
           <div class="well detail-well">
             <div class="simple-title" style="margin-bottom:12px;">${icon('shopping-bag', { size: 13 })} Comparativo de lojas</div>
             ${g.language === 'jp-only' ? `<aside class="as-banner as-banner--warning"><span>${icon('globe', { size: 15 })}</span><div><strong>Idioma:</strong> ${escapeHtml(g.languageNote)}</div></aside>` : ''}
+
+            ${g.amazonPromoHint ? `<aside class="as-banner as-banner--info"><span>${icon('tag', { size: 15 })}</span><div><strong>Promoção na eShop JP (-${g.jpDiscountPctLive}%).</strong> A Amazon JP costuma acompanhar — confira o preço real antes de comprar${g.amazonStatus === 'estimated' ? ' (o valor abaixo é estimado)' : ''}.</div></aside>` : ''}
+            ${g.isAmazonDirect && g.amazonStatus !== 'verified' ? `<div class="verify-inline"><span class="muted-small" style="margin:0;">Confirmar preço na Amazon JP:</span><form class="verify-inline-form js-verify-form" data-game-id="${g.id}"><input type="number" min="100" max="30000" step="1" placeholder="¥" aria-label="Preço em ienes" required /><button type="submit" class="button button--sm">Salvar ¥</button></form></div>` : ''}
 
             <table class="prices-table">
               <thead>
@@ -2252,6 +2369,19 @@
 
   function applyHashFromLocation() {
     const h = (window.location.hash || '').replace(/^#/, '');
+    if (h.startsWith('capture=')) {
+      const capturedId = handleCaptureHash(h.slice(8));
+      if (capturedId) {
+        state.detailGameId = capturedId;
+        state.buyGuideTab = null;
+        syncUrlHash();
+        return;
+      }
+      state.detailGameId = null;
+      state.section = 'games';
+      syncUrlHash();
+      return;
+    }
     if (h.startsWith('game=')) {
       const id = decodeURIComponent(h.slice(5));
       if (getRawCatalog().some((x) => x.id === id)) {
@@ -2431,6 +2561,27 @@
       syncCardPresetUI();
       renderApp();
       showToast('Restaurado para Cartão Padrão (4% + 3,50% IOF · Mastercard).');
+    });
+
+    document.getElementById('btn-open-verify').addEventListener('click', () => {
+      closePopovers();
+      openVerifyModal();
+    });
+    document.getElementById('btn-close-verify').addEventListener('click', closeVerifyModal);
+    document.getElementById('verify-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'verify-modal') closeVerifyModal();
+    });
+    document.addEventListener('submit', (e) => {
+      const form = e.target.closest('.js-verify-form');
+      if (!form) return;
+      e.preventDefault();
+      const price = parseInt(form.querySelector('input').value, 10);
+      if (!(price >= 100 && price <= 30000)) { showToast('Informe um preço em ¥ entre 100 e 30.000.'); return; }
+      saveAmazonCapture(form.dataset.gameId, price, null);
+      const g = getRawCatalog().find((x) => x.id === form.dataset.gameId);
+      showToast(`${g ? g.title : 'Jogo'}: ${formatJPY(price)} verificado hoje.`);
+      renderApp();
+      if (!document.getElementById('verify-modal').classList.contains('hidden')) renderVerifyQueue();
     });
 
     // Adicionar jogo customizado
@@ -2745,10 +2896,15 @@
       if (e.key === 'Escape') {
         const cmpModal = document.getElementById('compare-modal');
         const addModal = document.getElementById('add-game-modal');
+        const verifyModal = document.getElementById('verify-modal');
         const menuPop = document.getElementById('menu-popover');
         const calcWid = document.getElementById('nb-calc-widget');
 
         // Fecha em camadas: primeiro modais/popovers/calculadora; só sai da página do jogo se nenhum overlay estiver aberto
+        if (verifyModal && !verifyModal.classList.contains('hidden')) {
+          closeVerifyModal();
+          return;
+        }
         if (cmpModal && !cmpModal.classList.contains('hidden')) {
           cmpModal.classList.add('hidden');
           return;
@@ -3120,6 +3276,137 @@
         runNbCalcQuery();
       });
     }
+  }
+
+  // ---------- Captura e Verificação de Preços da Amazon JP ----------
+  function saveAmazonCapture(gameId, price, asin) {
+    state.user.amazonCaptures[gameId] = { price, ts: Date.now(), asin: asin || null };
+    if (asin) state.user.amazonAsin[gameId] = asin;
+    saveUserState();
+  }
+
+  function normCjk(s) {
+    return String(s || '')
+      .toLowerCase()
+      .replace(/【.*?】|\[.*?\]|\(.*?\)|（.*?）/g, '')
+      .replace(/オンラインコード版|ダウンロード版|nintendo switch 2|nintendo switch|switch 2|ニンテンドースイッチ|\|/g, '')
+      .replace(/[\s\-–—:：!！?？・,.'’"“”&＆+™®]/g, '');
+  }
+
+  function matchGameByAmazon(payload) {
+    const raw = getRawCatalog();
+    const byId = raw.find((g) => g.id === payload.asin || state.user.amazonAsin[g.id] === payload.asin);
+    if (byId) return byId;
+    const nt = normCjk(payload.title);
+    const wantSw2 = /switch 2|スイッチ ?2/i.test(payload.title || '');
+    const scored = [];
+    for (const g of raw) {
+      const jt = normCjk((g.jpTitle || '').split('|')[0]);
+      const et = normCjk(g.title);
+      let s = 0;
+      if (jt.length >= 3 && nt.includes(jt)) s = jt.length;
+      else if (et.length >= 5 && nt.includes(et)) s = et.length * 0.9;
+      if (!s) continue;
+      const isSw2 = g.platform === 'switch2' || g.platform === 'switch2_edition';
+      if (wantSw2 === isSw2) s += 0.5;
+      scored.push({ g, s });
+    }
+    scored.sort((a, b) => b.s - a.s);
+    if (!scored.length) return null;
+    if (scored[1] && scored[1].s >= scored[0].s * 0.95) return null;
+    return scored[0].g;
+  }
+
+  function handleCaptureHash(b64) {
+    try {
+      const payload = JSON.parse(decodeURIComponent(escape(atob(b64))));
+      const price = Number(payload.price);
+      if (!payload.asin || !(price >= 100 && price <= 30000)) throw new Error('payload');
+      const game = matchGameByAmazon(payload);
+      if (!game) {
+        showToast(`ASIN ${payload.asin} não encontrado no catálogo. Adicione em Menu → Adicionar jogo.`);
+        return null;
+      }
+      saveAmazonCapture(game.id, price, payload.asin);
+      const catalogPrice = game.priceJpy || price;
+      const drift = Math.abs(price - catalogPrice) / catalogPrice;
+      showToast(`${game.title}: ${formatJPY(price)} salvo${drift > 0.5 ? ' (confira: difere muito do catálogo)' : ''}.`);
+      return game.id;
+    } catch (_) {
+      showToast('Captura inválida. Gere novamente pelo botão na página da Amazon JP.');
+      return null;
+    }
+  }
+
+  function openVerifyModal() {
+    document.getElementById('verify-modal').classList.remove('hidden');
+    renderVerifyQueue();
+  }
+
+  function closeVerifyModal() {
+    document.getElementById('verify-modal').classList.add('hidden');
+  }
+
+  function renderVerifyQueue() {
+    const body = document.getElementById('verify-modal-body');
+    if (!body) return;
+    const games = getAllGames();
+    const counts = { verified: 0, estimated: 0, stale: 0, unlinked: 0 };
+    games.forEach((g) => {
+      if (!g.isAmazonDirect) counts.unlinked++;
+      else counts[g.amazonStatus || 'stale']++;
+    });
+
+    const scored = games
+      .filter((g) => !g.isOwned && g.amazonStatus !== 'verified')
+      .map((g) => {
+        let s = 0;
+        if (g.isWish) s += 60;
+        if (g.jpOnSaleLive) s += 40;
+        if (g.verdict.code === 'buy_jp') s += 20;
+        if (g.verdict.code === 'buy_br' && !g.jpOnSaleLive) s -= 25;
+        s += 10 + (g.amazonAgeDays == null ? 30 : Math.min(30, g.amazonAgeDays));
+        if (!g.isAmazonDirect) s += 8;
+        if (g.rankJp && g.rankJp <= 50) s += 10;
+        return { g, s };
+      })
+      .sort((a, b) => b.s - a.s)
+      .slice(0, 15);
+
+    const rows = scored
+      .map(({ g }) => {
+        const reason = g.isWish ? 'Wishlist' : g.jpOnSaleLive ? `eShop JP -${g.jpDiscountPctLive}%` : g.verdict.code === 'buy_jp' ? 'Perto de ser a melhor compra' : !g.isAmazonDirect ? 'Sem vínculo Amazon' : 'Preço antigo';
+        const current = g.isAmazonDirect ? `${formatJPY(g.effectiveJpy)} ${freshnessBadge(g)}` : `<span class="fresh-badge fresh-badge--stale">Sem preço Amazon</span>`;
+        return `
+          <div class="verify-row">
+            <div class="verify-row-main">
+              <strong>${escapeHtml(g.title)}</strong>
+              <span class="muted-small" style="margin:0;">${escapeHtml(reason)} · ${current}</span>
+            </div>
+            <div class="verify-row-actions">
+              <a class="button button--sm" href="${g.amazonUrl}" target="_blank" rel="noopener noreferrer">Abrir ${icon('external-link', { size: 11 })}</a>
+              <form class="verify-inline-form js-verify-form" data-game-id="${g.id}">
+                <input type="number" min="100" max="30000" step="1" placeholder="¥" aria-label="Preço em ienes de ${escapeHtml(g.title)}" required />
+                <button type="submit" class="button button--sm button--brand">Salvar</button>
+              </form>
+            </div>
+          </div>`;
+      })
+      .join('');
+
+    body.innerHTML = `
+      <div class="verify-summary">
+        <span><strong>${counts.verified}</strong> verificados</span>
+        <span><strong>${counts.estimated}</strong> estimados</span>
+        <span><strong>${counts.stale}</strong> desatualizados</span>
+        <span><strong>${counts.unlinked}</strong> sem vínculo Amazon</span>
+      </div>
+      <div class="as-banner as-banner--info" style="margin-bottom:12px;">
+        <span>${icon('info', { size: 15 })}</span>
+        <div>Abra o jogo na Amazon JP e use o botão <strong>Enviar preço ao SwitchRadar</strong> do script (<a href="tools/switchradar-amazon-capture.user.js" target="_blank" rel="noopener noreferrer">instalar no Tampermonkey</a>), ou digite o preço em ¥ ao lado.</div>
+      </div>
+      <div class="verify-list">${rows || '<p class="muted-small">Tudo verificado nos últimos 7 dias.</p>'}</div>
+    `;
   }
 
   function init() {
