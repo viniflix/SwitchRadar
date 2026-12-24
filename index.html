@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark-mode">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SwitchRadar — Comparador Inteligente Switch 2 &amp; 1 (Japão × Brasil)</title>
+  <meta name="description" content="SwitchRadar: compare preços digitais de Nintendo Switch 2 e Switch 1 entre Amazon Japão, eShop JP, eShop Brasil, Nuuvem e Eneba com PTAX Nubank ao vivo e rastreador automático de 12h." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='18' fill='%231b1526'/%3E%3Ccircle cx='18' cy='18' r='13' fill='none' stroke='%23f78018' stroke-width='2' stroke-opacity='0.45'/%3E%3Ccircle cx='18' cy='18' r='8' fill='none' stroke='%23f78018' stroke-width='2' stroke-opacity='0.75'/%3E%3Cpath d='M18 18 L28 9 A13 13 0 0 1 31 18 Z' fill='%23f78018' fill-opacity='0.35'/%3E%3Ccircle cx='18' cy='18' r='3.5' fill='%23f78018'/%3E%3Ccircle cx='25' cy='12' r='2.2' fill='%235fd06f'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Header (2 barras limpas inspiradas no eshop-prices.com) -->
+  <header class="header" id="site-header">
+    <div class="header-bar header-bar--main">
+      <div class="wrapper header-bar-inner">
+        <nav class="header-nav header-nav--left" aria-label="Navegação principal">
+          <a href="#games" class="brand-home" id="nav-brand" title="SwitchRadar — Comparador Inteligente Switch 2 & 1 (Japão × Brasil)">
+            <svg class="brand-dpad" width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <circle cx="18" cy="18" r="18" fill="#f78018" />
+              <circle cx="18" cy="18" r="12.5" stroke="#2b1608" stroke-width="1.8" stroke-opacity="0.45" />
+              <circle cx="18" cy="18" r="7.5" stroke="#2b1608" stroke-width="1.8" stroke-opacity="0.72" />
+              <path d="M18 18 L27.5 10.5 A12.5 12.5 0 0 1 30.5 18 Z" fill="#2b1608" fill-opacity="0.28" />
+              <line x1="18" y1="18" x2="27.2" y2="10.8" stroke="#2b1608" stroke-width="2" stroke-linecap="round" />
+              <circle cx="18" cy="18" r="3" fill="#2b1608" />
+              <circle cx="25.2" cy="12.6" r="2.1" fill="#ffffff" />
+            </svg>
+            <span class="brand-title-text">SwitchRadar</span>
+          </a>
+          <a href="#games" class="nav-link active" data-section="games">Jogos</a>
+          <a href="#passes" class="nav-link" data-section="passes">Passes <span class="nav-badge" id="nav-passes-count">11</span></a>
+          <a href="#owned" class="nav-link" data-section="owned">Comprados <span class="nav-badge" id="nav-owned-count">0</span></a>
+          <a href="#wishlist" class="nav-link" data-section="wishlist">Wishlist <span class="nav-badge" id="nav-wish-count">0</span></a>
+        </nav>
+
+        <nav class="header-nav header-nav--right" aria-label="Câmbio e ferramentas">
+          <button class="button button--select rate-trigger" id="btn-toggle-calc" title="Câmbio Nubank PTAX ao vivo + tendência de 30 dias">
+            <span class="status-dot" id="rate-status-dot"></span>
+            <span id="header-rate-label">JPY → R$</span>
+            <span class="caret">▾</span>
+          </button>
+
+          <button class="button button--nubank-pill" id="btn-topbar-nb-calc" title="Abrir Calculadora Câmbio Nubank (PTAX Diária — 6 moedas)">
+            🧮 <span>Câmbio</span>
+          </button>
+
+          <button class="button button--icon" id="btn-theme-toggle" title="Alternar modo Escuro / Claro" aria-label="Alternar tema">
+            ☀
+          </button>
+
+          <button class="button button--icon" id="btn-toggle-menu" title="Adicionar jogo e Backup JSON" aria-label="Menu">
+            ☰
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Popover: Câmbio Nubank PTAX + Tendência 30 dias + Calculadora Rápida -->
+    <div class="header-popover hidden" id="calc-popover">
+      <div class="wrapper">
+        <div class="well popover-well">
+          <div class="popover-grid">
+            <div>
+              <div class="simple-title">CÂMBIO NUBANK PTAX (AO VIVO • BANCO CENTRAL)</div>
+              <div class="ptax-summary" id="ptax-summary-text">Buscando cotação no Banco Central...</div>
+              <div class="yen-trend-box" id="yen-trend-box"></div>
+              <div class="popover-inline-row" style="margin-top:10px;">
+                <label class="mini-field">
+                  <span>Spread (%)</span>
+                  <input type="number" id="input-spread" value="4.0" min="0" max="20" step="0.1" />
+                </label>
+                <label class="mini-field">
+                  <span>IOF (%)</span>
+                  <input type="number" id="input-iof" value="3.5" min="0" max="20" step="0.01" />
+                </label>
+                <button class="button button--brand" id="btn-apply-fees">Aplicar</button>
+                <button class="button" id="btn-reset-fees">Padrão Nubank</button>
+                <button class="button" id="btn-refresh-rate" title="Buscar PTAX agora">↻ Atualizar</button>
+              </div>
+            </div>
+
+            <div class="popover-divider-col">
+              <div class="simple-title">CALCULADORA RÁPIDA (¥ → R$)</div>
+              <div class="popover-inline-row" style="margin-top:8px;">
+                <label class="mini-field">
+                  <span>Valor em Ienes (¥)</span>
+                  <input type="number" id="quick-jpy" value="7182" min="1" step="100" />
+                </label>
+                <div class="quick-calc-out">
+                  <strong id="quick-brl-result">R$ —</strong>
+                  <small id="quick-breakdown-result">Base + Spread + IOF</small>
+                </div>
+              </div>
+
+              <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--color-border);">
+                <div class="simple-title">ATALHOS DE GIFT CARDS</div>
+                <div class="popover-inline-row" style="margin-top:8px;">
+                  <a class="button button--sm" href="https://www.eneba.com/br/store/nintendo-eshop-cards?regions[]=japan" target="_blank" rel="noopener noreferrer">Eneba Gift Card JP &#8599;&#xFE0E;</a>
+                  <a class="button button--sm" href="https://www.nuuvem.com/br-pt/catalog/platforms/nintendo" target="_blank" rel="noopener noreferrer">Nuuvem Nintendo BR &#8599;&#xFE0E;</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Popover: Menu / Adicionar Jogo & Backup JSON -->
+    <div class="header-popover hidden" id="menu-popover">
+      <div class="wrapper">
+        <div class="well popover-well menu-popover-well">
+          <div class="menu-popover-row">
+            <div>
+              <div class="simple-title">EXPANSÃO DO CATÁLOGO &amp; BACKUP LOCAL</div>
+              <p class="muted-small">Adicione novos códigos online da Amazon JP ou faça backup dos seus jogos <strong>Já Comprados</strong>, Wishlist, cotações Eneba/Nuuvem e histórico.</p>
+            </div>
+            <div class="popover-inline-row">
+              <button class="button button--brand" id="btn-open-add-game">+ Adicionar Jogo</button>
+              <button class="button" id="btn-export-json">⬇ Exportar Backup</button>
+              <label class="button file-btn">
+                ⬆ Importar Backup
+                <input type="file" id="input-import-json" accept="application/json" hidden />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: LISTAGEM PRINCIPAL ==================== -->
+  <main id="list-view" class="page-main">
+    <div class="wrapper">
+      <!-- Faixa de Inteligência do Dia (Câmbio 30d + Resumo Clicável de Vereditos) -->
+      <div class="market-pulse-bar" id="market-pulse-bar"></div>
+
+      <!-- Vitrine: 🔥 Ofertas Imperdíveis Agora (4 cards compactos no topo da Home) -->
+      <section class="spotlight-section" id="spotlight-section">
+        <div class="spotlight-head">
+          <div>
+            <span class="simple-title" style="color:var(--color-brand);">🔥 OFERTAS IMPERDÍVEIS AGORA</span>
+            <p class="muted-small" style="margin-top:2px;">Os maiores descontos na Amazon JP que batem até o menor preço histórico da eShop Brasil.</p>
+          </div>
+          <button class="button button--subtle button--sm" id="btn-toggle-spotlight">Ocultar destaques</button>
+        </div>
+        <div class="spotlight-grid" id="spotlight-grid"></div>
+      </section>
+
+      <!-- Cabeçalho da Listagem + Resumo de Coleção -->
+      <div class="page-heading-row">
+        <div>
+          <h1 class="page-title" id="page-title">Catálogo de Códigos Online (Amazon JP × Brasil)</h1>
+          <p class="page-subtitle" id="page-subtitle">Clique em qualquer jogo para ver o gráfico multi-plataforma, análise de câmbio e comparativo com eShop BR, Nuuvem e Eneba.</p>
+        </div>
+        <div class="collection-summary-pill hidden" id="collection-summary-pill"></div>
+      </div>
+
+      <!-- Alerta inteligente na Wishlist -->
+      <div id="wishlist-audit-banner" class="hidden"></div>
+
+      <!-- Barra de Busca Proeminente + Ordenação + Mais Filtros -->
+      <div class="toolbar-card well" id="list-controls-bar">
+        <div class="toolbar-top-row">
+          <div class="search-wide-wrap">
+            <span class="search-wide-icon" aria-hidden="true">⌕</span>
+            <input
+              type="search"
+              id="search-input"
+              class="search-wide-input"
+              placeholder='Buscar por título, franquia, ASIN, DLC ou preço (ex: "zelda", "pokemon", "< 200")...'
+              autocomplete="off"
+            />
+            <button class="search-clear-btn hidden" id="btn-clear-search" aria-label="Limpar busca">✕</button>
+          </div>
+
+          <select id="sort-select" class="button button--select" aria-label="Ordenar jogos">
+            <option value="rank">Ordenar: Mais vendidos (JP)</option>
+            <option value="deal_score">Ordenar: 🔥 Melhor Oportunidade</option>
+            <option value="savings_vs_low">Ordenar: Vantagem vs. Promo BR</option>
+            <option value="savings_brl">Ordenar: Maior economia (R$)</option>
+            <option value="savings_pct">Ordenar: Maior desconto (%)</option>
+            <option value="price_asc">Ordenar: Menor preço (R$)</option>
+            <option value="price_desc">Ordenar: Maior preço (R$)</option>
+            <option value="rating">Ordenar: Melhor avaliação</option>
+            <option value="alpha">Ordenar: Título A–Z</option>
+          </select>
+
+          <button class="button" id="btn-toggle-filters">
+            Mais filtros <span class="filter-dot hidden" id="active-filter-dot"></span> ▾
+          </button>
+        </div>
+
+        <!-- Pílulas Rápidas de Decisão & Preço (1 clique!) -->
+        <div class="quick-pills-row" id="quick-pills-row">
+          <button class="qpill active" data-preset="popular">Todos</button>
+          <button class="qpill" data-preset="live_sales">🏷️ Em Promoção Agora</button>
+          <button class="qpill" data-preset="buy_jp">🟢 Comprar no JP</button>
+          <button class="qpill" data-preset="under_200">💸 Até R$ 200</button>
+          <button class="qpill" data-preset="ptbr">🇧🇷 PT-BR</button>
+          <button class="qpill" data-preset="pokemon">Pokémon</button>
+          <button class="qpill" data-preset="mario">Mario</button>
+          <button class="qpill" data-preset="zelda">Zelda</button>
+          <button class="qpill" data-preset="switch2">Switch 2</button>
+          <button class="qpill" data-preset="with_dlcs">🎁 Com DLCs</button>
+          <button class="qpill qpill--clear hidden" id="btn-clear-filters">✕ Limpar</button>
+        </div>
+
+        <!-- Filtros Avançados Recolhíveis -->
+        <div class="filters-drawer hidden" id="advanced-filters-panel">
+          <div class="filters-grid">
+            <label class="filter-field">
+              <span class="simple-title">VEREDITO</span>
+              <select id="filter-verdict" class="filter-select">
+                <option value="all">Todos</option>
+                <option value="buy_jp">🟢 Comprar no JP (bate promo BR)</option>
+                <option value="wait_br">🟡 Esperar promo no BR</option>
+                <option value="buy_br">🔴 Melhor no Brasil hoje</option>
+              </select>
+            </label>
+
+            <label class="filter-field">
+              <span class="simple-title">PLATAFORMA</span>
+              <select id="filter-platform" class="filter-select">
+                <option value="all">Todas</option>
+                <option value="switch2">Nintendo Switch 2</option>
+                <option value="switch2_edition">Switch 2 Edition</option>
+                <option value="switch1">Nintendo Switch 1 (Retro)</option>
+              </select>
+            </label>
+
+            <label class="filter-field">
+              <span class="simple-title">IDIOMA NA ESHOP JP</span>
+              <select id="filter-language" class="filter-select">
+                <option value="all">Todos</option>
+                <option value="pt-br">Português (PT-BR)</option>
+                <option value="en">Inglês</option>
+                <option value="playable">PT-BR ou Inglês (sem Só JP)</option>
+                <option value="jp-only">Apenas Japonês</option>
+              </select>
+            </label>
+
+            <label class="filter-field">
+              <span class="simple-title">GÊNERO</span>
+              <select id="filter-genre" class="filter-select">
+                <option value="all">Todos</option>
+              </select>
+            </label>
+
+            <label class="filter-field">
+              <span class="simple-title">FRANQUIA</span>
+              <select id="filter-franchise" class="filter-select">
+                <option value="all">Todas</option>
+              </select>
+            </label>
+
+            <label class="filter-field">
+              <span class="simple-title">ORÇAMENTO MÁX.: <strong id="budget-label">Sem limite</strong></span>
+              <input type="range" id="filter-budget" min="40" max="420" step="10" value="420" />
+            </label>
+          </div>
+
+          <div class="filters-checkboxes">
+            <label class="check-pill">
+              <input type="checkbox" id="chk-live-sale" />
+              <span>Apenas em promoção ativa agora (BR ou JP)</span>
+            </label>
+            <label class="check-pill">
+              <input type="checkbox" id="chk-amazon-only" />
+              <span>Apenas código direto na Amazon JP</span>
+            </label>
+            <label class="check-pill">
+              <input type="checkbox" id="chk-worth-it" />
+              <span>Economia &gt; 15% vs. Brasil</span>
+            </label>
+            <label class="check-pill">
+              <input type="checkbox" id="chk-has-dlc" />
+              <span>Apenas jogos com DLCs / Upgrades</span>
+            </label>
+            <label class="check-pill">
+              <input type="checkbox" id="chk-hide-owned" />
+              <span>Ocultar Já Comprados</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contador Limpo -->
+      <div class="list-counter-bar">
+        <span class="meta-right-counter" id="results-counter">EXIBINDO — JOGOS</span>
+        <span class="muted-small" style="margin:0;">💡 Dica: passe o mouse ou clique em um jogo para ver o histórico de preços multi-plataforma e o diagnóstico de compra.</span>
+      </div>
+
+      <!-- Lista Principal de Jogos -->
+      <div class="well games-list-well" id="games-list-well">
+        <div class="games-list" id="games-list"></div>
+      </div>
+
+      <!-- Paginação -->
+      <nav class="pagination hidden" id="pagination" aria-label="Paginação"></nav>
+
+      <!-- Empty State -->
+      <div class="well empty-well hidden" id="empty-state">
+        <h3 id="empty-title">Nenhum jogo encontrado</h3>
+        <p class="muted-small" id="empty-desc">Tente ajustar sua busca ou limpar os filtros ativos.</p>
+        <button class="button button--brand" id="btn-empty-reset" style="margin-top:12px;">Voltar para todos os jogos</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== VIEW 2: DETALHE DO JOGO ==================== -->
+  <section id="detail-view" class="detail-view hidden" aria-live="polite"></section>
+
+  <!-- Barra Flutuante do Comparador Lado a Lado -->
+  <div class="compare-bar hidden" id="compare-bar">
+    <div class="wrapper compare-bar-inner">
+      <div class="compare-bar-items" id="compare-bar-items"></div>
+      <div class="compare-bar-actions">
+        <button class="button button--brand button--sm" id="btn-open-compare">⚖ Comparar lado a lado</button>
+        <button class="button button--sm" id="btn-clear-compare">Limpar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Comparador Lado a Lado -->
+  <div class="modal-backdrop hidden" id="compare-modal" role="dialog" aria-modal="true">
+    <div class="well modal-well modal-well--wide">
+      <div class="modal-head">
+        <h3>⚖ Comparador Lado a Lado</h3>
+        <button class="button button--icon" id="btn-close-compare" aria-label="Fechar">✕</button>
+      </div>
+      <div id="compare-modal-body" class="modal-body-scroll"></div>
+    </div>
+  </div>
+
+  <!-- Modal: + Adicionar Jogo Manualmente -->
+  <div class="modal-backdrop hidden" id="add-game-modal" role="dialog" aria-modal="true">
+    <div class="well modal-well">
+      <div class="modal-head">
+        <h3>➕ Adicionar Novo Jogo da Amazon JP</h3>
+        <button class="button button--icon" id="btn-close-add-game" aria-label="Fechar">✕</button>
+      </div>
+      <form id="form-add-custom-game" class="custom-game-form">
+        <div class="form-grid-2">
+          <label class="filter-field">
+            <span class="simple-title">TÍTULO DO JOGO *</span>
+            <input type="text" id="cg-title" class="text-input" placeholder="Ex: Mario Kart World" required />
+          </label>
+          <label class="filter-field">
+            <span class="simple-title">ASIN AMAZON JP (10 DÍGITOS) *</span>
+            <input type="text" id="cg-asin" class="text-input" placeholder="Ex: B0F5XXXXXX" required />
+          </label>
+          <label class="filter-field">
+            <span class="simple-title">PREÇO AMAZON JP (¥) *</span>
+            <input type="number" id="cg-jpy" class="text-input" placeholder="Ex: 7980" min="1" required />
+          </label>
+          <label class="filter-field">
+            <span class="simple-title">PREÇO ESHOP BRASIL (R$) *</span>
+            <input type="number" id="cg-br" class="text-input" placeholder="Ex: 389.90" step="0.01" min="1" required />
+          </label>
+          <label class="filter-field">
+            <span class="simple-title">MENOR HISTÓRICO PROMO BR (R$)</span>
+            <input type="number" id="cg-br-low" class="text-input" placeholder="Opcional (vazio = preço cheio)" step="0.01" min="1" />
+          </label>
+          <label class="filter-field">
+            <span class="simple-title">FRANQUIA / PUBLISHER</span>
+            <input type="text" id="cg-franchise" class="text-input" placeholder="Ex: Super Mario" />
+          </label>
+          <label class="filter-field">
+            <span class="simple-title">PLATAFORMA</span>
+            <select id="cg-platform" class="filter-select">
+              <option value="switch2">Nintendo Switch 2</option>
+              <option value="switch2_edition">Switch 2 Edition</option>
+              <option value="switch1">Nintendo Switch 1 (Retro)</option>
+            </select>
+          </label>
+          <label class="filter-field">
+            <span class="simple-title">IDIOMA NA ESHOP JP</span>
+            <select id="cg-lang" class="filter-select">
+              <option value="pt-br">Português (PT-BR)</option>
+              <option value="en">Inglês</option>
+              <option value="jp-only">Apenas Japonês</option>
+            </select>
+          </label>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;">
+          <button type="button" class="button" id="btn-cancel-add-game">Cancelar</button>
+          <button type="submit" class="button button--brand">Salvar no catálogo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="wrapper footer-inner">
+      <div class="footer-left">
+        <strong>SwitchRadar</strong> — Comparador Inteligente Switch 2 &amp; 1 (Amazon JP × eShop JP × eShop Brasil × Nuuvem × Eneba).
+      </div>
+      <div class="footer-links">
+        <a href="https://www.amazon.co.jp/-/en/gp/bestsellers/videogames/206233867051/" target="_blank" rel="noopener noreferrer">Amazon JP &#8599;&#xFE0E;</a>
+        <a href="https://eshop-prices.com/games/popular?currency=BRL" target="_blank" rel="noopener noreferrer">eShop-Prices &#8599;&#xFE0E;</a>
+        <a href="https://www.eneba.com/br/store/nintendo-eshop-cards?regions[]=japan" target="_blank" rel="noopener noreferrer">Eneba &#8599;&#xFE0E;</a>
+        <a href="https://viniflix.github.io/Calculadora-Cambio-Nubank/" target="_blank" rel="noopener noreferrer">Calculadora Nubank &#8599;&#xFE0E;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Widget Flutuante: Calculadora Câmbio Nubank (PTAX Diária — 6 moedas) -->
+  <div class="nb-calc-dock" id="nb-calc-dock">
+    <section class="nb-widget hidden" id="nb-calc-widget" role="dialog" aria-label="Calculadora Câmbio Nubank (PTAX)">
+      <div class="nb-widget-head">
+        <div class="nb-widget-title-wrap">
+          <span class="nb-brand-dot" aria-hidden="true">Nu</span>
+          <div>
+            <strong>Câmbio Nubank (PTAX)</strong>
+            <small>Cotação oficial diária do Banco Central</small>
+          </div>
+        </div>
+        <button class="nb-close-btn" id="btn-close-nb-calc" title="Fechar calculadora" aria-label="Fechar calculadora">✕</button>
+      </div>
+
+      <div class="nb-widget-body">
+        <button type="button" class="nb-game-chip hidden" id="nb-calc-game-chip"></button>
+
+        <div class="nb-field">
+          <label for="nb-calc-moeda">Moeda:</label>
+          <select id="nb-calc-moeda">
+            <option value="JPY" selected>Iene Japonês (JPY)</option>
+            <option value="USD">Dólar Americano (USD)</option>
+            <option value="EUR">Euro (EUR)</option>
+            <option value="GBP">Libra Esterlina (GBP)</option>
+            <option value="CAD">Dólar Canadense (CAD)</option>
+            <option value="ARS">Peso Argentino (ARS)</option>
+          </select>
+        </div>
+
+        <div class="nb-field">
+          <label for="nb-calc-valor">Valor da Compra:</label>
+          <input type="number" id="nb-calc-valor" placeholder="Ex: 7182" step="any" min="0" />
+        </div>
+
+        <button type="button" class="nb-submit-btn" id="nb-calc-btn">Calcular Câmbio</button>
+
+        <div class="nb-result-box hidden" id="nb-calc-result">
+          <div class="nb-res-line"><span>PTAX Oficial (Venda):</span><strong>R$ <span id="nb-cotacao-base">...</span></strong></div>
+          <div class="nb-res-line"><span>Data Cotação:</span><strong id="nb-data-ptax">...</strong></div>
+          <div class="nb-res-line"><span>Spread Nubank:</span><strong id="nb-spread-label">4%</strong></div>
+          <div class="nb-res-line"><span>IOF:</span><strong id="nb-iof-label">3,50%</strong></div>
+          <div class="nb-res-total">Total: ≈ R$ <span id="nb-total">...</span></div>
+        </div>
+
+        <div class="nb-widget-foot">
+          <span>Fonte: API Olinda / Banco Central (PTAX)</span>
+          <a href="https://viniflix.github.io/Calculadora-Cambio-Nubank/" target="_blank" rel="noopener noreferrer">Versão standalone &#8599;&#xFE0E;</a>
+        </div>
+      </div>
+    </section>
+
+    <button type="button" class="nb-fab" id="nb-calc-fab" aria-expanded="false" aria-controls="nb-calc-widget" title="Abrir Calculadora Câmbio Nubank (PTAX)">
+      <span class="nb-fab-icon">🧮</span>
+      <span class="nb-fab-text">Câmbio Nubank</span>
+    </button>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="data/games.js"></script>
+  <script src="data/live-prices.js"></script>
+  <script src="js/exchange.js"></script>
+  <script src="data/intelligence.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
