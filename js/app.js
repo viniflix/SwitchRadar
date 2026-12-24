@@ -1176,7 +1176,7 @@
             ? `<span>${escapeHtml(best.rawFormatted)}</span><span>·</span><span>BR <del>${formatBRL(g.effectiveBr)}</del></span>`
             : best.storeId === 'eshop_br'
             ? `<span>eShop BR${g.brOnSaleLive ? ` <del>${formatBRL(g.brReg)}</del>` : ''}</span><span>·</span><span>JP ${formatApproxBRL(g.brl)}</span>`
-            : `<span>${formatJPY(g.effectiveJpy)}</span><span>·</span><span>BR ${g.brOnSaleLive ? `<strong style="color:var(--sem-info)">${formatBRL(g.effectiveBr)}</strong>` : `<del>${formatBRL(g.effectiveBr)}</del>`}</span>${best.storeId === 'amazon_jp' ? freshnessBadge(g) : ''}`;
+            : `<span>${formatJPY(g.effectiveJpy)}</span><span>·</span><span>BR ${g.brOnSaleLive ? `<strong style="color:var(--sem-info)">${formatBRL(g.effectiveBr)}</strong>` : `<del>${formatBRL(g.effectiveBr)}</del>`}</span>`;
 
         const rowCtaHtml =
           best.storeId === 'eshop_americas'
@@ -1771,6 +1771,7 @@
             ${icon('chevron-down', { size: 14, className: 'nb-summary-caret' })}
           </summary>
           <div class="detail-disclosure-body">
+            <div class="table-scroll-wrap">
             <table class="prices-table americas-mini-table">
               <thead>
                 <tr>
@@ -1795,6 +1796,7 @@
                   .join('')}
               </tbody>
             </table>
+            </div>
           </div>
         </details>
       `
@@ -1822,6 +1824,7 @@
       ? `
         <div class="well detail-well">
           <div class="simple-title" style="margin-bottom:12px;">${icon('package-plus', { size: 13 })} DLCs e upgrades na Amazon JP (${g.dlcsComputed.length})</div>
+          <div class="table-scroll-wrap">
           <table class="prices-table">
             <thead>
               <tr>
@@ -1851,6 +1854,7 @@
                 .join('')}
             </tbody>
           </table>
+          </div>
         </div>
       `
       : '';
@@ -1943,7 +1947,8 @@
             ${g.amazonPromoHint ? `<aside class="as-banner as-banner--info"><span>${icon('tag', { size: 15 })}</span><div><strong>Promoção na eShop JP (-${g.jpDiscountPctLive}%).</strong> A Amazon JP costuma acompanhar — confira o preço real antes de comprar${g.amazonStatus === 'estimated' ? ' (o valor abaixo é estimado)' : ''}.</div></aside>` : ''}
             ${g.isAmazonDirect && g.amazonStatus !== 'verified' ? `<div class="verify-inline"><span class="muted-small" style="margin:0;">Confirmar preço na Amazon JP:</span><form class="verify-inline-form js-verify-form" data-game-id="${g.id}"><input type="number" min="100" max="30000" step="1" placeholder="¥" aria-label="Preço em ienes" required /><button type="submit" class="button button--sm">Salvar ¥</button></form></div>` : ''}
 
-            <table class="prices-table">
+            <div class="table-scroll-wrap">
+            <table class="prices-table prices-table--stores">
               <thead>
                 <tr>
                   <th></th>
@@ -1955,6 +1960,7 @@
               </thead>
               <tbody>${comparisonRowsHtml}</tbody>
             </table>
+            </div>
 
             ${americasAllHtml}
 

@@ -139,6 +139,7 @@
 html, body {
   margin: 0;
   padding: 0;
+  overflow-x: clip;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -395,7 +396,7 @@ h1, h2, h3, h4, h5 { margin: 0; font-weight: 600; letter-spacing: -0.015em; }
 /* Header Popover (Menu de Dados) */
 .header-popover {
   position: absolute;
-  left: 0; right: 0; top: 56px;
+  left: 0; right: 0; top: 100%;
   z-index: 70;
   padding-top: 8px;
 }
@@ -1415,6 +1416,11 @@ h1, h2, h3, h4, h5 { margin: 0; font-weight: 600; letter-spacing: -0.015em; }
 .as-banner--info .icon { color: var(--sem-info); margin-top: 2px; }
 
 /* Multi-Store Comparison Table (Stripe Style) */
+.table-scroll-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
 .prices-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .prices-table th {
   text-align: left; padding: 0 8px 8px;
@@ -2240,31 +2246,197 @@ body.has-compare-bar .toast-container { bottom: 76px; }
 
 @media (max-width: 720px) {
   .wrapper { padding: 0 12px; }
-  .brand-title-text { display: none; }
-  .header-nav { gap: 10px; }
-  .header-nav--right { gap: 6px; }
-  .nav-link { font-size: 12.5px; gap: 4px; }
-  .nav-badge { display: none; }
-  .rate-trigger { padding: 0 8px; font-size: 11.5px; }
-  .nb-fab-text { display: none; }
-  .nb-fab { width: 42px; height: 42px; padding: 0; justify-content: center; }
-  .spot-card { flex: 0 0 236px; }
-  .spot-nav-btn { width: 28px; height: 28px; }
-  .games-list-item { grid-template-columns: 80px 1fr; gap: 12px; }
-  .games-list-item-image { width: 80px; height: 80px; }
-  .row-price-col { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; border-left: none; border-top: 1px solid var(--border-hairline); padding: 10px 0 0; }
-  .hero-inner { flex-direction: column; }
-  .hero-cover { width: 148px; height: 148px; }
-  .store-editor-grid, .history-add-inline, .form-grid-2, .filters-grid { grid-template-columns: 1fr; }
-}
+  .page-main { padding: 14px 0 64px; }
 
-@media (max-width: 480px) {
-  .header-bar-inner { gap: 6px; }
-  .header-nav--left { gap: 8px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
-  .header-nav--left::-webkit-scrollbar { display: none; }
-  .header-nav--right { gap: 4px; flex-shrink: 0; }
-  .nav-link { font-size: 12px; }
-  .rate-trigger { padding: 0 7px; font-size: 11px; gap: 4px; }
+  /* Anti auto-zoom no iPhone Safari (inputs >= 16px) */
+  .search-wide-input,
+  .filter-select,
+  .text-input,
+  .nb-field input,
+  .nb-field select,
+  .notes-textarea,
+  .verify-inline-form input,
+  .history-add-inline input,
+  .history-add-row input {
+    font-size: 16px;
+  }
+
+  /* Header nativo em 2 linhas limpas no mobile (sem cortar abas nem botões) */
+  .header-bar { min-height: auto; padding: 0; }
+  .header-bar-inner {
+    flex-wrap: wrap;
+    gap: 0;
+    padding-top: 8px;
+  }
+  .header-nav--left {
+    display: contents;
+  }
+  .brand-home {
+    order: 1;
+    margin-right: auto;
+    height: 36px;
+  }
+  .brand-title-text { display: inline; font-size: 14.5px; }
+  .header-nav--right {
+    order: 2;
+    gap: 6px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+  .header-nav--left .nav-link {
+    order: 3;
+    flex: 1 1 0;
+    justify-content: center;
+    height: 38px;
+    font-size: 12.5px;
+    margin-top: 8px;
+    border-top: 1px solid var(--border-hairline);
+    padding: 0 4px;
+    white-space: nowrap;
+  }
+  .header--inverted .header-nav--left .nav-link {
+    border-top-color: rgba(255, 255, 255, 0.14);
+  }
+  .nav-badge { display: none; }
+  .rate-trigger { padding: 0 8px; font-size: 11.5px; height: 32px; gap: 5px; }
   .rate-caret { display: none; }
-  .button--icon { width: 30px; height: 30px; }
+  .button--icon { width: 32px; height: 32px; }
+
+  /* Market Pulse & Quick Pills em faixa horizontal deslizável */
+  .market-pulse-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .pulse-left { width: 100%; gap: 4px 8px; }
+  .pulse-fx-status,
+  .pulse-sync { white-space: normal; }
+  .pulse-sep { display: none; }
+  .pulse-stats,
+  .quick-pills-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .pulse-stats::-webkit-scrollbar,
+  .quick-pills-row::-webkit-scrollbar { display: none; }
+
+  /* Toolbar empilhada com busca 100% + ordenação e filtros lado a lado */
+  .toolbar-card { padding: 12px; gap: 10px; }
+  .toolbar-top-row { gap: 8px; }
+  .search-wide-wrap { flex: 1 1 100%; min-width: 0; }
+  .button--select { flex: 1 1 0; min-width: 0; max-width: none; }
+  #btn-toggle-filters { flex-shrink: 0; }
+
+  /* Destaques carrossel */
+  .spotlight-section { margin-bottom: 18px; }
+  .spotlight-sub { display: none; }
+  .spot-card { flex: 0 0 228px; }
+  .spot-nav-btn { display: none; }
+
+  /* Card de jogo no mobile: Capa + Info no topo; Preço (esq) + Ações (dir) embaixo */
+  .games-list-item {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 10px 12px;
+    padding: 12px;
+    align-items: start;
+  }
+  .games-list-item-image { width: 72px; height: 72px; }
+  .row-title-line { gap: 6px; }
+  .row-title-line h5 { font-size: 14px; }
+  .row-meta-line { font-size: 11.5px; gap: 4px; }
+  .row-price-col {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "main top"
+      "sub sub"
+      "actions actions";
+    align-items: center;
+    gap: 4px 8px;
+    border-left: none;
+    border-top: 1px solid var(--border-hairline);
+    padding: 10px 0 0;
+  }
+  .row-price-main { grid-area: main; justify-content: flex-start; white-space: nowrap; }
+  .row-brl-big { font-size: 17px; white-space: nowrap; }
+  .row-price-top { grid-area: top; justify-content: flex-end; flex-wrap: nowrap; }
+  .row-price-sub { grid-area: sub; justify-content: flex-start; flex-wrap: wrap; font-size: 11.5px; }
+  .row-actions-bar {
+    grid-area: actions;
+    justify-content: flex-start;
+    margin-top: 6px;
+    gap: 6px;
+    width: 100%;
+  }
+  .row-actions-bar .amazon-pill-link {
+    margin-left: auto;
+    height: 30px;
+    padding: 0 11px;
+  }
+  .row-actions-bar .mini-icon-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  /* Página interna do jogo no mobile */
+  .game-hero { padding: 106px 0 72px; min-height: 260px; }
+  .hero-inner { flex-direction: column; gap: 14px; }
+  .hero-cover { width: 124px; height: 124px; }
+  .hero-meta h1 { font-size: 21px; }
+  .hero-actions { gap: 6px; }
+  .hero-actions .button { height: 36px; font-size: 12.5px; }
+  .detail-well { padding: 14px 12px; }
+  .prices-table { font-size: 11.5px; }
+  .prices-table th, .prices-table td { padding: 8px 4px; }
+  .prices-table--stores th:nth-child(3),
+  .prices-table--stores td:nth-child(3) { display: none; }
+  .prices-table--stores .medal-cell { width: 22px; padding-left: 0; padding-right: 2px; }
+  .prices-table--stores .country-cell { gap: 5px; font-size: 11.5px; line-height: 1.25; }
+  .prices-table--stores .price-cell-stack strong { font-size: 12.5px; }
+  .prices-table--stores .button--sm { padding: 0 7px; font-size: 11px; height: 26px; }
+  .buy-guide-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .buy-guide-tabs::-webkit-scrollbar { display: none; }
+  .buy-guide-tab { flex-shrink: 0; }
+  .buy-guide-steps { overflow-wrap: anywhere; }
+  .history-list-row { flex-direction: column; align-items: flex-start; gap: 2px; }
+
+  /* Widget PTAX, FAB, Compare Bar, Modais e Toasts com Safe Area do iPhone */
+  .nb-calc-dock {
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    pointer-events: none;
+  }
+  .nb-fab, .nb-widget { pointer-events: auto; }
+  .nb-fab-text { display: none; }
+  .nb-fab { width: 44px; height: 44px; padding: 0; justify-content: center; }
+  .nb-widget {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 88px);
+  }
+  .compare-bar { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+  .toast-container {
+    left: 12px;
+    right: 12px;
+    bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+  body.has-compare-bar .nb-calc-dock { bottom: calc(82px + env(safe-area-inset-bottom)); }
+  body.has-compare-bar .toast-container { bottom: calc(82px + env(safe-area-inset-bottom)); }
+
+  .modal-backdrop { padding: 10px; }
+  .modal-well { padding: 14px; max-height: 88dvh; }
+  .verify-row-actions { width: 100%; justify-content: space-between; }
+  .store-editor-grid, .history-add-inline, .form-grid-2, .filters-grid { grid-template-columns: 1fr; }
 }
