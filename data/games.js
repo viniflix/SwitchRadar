@@ -1,7 +1,7 @@
 /**
- * SwitchRadar — Catálogo (570 jogos + 11 passes avulsos)
- * Combina códigos online da Amazon.co.jp (220 verificados) + eShops oficiais com NSUIDs BR/JP para rastreio automático a cada 12h.
- * Atualizado em 2026-12-24.
+ * SwitchRadar — Catálogo (689 jogos + 11 passes avulsos)
+ * Combina códigos online da Amazon.co.jp (370 verificados) + eShops oficiais com NSUIDs BR/JP para rastreio automático a cada 12h.
+ * Atualizado em 2026-12-25.
  */
 window.CATALOG_GAMES = [
   {
@@ -43,6 +43,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 5382,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 5382,
         "note": "Curadoria Amazon JP"
       }
@@ -94,6 +99,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 7182,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 7182,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -141,6 +151,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 8082,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 8082,
         "note": "Curadoria Amazon JP"
       }
@@ -202,6 +217,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 5832,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 5832,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -249,6 +269,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 8100,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 8100,
         "note": "Curadoria Amazon JP"
       }
@@ -300,6 +325,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 7650,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 7650,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -340,6 +370,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 7700,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 7700,
         "note": "Curadoria Amazon JP"
       }
@@ -386,6 +421,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 7920,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 7920,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -428,6 +468,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 8082,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 8082,
         "note": "Curadoria Amazon JP"
       }
@@ -479,6 +524,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 6282,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 6282,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -528,6 +578,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 7182,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 7182,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -572,6 +627,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 8082,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 8082,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -612,6 +672,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 5480,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 5480,
         "note": "Curadoria Amazon JP"
       }
@@ -656,6 +721,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 9100,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 9100,
         "note": "Curadoria Amazon JP"
       }
@@ -712,6 +782,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 4990,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 4990,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -755,6 +830,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 990,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 990,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -796,6 +876,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 7980,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 7980,
         "note": "Curadoria Amazon JP"
       }
@@ -842,6 +927,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 9980,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 9980,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -882,6 +972,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 4990,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 4990,
         "note": "Curadoria Amazon JP"
       }
@@ -928,6 +1023,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 5489,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 5489,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -970,6 +1070,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 7920,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 7920,
         "note": "Curadoria Amazon JP"
       }
@@ -1016,6 +1121,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 7678,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 7678,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1058,6 +1168,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 6930,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 6930,
         "note": "Curadoria Amazon JP"
       }
@@ -1104,6 +1219,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 2481,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 2481,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1146,6 +1266,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 8289,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 8289,
         "note": "Curadoria Amazon JP"
       }
@@ -1192,6 +1317,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 7700,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 7700,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1234,6 +1364,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 7990,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 7990,
         "note": "Curadoria Amazon JP"
       }
@@ -1280,6 +1415,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 9020,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 9020,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1320,6 +1460,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 3080,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 3080,
         "note": "Curadoria Amazon JP"
       }
@@ -1366,6 +1511,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 8778,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 8778,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1408,6 +1558,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 1980,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 1980,
         "note": "Curadoria Amazon JP"
       }
@@ -1454,6 +1609,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 2500,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 2500,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1496,6 +1656,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 7990,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 7990,
         "note": "Curadoria Amazon JP"
       }
@@ -1542,6 +1707,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 2300,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 2300,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1584,6 +1754,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 4990,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 4990,
         "note": "Curadoria Amazon JP"
       }
@@ -1630,6 +1805,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 4400,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 4400,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1672,6 +1852,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 3300,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 3300,
         "note": "Curadoria Amazon JP"
       }
@@ -1718,6 +1903,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 7920,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 7920,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1760,6 +1950,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 8990,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 8990,
         "note": "Curadoria Amazon JP"
       }
@@ -1806,6 +2001,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 8678,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 8678,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1848,6 +2048,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 7678,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 7678,
         "note": "Curadoria Amazon JP"
       }
@@ -1894,6 +2099,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 6930,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 6930,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1938,6 +2148,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 600,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 600,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1978,6 +2193,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 3990,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 3990,
         "note": "Curadoria Amazon JP"
       }
@@ -2024,6 +2244,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 4950,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 4950,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -2066,6 +2291,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 7920,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 7920,
         "note": "Curadoria Amazon JP"
       }
@@ -2112,6 +2342,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 7480,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 7480,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -2154,6 +2389,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 5990,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 5990,
         "note": "Curadoria Amazon JP"
       }
@@ -2200,6 +2440,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 6578,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 6578,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -2242,6 +2487,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 6589,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 6589,
         "note": "Curadoria Amazon JP"
       }
@@ -2288,6 +2538,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 8800,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 8800,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -2332,6 +2587,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 9020,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 9020,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -2372,6 +2632,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 3960,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 3960,
         "note": "Curadoria Amazon JP"
       }
@@ -2416,6 +2681,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 9020,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 9020,
         "note": "Curadoria Amazon JP"
       }
@@ -2509,6 +2779,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 8500,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 8500,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -2551,6 +2826,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 6750,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 6750,
         "note": "Curadoria Amazon JP"
       }
@@ -2607,6 +2887,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 8900,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 8900,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [
@@ -2659,6 +2944,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 8678,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 8678,
         "note": "Curadoria Amazon JP"
       }
@@ -2727,6 +3017,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 6948,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 6948,
         "note": "Curadoria Amazon JP"
       }
@@ -2799,6 +3094,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 5859,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [
@@ -2853,6 +3153,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 5787,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 5787,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [
@@ -2905,6 +3210,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 5787,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 5787,
         "note": "Curadoria Amazon JP"
       }
@@ -3010,6 +3320,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 5859,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -3052,6 +3367,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 7100,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 7100,
         "note": "Curadoria Amazon JP"
       }
@@ -3104,6 +3424,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 5859,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
       }
@@ -3160,6 +3485,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 5859,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [
@@ -3214,6 +3544,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 5859,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -3256,6 +3591,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 5859,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
       }
@@ -3302,6 +3642,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 5859,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -3322,13 +3667,13 @@ window.CATALOG_GAMES = [
     "language": "pt-br",
     "languageNote": "Versão Nintendo Switch 2 Edition (4K/60fps ou 1080p/120fps + modo mouse, multi-idioma PT-BR/EN)",
     "releaseYear": 2025,
-    "priceJpy": 7290,
+    "priceJpy": 7980,
     "listPriceJpy": 8100,
     "discountAmazonPct": 10,
     "priceBr": 439.9,
     "priceBrNote": "Preço oficial da edição completa Switch 2 na Nintendo eShop Brasil",
-    "rating": 4.6,
-    "reviews": 510,
+    "rating": 4.2,
+    "reviews": 421,
     "image": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/metroid_prime_4_nintendo_switch_2_edition/1x1_NSwitch_MetroidPrime4Beyond_image500w.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0FPWDK7ZD",
     "priceHistory": [
@@ -3341,6 +3686,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-23",
         "jpy": 7290,
         "note": "Desconto Amazon JP (-10%)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 7980,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [
@@ -3395,6 +3745,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 5859,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -3437,6 +3792,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 5787,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 5787,
         "note": "Curadoria Amazon JP"
       }
@@ -3483,6 +3843,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 5859,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -3525,6 +3890,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 5787,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 5787,
         "note": "Curadoria Amazon JP"
       }
@@ -3571,6 +3941,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 5859,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -3613,6 +3988,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 5859,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
       }
@@ -3735,6 +4115,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 5787,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 5787,
         "note": "Curadoria Amazon JP"
       }
@@ -3908,6 +4293,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 6840,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 6840,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [
@@ -3969,6 +4359,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 5859,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
       }
@@ -4054,6 +4449,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 6759,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 6759,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -4137,6 +4537,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 6840,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 6840,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [
@@ -4191,6 +4596,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 5778,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 5778,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -4233,6 +4643,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 5859,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
       }
@@ -4279,6 +4694,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 5796,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 5796,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -4321,6 +4741,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 3825,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 3825,
         "note": "Curadoria Amazon JP"
       }
@@ -4404,6 +4829,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 5859,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
       }
@@ -4497,6 +4927,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 4878,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 4878,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -4539,6 +4974,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 3546,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 3546,
         "note": "Curadoria Amazon JP"
       }
@@ -4593,6 +5033,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 2655,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 2655,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -4613,13 +5058,13 @@ window.CATALOG_GAMES = [
     "language": "en",
     "languageNote": "Multi-idioma global (Inglês e Japonês; inclui os 2 jogos completos)",
     "releaseYear": 2021,
-    "priceJpy": 4490,
+    "priceJpy": 4437,
     "listPriceJpy": 4990,
     "discountAmazonPct": 10,
     "priceBr": 169,
     "priceBrNote": "Preço base na eShop Brasil (praticamente empate com o Japão)",
-    "rating": 4.7,
-    "reviews": 1120,
+    "rating": 4,
+    "reviews": 48,
     "image": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_TheGreatAceAttorneyChronicles_image500w.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B09926WTMV",
     "priceHistory": [
@@ -4632,6 +5077,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-23",
         "jpy": 4490,
         "note": "Desconto Amazon JP (-10%)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 4437,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -4673,6 +5123,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 3960,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 3960,
         "note": "Curadoria Amazon JP"
       }
@@ -4719,6 +5174,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 1458,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 1458,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -4763,6 +5223,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 2493,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 2493,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -4805,6 +5270,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 2241,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 2241,
         "note": "Curadoria Amazon JP"
       }
@@ -4886,6 +5356,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 6390,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 6390,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
@@ -4923,6 +5398,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 5859,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
       }
@@ -4970,6 +5450,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 5670,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 5670,
         "note": "Curadoria Amazon JP"
       }
@@ -5028,6 +5513,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 5909,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 5909,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
@@ -5065,6 +5555,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 5909,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 5909,
         "note": "Curadoria Amazon JP"
       }
@@ -5140,6 +5635,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 5787,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 5787,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
@@ -5177,6 +5677,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 7047,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 7047,
         "note": "Curadoria Amazon JP"
       }
@@ -5218,6 +5723,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 5859,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
@@ -5255,6 +5765,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 6500,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 6500,
         "note": "Curadoria Amazon JP"
       }
@@ -5296,6 +5811,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 6759,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 6759,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
@@ -5333,6 +5853,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 5859,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
       }
@@ -5416,6 +5941,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 7821,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 7821,
         "note": "Curadoria Amazon JP"
       }
@@ -5510,6 +6040,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 5859,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
@@ -5549,6 +6084,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 7749,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 7749,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [
@@ -5573,11 +6113,11 @@ window.CATALOG_GAMES = [
     ]
   },
   {
-    "id": "NS70070000018037",
+    "id": "B0C898MDGZ",
     "nsuidBr": "70070000018036",
     "nsuidJp": "70070000018037",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/pikmin-1-plus-2-bundle-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "Pikmin 1+2 Bundle",
     "jpTitle": "Pikmin 1+2 (ピクミン1+2)",
     "platform": "switch1",
@@ -5588,20 +6128,25 @@ window.CATALOG_GAMES = [
     "language": "en",
     "languageNote": "Inclui Inglês na versão japonesa (confirmado via catálogo Nintendo JP)",
     "releaseYear": 2023,
-    "priceJpy": 4980,
+    "priceJpy": 4428,
     "listPriceJpy": 4980,
     "discountAmazonPct": 0,
     "priceBr": 279.9,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 4.6,
+    "reviews": 136,
     "image": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_Pikmin1And2_image500w.jpg",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=Pikmin%201%2B2%20(%E3%83%94%E3%82%AF%E3%83%9F%E3%83%B31%2B2)%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0C898MDGZ",
     "priceHistory": [
       {
         "date": "2026-12-23",
         "jpy": 4980,
         "note": "eShop Japão (API Oficial Nintendo)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 4428,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
@@ -5641,6 +6186,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 6500,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 6500,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
@@ -5678,6 +6228,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 5787,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 5787,
         "note": "Curadoria Amazon JP"
       }
@@ -5729,6 +6284,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 6759,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 6759,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
@@ -5766,6 +6326,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 3825,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 3825,
         "note": "Curadoria Amazon JP"
       }
@@ -5807,6 +6372,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 5778,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 5778,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
@@ -5844,6 +6414,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 6578,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 6578,
         "note": "Curadoria Amazon JP"
       }
@@ -5885,6 +6460,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 5859,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
@@ -5922,6 +6502,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 7821,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 7821,
         "note": "Curadoria Amazon JP"
       }
@@ -5963,16 +6548,21 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 5859,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
   },
   {
-    "id": "NS70010000068692",
+    "id": "B0CFDK9QKX",
     "nsuidBr": "70010000068693",
     "nsuidJp": "70010000068692",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/detective-pikachu-returns-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "Detective Pikachu Returns",
     "jpTitle": "帰ってきた 名探偵ピカチュウ",
     "platform": "switch1",
@@ -5983,20 +6573,25 @@ window.CATALOG_GAMES = [
     "language": "en",
     "languageNote": "Inclui Inglês na versão japonesa (confirmado via catálogo Nintendo JP)",
     "releaseYear": 2023,
-    "priceJpy": 6500,
+    "priceJpy": 5778,
     "listPriceJpy": 6500,
     "discountAmazonPct": 0,
     "priceBr": 279.9,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 4.4,
+    "reviews": 4,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/41a16db9edea4cb8a3bdcd6114dda560_1024",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=%E5%B8%B0%E3%81%A3%E3%81%A6%E3%81%8D%E3%81%9F%20%E5%90%8D%E6%8E%A2%E5%81%B5%E3%83%94%E3%82%AB%E3%83%81%E3%83%A5%E3%82%A6%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0CFDK9QKX",
     "priceHistory": [
       {
         "date": "2026-12-23",
         "jpy": 6500,
         "note": "eShop Japão (API Oficial Nintendo)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 5778,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
@@ -6036,16 +6631,21 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 5859,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
   },
   {
-    "id": "NS70010000038434",
+    "id": "B09X1P12WX",
     "nsuidBr": "70010000050778",
     "nsuidJp": "70010000038434",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/fire-emblem-warriors-three-hopes-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "Fire Emblem Warriors: Three Hopes",
     "jpTitle": "ファイアーエムブレム無双 風花雪月",
     "platform": "switch1",
@@ -6056,20 +6656,25 @@ window.CATALOG_GAMES = [
     "language": "en",
     "languageNote": "Inclui Inglês na versão japonesa (confirmado via catálogo Nintendo JP)",
     "releaseYear": 2022,
-    "priceJpy": 7920,
+    "priceJpy": 7047,
     "listPriceJpy": 7920,
     "discountAmazonPct": 30,
     "priceBr": 329.9,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 4.3,
+    "reviews": 1498,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/35a20b638055489a92f2ded8309ea005_1024",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=%E3%83%95%E3%82%A1%E3%82%A4%E3%82%A2%E3%83%BC%E3%82%A8%E3%83%A0%E3%83%96%E3%83%AC%E3%83%A0%E7%84%A1%E5%8F%8C%20%E9%A2%A8%E8%8A%B1%E9%9B%AA%E6%9C%88%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B09X1P12WX",
     "priceHistory": [
       {
         "date": "2026-12-23",
         "jpy": 7920,
         "note": "eShop Japão (API Oficial Nintendo)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 7047,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
@@ -6177,6 +6782,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 4878,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 4878,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
@@ -6214,6 +6824,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 4806,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 4806,
         "note": "Curadoria Amazon JP"
       }
@@ -6527,6 +7142,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 1755,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 1755,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
@@ -6566,11 +7186,11 @@ window.CATALOG_GAMES = [
     "dlcs": []
   },
   {
-    "id": "NS70010000042356",
+    "id": "B0D72NY79H",
     "nsuidBr": "70010000043147",
     "nsuidJp": "70010000042356",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/persona-5-royal-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "Persona 5 Royal",
     "jpTitle": "『ペルソナ５ ザ・ロイヤル』パック",
     "platform": "switch1",
@@ -6586,15 +7206,20 @@ window.CATALOG_GAMES = [
     "discountAmazonPct": 0,
     "priceBr": 295,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 5,
+    "reviews": 1,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/edf20681df0a40f3bc77d3364f22498b_1024",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=%E3%80%8E%E3%83%9A%E3%83%AB%E3%82%BD%E3%83%8A%EF%BC%95%20%E3%82%B6%E3%83%BB%E3%83%AD%E3%82%A4%E3%83%A4%E3%83%AB%E3%80%8F%E3%83%91%E3%83%83%E3%82%AF%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0D72NY79H",
     "priceHistory": [
       {
         "date": "2026-12-23",
         "jpy": 7678,
         "note": "Preço padrão eShop JP (API Oficial)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 7678,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
@@ -6632,6 +7257,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 5940,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 5940,
         "note": "Curadoria Amazon JP"
       }
@@ -6707,6 +7337,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 6840,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 6840,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
@@ -6744,6 +7379,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 5868,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 5868,
         "note": "Curadoria Amazon JP"
       }
@@ -6785,6 +7425,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 4365,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 4365,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
@@ -6822,6 +7467,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 6804,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 6804,
         "note": "Curadoria Amazon JP"
       }
@@ -6965,16 +7615,21 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 4203,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 4203,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
   },
   {
-    "id": "NS70010000037869",
+    "id": "B09RFJ97QL",
     "nsuidBr": "70010000046322",
     "nsuidJp": "70010000037869",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/triangle-strategy-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "TRIANGLE STRATEGY",
     "jpTitle": "トライアングルストラテジー",
     "platform": "switch1",
@@ -6985,20 +7640,25 @@ window.CATALOG_GAMES = [
     "language": "en",
     "languageNote": "Inclui Inglês na versão japonesa (confirmado via catálogo Nintendo JP)",
     "releaseYear": 2022,
-    "priceJpy": 7680,
+    "priceJpy": 6912,
     "listPriceJpy": 7680,
     "discountAmazonPct": 0,
     "priceBr": 299,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 3.6,
+    "reviews": 146,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/3c86efe24a8f4487aedebc45c803a8b1_1024",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=%E3%83%88%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%82%B0%E3%83%AB%E3%82%B9%E3%83%88%E3%83%A9%E3%83%86%E3%82%B8%E3%83%BC%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B09RFJ97QL",
     "priceHistory": [
       {
         "date": "2026-12-23",
         "jpy": 7680,
         "note": "eShop Japão (API Oficial Nintendo)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 6912,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
@@ -7038,11 +7698,11 @@ window.CATALOG_GAMES = [
     "dlcs": []
   },
   {
-    "id": "NS70010000049236",
+    "id": "B0B6NDM7LB",
     "nsuidBr": "70010000050787",
     "nsuidJp": "70010000049236",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/live-a-live-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "LIVE A LIVE",
     "jpTitle": "NINE LIVES〜気まぐれな目撃者〜",
     "platform": "switch1",
@@ -7058,15 +7718,20 @@ window.CATALOG_GAMES = [
     "discountAmazonPct": 10,
     "priceBr": 279.9,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 4.2,
+    "reviews": 1203,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/5731d0ace1de49908742c367554477ad_1024",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=NINE%20LIVES%E3%80%9C%E6%B0%97%E3%81%BE%E3%81%90%E3%82%8C%E3%81%AA%E7%9B%AE%E6%92%83%E8%80%85%E3%80%9C%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0B6NDM7LB",
     "priceHistory": [
       {
         "date": "2026-12-23",
         "jpy": 7480,
         "note": "Preço padrão eShop JP (API Oficial)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 7480,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
@@ -7140,11 +7805,11 @@ window.CATALOG_GAMES = [
     "dlcs": []
   },
   {
-    "id": "NS70010000017212",
+    "id": "B084H8P43D",
     "nsuidBr": "70010000017211",
     "nsuidJp": "70010000017212",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/devil-may-cry-3-special-edition-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "Devil May Cry 3 Special Edition",
     "jpTitle": "Devil May Cry 3 Special Edition",
     "platform": "switch1",
@@ -7155,20 +7820,25 @@ window.CATALOG_GAMES = [
     "language": "en",
     "languageNote": "Inclui Inglês na versão japonesa (confirmado via catálogo Nintendo JP)",
     "releaseYear": 2021,
-    "priceJpy": 1990,
+    "priceJpy": 1782,
     "listPriceJpy": 1990,
     "discountAmazonPct": 0,
     "priceBr": 83,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 4.6,
+    "reviews": 18,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/d6e05176b55d49fe8aea5be644e6aebe_1024",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=Devil%20May%20Cry%203%20Special%20Edition%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B084H8P43D",
     "priceHistory": [
       {
         "date": "2026-12-23",
         "jpy": 1990,
         "note": "eShop Japão (API Oficial Nintendo)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 1782,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
@@ -7206,6 +7876,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 3609,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 3609,
         "note": "Curadoria Amazon JP"
       }
@@ -7247,11 +7922,11 @@ window.CATALOG_GAMES = [
     "dlcs": []
   },
   {
-    "id": "NS70010000054179",
+    "id": "B07RZK1W3W",
     "nsuidBr": "70010000012858",
     "nsuidJp": "70010000054179",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/resident-evil-4-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "Resident Evil 4",
     "jpTitle": "BIOHAZARD 7 resident evil CLOUD",
     "platform": "switch1",
@@ -7262,20 +7937,25 @@ window.CATALOG_GAMES = [
     "language": "pt-br",
     "languageNote": "Suporte a Português do Brasil confirmado (verifique sempre na página da eShop JP)",
     "releaseYear": 2021,
-    "priceJpy": 3990,
+    "priceJpy": 1764,
     "listPriceJpy": 3990,
     "discountAmazonPct": 0,
     "priceBr": 83,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 3.7,
+    "reviews": 132,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/2746f92e85654be89a596bc36d738a4c_1024",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=BIOHAZARD%207%20resident%20evil%20CLOUD%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07RZK1W3W",
     "priceHistory": [
       {
         "date": "2026-12-23",
         "jpy": 3990,
         "note": "eShop Japão (API Oficial Nintendo)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 1764,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
@@ -7347,6 +8027,11 @@ window.CATALOG_GAMES = [
       },
       {
         "date": "2026-12-24",
+        "jpy": 5859,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
       }
@@ -7456,6 +8141,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 1332,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 1332,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
@@ -7495,6 +8185,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 1791,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 1791,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [
@@ -7508,11 +8203,11 @@ window.CATALOG_GAMES = [
     ]
   },
   {
-    "id": "NS70010000034724",
+    "id": "B0CNJRT5QP",
     "nsuidBr": "70010000034725",
     "nsuidJp": "70010000034724",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/ori-and-the-will-of-the-wisps-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "Ori and the Will of the Wisps",
     "jpTitle": "Ori and the Will of the Wisps",
     "platform": "switch1",
@@ -7523,20 +8218,25 @@ window.CATALOG_GAMES = [
     "language": "pt-br",
     "languageNote": "Suporte a Português do Brasil confirmado (verifique sempre na página da eShop JP)",
     "releaseYear": 2020,
-    "priceJpy": 3520,
+    "priceJpy": 3123,
     "listPriceJpy": 3520,
     "discountAmazonPct": 75,
     "priceBr": 168,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 3.8,
+    "reviews": 5,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/85c9c23c609f4f8193463a98df8b2026_1024",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=Ori%20and%20the%20Will%20of%20the%20Wisps%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0CNJRT5QP",
     "priceHistory": [
       {
         "date": "2026-12-23",
         "jpy": 3520,
         "note": "eShop Japão (API Oficial Nintendo)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 3123,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
@@ -7576,11 +8276,11 @@ window.CATALOG_GAMES = [
     "dlcs": []
   },
   {
-    "id": "NS70070000016709",
+    "id": "B07H8DDTNQ",
     "nsuidBr": "70010000007706",
     "nsuidJp": "70070000016709",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/dead-cells-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "Dead Cells",
     "jpTitle": "Dead Cells – Return to Castlevania 同梱版",
     "platform": "switch1",
@@ -7591,20 +8291,25 @@ window.CATALOG_GAMES = [
     "language": "en",
     "languageNote": "Inclui Inglês na versão japonesa (confirmado via catálogo Nintendo JP)",
     "releaseYear": 2021,
-    "priceJpy": 3480,
+    "priceJpy": 2241,
     "listPriceJpy": 3480,
     "discountAmazonPct": 0,
     "priceBr": 99.95,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 3.7,
+    "reviews": 112,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/6f05d1d144794d968b5387babcd57e06_1024",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=Dead%20Cells%20%E2%80%93%20Return%20to%20Castlevania%20%E5%90%8C%E6%A2%B1%E7%89%88%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07H8DDTNQ",
     "priceHistory": [
       {
         "date": "2026-12-23",
         "jpy": 3480,
         "note": "eShop Japão (API Oficial Nintendo)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 2241,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
@@ -7644,16 +8349,21 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 1350,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 1350,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
   },
   {
-    "id": "NS70010000010822",
+    "id": "B07H8HJ17N",
     "nsuidBr": "70010000006442",
     "nsuidJp": "70010000010822",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/celeste-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "Celeste",
     "jpTitle": "Rift of the NecroDancer: Celeste - \"Confronting Myself\"",
     "platform": "switch1",
@@ -7664,30 +8374,35 @@ window.CATALOG_GAMES = [
     "language": "en",
     "languageNote": "Inclui Inglês na versão japonesa (confirmado via catálogo Nintendo JP)",
     "releaseYear": 2019,
-    "priceJpy": 3960,
+    "priceJpy": 1953,
     "listPriceJpy": 3960,
     "discountAmazonPct": 0,
     "priceBr": 59.99,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 3.9,
+    "reviews": 49,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/45f2b1e36979409d84a273f2fe438c21_1024",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=Rift%20of%20the%20NecroDancer%3A%20Celeste%20-%20%22Confronting%20Myself%22%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07H8HJ17N",
     "priceHistory": [
       {
         "date": "2026-12-23",
         "jpy": 3960,
         "note": "Preço padrão eShop JP (API Oficial)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 1953,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
   },
   {
-    "id": "NS70010000017138",
+    "id": "B089KNDR3S",
     "nsuidBr": "70010000017136",
     "nsuidJp": "70010000017138",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/katana-zero-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "Katana ZERO",
     "jpTitle": "Katana ZERO",
     "platform": "switch1",
@@ -7698,20 +8413,25 @@ window.CATALOG_GAMES = [
     "language": "pt-br",
     "languageNote": "Suporte a Português do Brasil confirmado (verifique sempre na página da eShop JP)",
     "releaseYear": 2019,
-    "priceJpy": 1580,
+    "priceJpy": 1413,
     "listPriceJpy": 1580,
     "discountAmazonPct": 0,
     "priceBr": 46.99,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 4,
+    "reviews": 10,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/a59d3f9f7ef6450fab802c5ec02ccd3c_1024",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=Katana%20ZERO%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B089KNDR3S",
     "priceHistory": [
       {
         "date": "2026-12-23",
         "jpy": 1580,
         "note": "eShop Japão (API Oficial Nintendo)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 1413,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
@@ -7819,16 +8539,21 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 449,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 449,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
   },
   {
-    "id": "NS70010000000657",
+    "id": "B07L3XJR2B",
     "nsuidBr": "70010000000121",
     "nsuidJp": "70010000000657",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/shovel-knight-treasure-trove-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "Shovel Knight: Treasure Trove",
     "jpTitle": "『クリプト・オブ・ネクロダンサー』 ショベルナイト・キャラクターDLC",
     "platform": "switch1",
@@ -7839,20 +8564,25 @@ window.CATALOG_GAMES = [
     "language": "en",
     "languageNote": "Inclui Inglês na versão japonesa (confirmado via catálogo Nintendo JP)",
     "releaseYear": 2019,
-    "priceJpy": 3960,
+    "priceJpy": 1953,
     "listPriceJpy": 3960,
     "discountAmazonPct": 0,
     "priceBr": 147.99,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 3.9,
+    "reviews": 14,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/b380ded9be8045f0b3c685969ef8aef3_1024",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=%E3%80%8E%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E3%83%BB%E3%82%AA%E3%83%96%E3%83%BB%E3%83%8D%E3%82%AF%E3%83%AD%E3%83%80%E3%83%B3%E3%82%B5%E3%83%BC%E3%80%8F%20%E3%82%B7%E3%83%A7%E3%83%99%E3%83%AB%E3%83%8A%E3%82%A4%E3%83%88%E3%83%BB%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BCDLC%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07L3XJR2B",
     "priceHistory": [
       {
         "date": "2026-12-23",
         "jpy": 3960,
         "note": "Preço padrão eShop JP (API Oficial)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 1953,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
@@ -8130,16 +8860,21 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 2916,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 2916,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
   },
   {
-    "id": "NS70010000044641",
+    "id": "B0CNJTZJBB",
     "nsuidBr": "70010000044642",
     "nsuidJp": "70010000044641",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/no-mans-sky-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "No Man's Sky",
     "jpTitle": "Dinosaur RPG - Dino Survival Simulator Survivor: Sky Hunter",
     "platform": "switch1",
@@ -8155,15 +8890,20 @@ window.CATALOG_GAMES = [
     "discountAmazonPct": 0,
     "priceBr": 299.9,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 5,
+    "reviews": 4,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/fdbf7bd7326047ba9babe983c1ff68b2_1024",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=Dinosaur%20RPG%20-%20Dino%20Survival%20Simulator%20Survivor%3A%20Sky%20Hunter%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0CNJTZJBB",
     "priceHistory": [
       {
         "date": "2026-12-23",
         "jpy": 6050,
         "note": "Preço padrão eShop JP (API Oficial)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 6050,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
@@ -8203,6 +8943,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 3870,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 3870,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": []
@@ -8235,6 +8980,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 468,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 468,
         "note": "Curadoria Amazon JP"
       }
@@ -8698,11 +9448,11 @@ window.CATALOG_GAMES = [
     "popularityRankBr": 103
   },
   {
-    "id": "NS70010000015569",
+    "id": "B0CV9CX5LQ",
     "nsuidBr": "70010000015568",
     "nsuidJp": "70010000015569",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/unravel-two-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "Unravel Two",
     "jpTitle": "Unravel Two",
     "platform": "switch1",
@@ -8713,20 +9463,25 @@ window.CATALOG_GAMES = [
     "language": "en",
     "languageNote": "Inclui Inglês na versão japonesa (confirmado via catálogo Nintendo JP)",
     "releaseYear": 2019,
-    "priceJpy": 2900,
+    "priceJpy": 2691,
     "listPriceJpy": 2900,
     "discountAmazonPct": 0,
     "priceBr": 109,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 4.3,
+    "reviews": 2,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/5f0d9018c23e4397827088c85fea5cf5_1024",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=Unravel%20Two%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0CV9CX5LQ",
     "priceHistory": [
       {
         "date": "2026-12-24",
         "jpy": 2900,
         "note": "eShop Japão (API Oficial Nintendo)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 2691,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -8937,6 +9692,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 2223,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 2223,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -9007,6 +9767,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 450,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 450,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -9075,6 +9840,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 1350,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 1350,
         "note": "Curadoria Amazon JP"
       }
@@ -9153,11 +9923,11 @@ window.CATALOG_GAMES = [
     "popularityRankBr": 155
   },
   {
-    "id": "NS70010000043204",
+    "id": "B09NDG3711",
     "nsuidBr": "70010000043205",
     "nsuidJp": "70010000043204",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/unpacking-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "Unpacking",
     "jpTitle": "Unpacking アンパッキング",
     "platform": "switch1",
@@ -9168,20 +9938,25 @@ window.CATALOG_GAMES = [
     "language": "en",
     "languageNote": "Inclui Inglês na versão japonesa (confirmado via catálogo Nintendo JP)",
     "releaseYear": 2021,
-    "priceJpy": 836,
+    "priceJpy": 1854,
     "listPriceJpy": 2090,
     "discountAmazonPct": 0,
     "priceBr": 82.5,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 4.4,
+    "reviews": 55,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/ba03d545cfed49dca212071152520f0d_1024",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=Unpacking%20%E3%82%A2%E3%83%B3%E3%83%91%E3%83%83%E3%82%AD%E3%83%B3%E3%82%B0%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B09NDG3711",
     "priceHistory": [
       {
         "date": "2026-12-24",
         "jpy": 836,
         "note": "eShop Japão (API Oficial Nintendo)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 1854,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -10833,11 +11608,11 @@ window.CATALOG_GAMES = [
     "popularityRankBr": 315
   },
   {
-    "id": "NS70010000034383",
+    "id": "B0976YKHBC",
     "nsuidBr": "70010000032367",
     "nsuidJp": "70010000034383",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/a-short-hike-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "A Short Hike",
     "jpTitle": "A Short Hike",
     "platform": "switch1",
@@ -10848,20 +11623,25 @@ window.CATALOG_GAMES = [
     "language": "en",
     "languageNote": "Inclui Inglês na versão japonesa (confirmado via catálogo Nintendo JP)",
     "releaseYear": 2021,
-    "priceJpy": 467,
+    "priceJpy": 747,
     "listPriceJpy": 850,
     "discountAmazonPct": 0,
     "priceBr": 29.99,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 4.5,
+    "reviews": 30,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/bbe15668efb040a1b9b74ee6258c3b24_1024",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=A%20Short%20Hike%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0976YKHBC",
     "priceHistory": [
       {
         "date": "2026-12-24",
         "jpy": 467,
         "note": "eShop Japão (API Oficial Nintendo)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 747,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -11035,6 +11815,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 1332,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 1332,
         "note": "Curadoria Amazon JP"
       }
@@ -11280,6 +12065,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 5913,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 5913,
         "note": "Curadoria Amazon JP"
       }
@@ -11673,11 +12463,11 @@ window.CATALOG_GAMES = [
     "popularityRankBr": 420
   },
   {
-    "id": "NS70010000002363",
+    "id": "B08295LJ54",
     "nsuidBr": "70010000002362",
     "nsuidJp": "70010000002363",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/pikuniku-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "Pikuniku",
     "jpTitle": "Pikuniku（ピクニック）",
     "platform": "switch1",
@@ -11688,20 +12478,25 @@ window.CATALOG_GAMES = [
     "language": "pt-br",
     "languageNote": "Suporte a Português do Brasil confirmado (verifique sempre na página da eShop JP)",
     "releaseYear": 2021,
-    "priceJpy": 1380,
+    "priceJpy": 1242,
     "listPriceJpy": 1380,
     "discountAmazonPct": 0,
     "priceBr": 66.25,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 4.6,
+    "reviews": 13,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/f81301e6bece486eb9ac37ca57f5db0c_1024",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=Pikuniku%EF%BC%88%E3%83%94%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF%EF%BC%89%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B08295LJ54",
     "priceHistory": [
       {
         "date": "2026-12-24",
         "jpy": 1380,
         "note": "eShop Japão (API Oficial Nintendo)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 1242,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -12093,11 +12888,11 @@ window.CATALOG_GAMES = [
     "popularityRankBr": 449
   },
   {
-    "id": "NS70010000019635",
+    "id": "B08294Z1MD",
     "nsuidBr": "70010000019634",
     "nsuidJp": "70010000019635",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/heave-ho-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "Heave Ho",
     "jpTitle": "Heave Ho（ヒーブホー）",
     "platform": "switch1",
@@ -12108,31 +12903,36 @@ window.CATALOG_GAMES = [
     "language": "en",
     "languageNote": "Inclui Inglês na versão japonesa (confirmado via catálogo Nintendo JP)",
     "releaseYear": 2021,
-    "priceJpy": 1010,
+    "priceJpy": 900,
     "listPriceJpy": 1010,
     "discountAmazonPct": 0,
     "priceBr": 50.95,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 3.9,
+    "reviews": 14,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/67a2d474e23a419894650531bd5a789c_1024",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=Heave%20Ho%EF%BC%88%E3%83%92%E3%83%BC%E3%83%96%E3%83%9B%E3%83%BC%EF%BC%89%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B08294Z1MD",
     "priceHistory": [
       {
         "date": "2026-12-24",
         "jpy": 1010,
         "note": "eShop Japão (API Oficial Nintendo)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 900,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
     "popularityRankBr": 451
   },
   {
-    "id": "NS70010000051033",
+    "id": "B0CNJHS7N2",
     "nsuidBr": "70010000051034",
     "nsuidJp": "70010000051033",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/inscryption-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "Inscryption",
     "jpTitle": "Inscryption",
     "platform": "switch1",
@@ -12143,20 +12943,25 @@ window.CATALOG_GAMES = [
     "language": "pt-br",
     "languageNote": "Suporte a Português do Brasil confirmado (verifique sempre na página da eShop JP)",
     "releaseYear": 2022,
-    "priceJpy": 2310,
+    "priceJpy": 2052,
     "listPriceJpy": 2310,
     "discountAmazonPct": 0,
     "priceBr": 49.99,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 4.5,
+    "reviews": 7,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/17d1417b9ff94fb18df3391e0634f5ca_1024",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=Inscryption%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0CNJHS7N2",
     "priceHistory": [
       {
         "date": "2026-12-24",
         "jpy": 2310,
         "note": "eShop Japão (API Oficial Nintendo)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 2052,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -12927,6 +13732,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 3402,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 3402,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -13388,11 +14198,11 @@ window.CATALOG_GAMES = [
     "popularityRankBr": 581
   },
   {
-    "id": "NS70010000017841",
+    "id": "B07SJ6NF79",
     "nsuidBr": "70010000011883",
     "nsuidJp": "70010000017841",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/keep-talking-and-nobody-explodes-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "Keep Talking and Nobody Explodes",
     "jpTitle": "完全爆弾解除マニュアル：Keep Talking and Nobody Explodes",
     "platform": "switch1",
@@ -13403,20 +14213,25 @@ window.CATALOG_GAMES = [
     "language": "en",
     "languageNote": "Inclui Inglês na versão japonesa (confirmado via catálogo Nintendo JP)",
     "releaseYear": 2021,
-    "priceJpy": 1600,
+    "priceJpy": 1440,
     "listPriceJpy": 1600,
     "discountAmazonPct": 0,
     "priceBr": 76.45,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 3.6,
+    "reviews": 86,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/9692b4d9c20842df89bdd2622a96fec3_1024",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=%E5%AE%8C%E5%85%A8%E7%88%86%E5%BC%BE%E8%A7%A3%E9%99%A4%E3%83%9E%E3%83%8B%E3%83%A5%E3%82%A2%E3%83%AB%EF%BC%9AKeep%20Talking%20and%20Nobody%20Explodes%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07SJ6NF79",
     "priceHistory": [
       {
         "date": "2026-12-24",
         "jpy": 1600,
         "note": "eShop Japão (API Oficial Nintendo)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 1440,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -13458,11 +14273,11 @@ window.CATALOG_GAMES = [
     "popularityRankBr": 593
   },
   {
-    "id": "NS70010000022577",
+    "id": "B089KNY9MQ",
     "nsuidBr": "70010000013397",
     "nsuidJp": "70010000022577",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/graveyard-keeper-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "Graveyard Keeper",
     "jpTitle": "Graveyard Keeper",
     "platform": "switch1",
@@ -13473,20 +14288,25 @@ window.CATALOG_GAMES = [
     "language": "en",
     "languageNote": "Inclui Inglês na versão japonesa (confirmado via catálogo Nintendo JP)",
     "releaseYear": 2021,
-    "priceJpy": 2390,
+    "priceJpy": 2124,
     "listPriceJpy": 2390,
     "discountAmazonPct": 0,
     "priceBr": 101.95,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 4.3,
+    "reviews": 4,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/b2085820d6c943e290bc6d6d9fa67e4e_1024",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=Graveyard%20Keeper%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B089KNY9MQ",
     "priceHistory": [
       {
         "date": "2026-12-24",
         "jpy": 2390,
         "note": "eShop Japão (API Oficial Nintendo)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 2124,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -13633,11 +14453,11 @@ window.CATALOG_GAMES = [
     "popularityRankBr": 603
   },
   {
-    "id": "NS70010000077388",
+    "id": "B0DG88N9ZG",
     "nsuidBr": "70010000077523",
     "nsuidJp": "70010000077388",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/marvel-vs-capcom-fighting-collection-arcade-classics-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "MARVEL vs. CAPCOM Fighting Collection: Arcade Classics",
     "jpTitle": "MARVEL vs. CAPCOM Fighting Collection: Arcade Classics",
     "platform": "switch1",
@@ -13648,20 +14468,25 @@ window.CATALOG_GAMES = [
     "language": "en",
     "languageNote": "Inclui Inglês na versão japonesa (confirmado via catálogo Nintendo JP)",
     "releaseYear": 2024,
-    "priceJpy": 5990,
+    "priceJpy": 5328,
     "listPriceJpy": 5990,
     "discountAmazonPct": 0,
     "priceBr": 232,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 4.7,
+    "reviews": 4,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/c742e69274ed4136b8ea033ac4749e45_1024",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=MARVEL%20vs.%20CAPCOM%20Fighting%20Collection%3A%20Arcade%20Classics%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0DG88N9ZG",
     "priceHistory": [
       {
         "date": "2026-12-24",
         "jpy": 5990,
         "note": "eShop Japão (API Oficial Nintendo)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 5328,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -13703,11 +14528,11 @@ window.CATALOG_GAMES = [
     "popularityRankBr": 607
   },
   {
-    "id": "NS70010000019334",
+    "id": "B082956SV6",
     "nsuidBr": "70010000019333",
     "nsuidJp": "70010000019334",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/what-remains-of-edith-finch-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "What Remains of Edith Finch",
     "jpTitle": "What Remains of Edith Finch 『フィンチ家の奇妙な屋敷でおきたこと』 ",
     "platform": "switch1",
@@ -13718,20 +14543,25 @@ window.CATALOG_GAMES = [
     "language": "pt-br",
     "languageNote": "Suporte a Português do Brasil confirmado (verifique sempre na página da eShop JP)",
     "releaseYear": 2021,
-    "priceJpy": 550,
+    "priceJpy": 1980,
     "listPriceJpy": 2200,
     "discountAmazonPct": 0,
     "priceBr": 69,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 3,
+    "reviews": 9,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/a16d9af354d341d783a7d6ca37baece3_1024",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=What%20Remains%20of%20Edith%20Finch%20%E3%80%8E%E3%83%95%E3%82%A3%E3%83%B3%E3%83%81%E5%AE%B6%E3%81%AE%E5%A5%87%E5%A6%99%E3%81%AA%E5%B1%8B%E6%95%B7%E3%81%A7%E3%81%8A%E3%81%8D%E3%81%9F%E3%81%93%E3%81%A8%E3%80%8F%20%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B082956SV6",
     "priceHistory": [
       {
         "date": "2026-12-24",
         "jpy": 550,
         "note": "eShop Japão (API Oficial Nintendo)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 1980,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -13878,11 +14708,11 @@ window.CATALOG_GAMES = [
     "popularityRankBr": 633
   },
   {
-    "id": "NS70010000039525",
+    "id": "B0976Y73GQ",
     "nsuidBr": "70010000033019",
     "nsuidJp": "70010000039525",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/subnautica-below-zero-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "Subnautica: Below Zero",
     "jpTitle": "Subnautica: Below Zero サブノーティカ：ビロウゼロ",
     "platform": "switch1",
@@ -13893,20 +14723,25 @@ window.CATALOG_GAMES = [
     "language": "en",
     "languageNote": "Inclui Inglês na versão japonesa (confirmado via catálogo Nintendo JP)",
     "releaseYear": 2021,
-    "priceJpy": 4300,
+    "priceJpy": 3870,
     "listPriceJpy": 4300,
     "discountAmazonPct": 0,
     "priceBr": 179.9,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 3.7,
+    "reviews": 8,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/6cba06a643c44ae59013f4534577965a_1024",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=Subnautica%3A%20Below%20Zero%20%E3%82%B5%E3%83%96%E3%83%8E%E3%83%BC%E3%83%86%E3%82%A3%E3%82%AB%EF%BC%9A%E3%83%93%E3%83%AD%E3%82%A6%E3%82%BC%E3%83%AD%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0976Y73GQ",
     "priceHistory": [
       {
         "date": "2026-12-24",
         "jpy": 4300,
         "note": "eShop Japão (API Oficial Nintendo)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 3870,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -14185,6 +15020,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 1791,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 1791,
         "note": "Curadoria Amazon JP"
       }
@@ -15243,11 +16083,11 @@ window.CATALOG_GAMES = [
     "popularityRankBr": 761
   },
   {
-    "id": "NS70010000002863",
+    "id": "B089KPLZNX",
     "nsuidBr": "70010000002862",
     "nsuidJp": "70010000002863",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/enter-the-gungeon-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "Enter the Gungeon",
     "jpTitle": "Enter the Gungeon （エンター・ザ・ガンジョン）",
     "platform": "switch1",
@@ -15258,20 +16098,25 @@ window.CATALOG_GAMES = [
     "language": "pt-br",
     "languageNote": "Suporte a Português do Brasil confirmado (verifique sempre na página da eShop JP)",
     "releaseYear": 2023,
-    "priceJpy": 1500,
+    "priceJpy": 1332,
     "listPriceJpy": 1500,
     "discountAmazonPct": 0,
     "priceBr": 46.99,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 3.7,
+    "reviews": 19,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/dfb9856998504ca48ba164b5a4f37edf_1024",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=Enter%20the%20Gungeon%20%EF%BC%88%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%BB%E3%82%B6%E3%83%BB%E3%82%AC%E3%83%B3%E3%82%B8%E3%83%A7%E3%83%B3%EF%BC%89%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B089KPLZNX",
     "priceHistory": [
       {
         "date": "2026-12-24",
         "jpy": 1500,
         "note": "eShop Japão (API Oficial Nintendo)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 1332,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -15902,6 +16747,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 4878,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 4878,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -16363,11 +17213,11 @@ window.CATALOG_GAMES = [
     "popularityRankBr": 868
   },
   {
-    "id": "NS70010000044947",
+    "id": "B0C9T579PQ",
     "nsuidBr": "70010000044948",
     "nsuidJp": "70010000044947",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/storyteller-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "Storyteller",
     "jpTitle": "Storyteller",
     "platform": "switch1",
@@ -16378,20 +17228,25 @@ window.CATALOG_GAMES = [
     "language": "en",
     "languageNote": "Inclui Inglês na versão japonesa (confirmado via catálogo Nintendo JP)",
     "releaseYear": 2023,
-    "priceJpy": 1235,
+    "priceJpy": 1683,
     "listPriceJpy": 1900,
     "discountAmazonPct": 0,
     "priceBr": 59.99,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 3,
+    "reviews": 1,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/6a0beb8a21a54cedbf505a47e92c2220_1024",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=Storyteller%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0C9T579PQ",
     "priceHistory": [
       {
         "date": "2026-12-24",
         "jpy": 1235,
         "note": "eShop Japão (API Oficial Nintendo)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 1683,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -17413,11 +18268,11 @@ window.CATALOG_GAMES = [
     "popularityRankBr": 956
   },
   {
-    "id": "NS70010000014128",
+    "id": "B07SJ6LMBT",
     "nsuidBr": "70010000014127",
     "nsuidJp": "70010000014128",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/donut-county-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "Donut County",
     "jpTitle": "ドーナツ カウンティ『Donut County』",
     "platform": "switch1",
@@ -17428,20 +18283,25 @@ window.CATALOG_GAMES = [
     "language": "pt-br",
     "languageNote": "Suporte a Português do Brasil confirmado (verifique sempre na página da eShop JP)",
     "releaseYear": 2021,
-    "priceJpy": 375,
+    "priceJpy": 1368,
     "listPriceJpy": 1500,
     "discountAmazonPct": 0,
     "priceBr": 49,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 4.4,
+    "reviews": 15,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/b940c7a9700a4139834439489b7ee2ce_1024",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=%E3%83%89%E3%83%BC%E3%83%8A%E3%83%84%20%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%86%E3%82%A3%E3%80%8EDonut%20County%E3%80%8F%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07SJ6LMBT",
     "priceHistory": [
       {
         "date": "2026-12-24",
         "jpy": 375,
         "note": "eShop Japão (API Oficial Nintendo)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 1368,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -18043,11 +18903,11 @@ window.CATALOG_GAMES = [
     "popularityRankBr": 1018
   },
   {
-    "id": "NS70010000041623",
+    "id": "B0B2HL8PK3",
     "nsuidBr": "70010000051254",
     "nsuidJp": "70010000041623",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/pac-man-museum-plus-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "PAC-MAN MUSEUM+",
     "jpTitle": "PAC-MAN MUSEUM+",
     "platform": "switch1",
@@ -18063,26 +18923,31 @@ window.CATALOG_GAMES = [
     "discountAmazonPct": 0,
     "priceBr": 79.9,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 1,
+    "reviews": 1,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/34b696e72f4c4475945a0e2dc52478ad_1024",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=PAC-MAN%20MUSEUM%2B%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0B2HL8PK3",
     "priceHistory": [
       {
         "date": "2026-12-24",
         "jpy": 2640,
         "note": "eShop Japão (API Oficial Nintendo)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 2640,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
     "popularityRankBr": 1023
   },
   {
-    "id": "NS70010000017207",
+    "id": "B07TJRTVKX",
     "nsuidBr": "70010000017205",
     "nsuidJp": "70010000017207",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/devil-may-cry-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "Devil May Cry",
     "jpTitle": "Devil May Cry",
     "platform": "switch1",
@@ -18093,20 +18958,25 @@ window.CATALOG_GAMES = [
     "language": "en",
     "languageNote": "Inclui Inglês na versão japonesa (confirmado via catálogo Nintendo JP)",
     "releaseYear": 2021,
-    "priceJpy": 2027,
+    "priceJpy": 1800,
     "listPriceJpy": 2027,
     "discountAmazonPct": 0,
     "priceBr": 82.5,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 2.5,
+    "reviews": 8,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/85040dd6a9be43ba95fabd205c3c84cb_1024",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=Devil%20May%20Cry%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07TJRTVKX",
     "priceHistory": [
       {
         "date": "2026-12-24",
         "jpy": 2027,
         "note": "eShop Japão (API Oficial Nintendo)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 1800,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -19023,11 +19893,11 @@ window.CATALOG_GAMES = [
     "popularityRankBr": 1125
   },
   {
-    "id": "NS70010000014007",
+    "id": "B089KPL9VV",
     "nsuidBr": "70010000014006",
     "nsuidJp": "70010000014007",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/gris-switch/",
-    "sourceType": "eshop_jp",
+    "sourceType": "amazon_jp",
     "title": "GRIS",
     "jpTitle": "GRIS",
     "platform": "switch1",
@@ -19038,20 +19908,25 @@ window.CATALOG_GAMES = [
     "language": "pt-br",
     "languageNote": "Suporte a Português do Brasil confirmado (verifique sempre na página da eShop JP)",
     "releaseYear": 2021,
-    "priceJpy": 1780,
+    "priceJpy": 1593,
     "listPriceJpy": 1780,
     "discountAmazonPct": 0,
     "priceBr": 86.65,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": null,
-    "reviews": 0,
+    "rating": 4.3,
+    "reviews": 11,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/a6947b8ee6c04c3ebb9cdfe52c18c68f_1024",
-    "amazonUrl": "https://www.amazon.co.jp/s?k=GRIS%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E7%89%88",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B089KPL9VV",
     "priceHistory": [
       {
         "date": "2026-12-24",
         "jpy": 1780,
         "note": "eShop Japão (API Oficial Nintendo)"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 1593,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -19081,6 +19956,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 7678,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 7678,
         "note": "Curadoria Amazon JP"
       }
@@ -19114,6 +19994,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 9700,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 9700,
         "note": "Curadoria Amazon JP"
       }
@@ -19150,6 +20035,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 7578,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 7578,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -19182,6 +20072,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 8150,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 8150,
         "note": "Curadoria Amazon JP"
       }
@@ -19218,6 +20113,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 3990,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 3990,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -19250,6 +20150,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 5850,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 5850,
         "note": "Curadoria Amazon JP"
       }
@@ -19286,6 +20191,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 6390,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 6390,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -19317,6 +20227,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 6408,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 6408,
         "note": "Curadoria Amazon JP"
       }
@@ -19352,6 +20267,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 6264,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 6264,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -19383,6 +20303,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 3636,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 3636,
         "note": "Curadoria Amazon JP"
       }
@@ -19418,6 +20343,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 2000,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 2000,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -19450,6 +20380,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 2000,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 2000,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -19480,6 +20415,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 7182,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 7182,
         "note": "Curadoria Amazon JP"
       }
@@ -19515,6 +20455,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 1332,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 1332,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -19548,6 +20493,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 6578,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 6578,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -19579,6 +20529,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 2646,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 2646,
         "note": "Curadoria Amazon JP"
       }
@@ -19615,6 +20570,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 1980,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 1980,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -19649,6 +20609,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 3816,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 3816,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -19679,6 +20644,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 3420,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 3420,
         "note": "Curadoria Amazon JP"
       }
@@ -19715,6 +20685,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 2835,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 2835,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -19747,6 +20722,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 8019,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 8019,
         "note": "Curadoria Amazon JP"
       }
@@ -19783,6 +20763,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 4698,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 4698,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -19813,6 +20798,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 5940,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 5940,
         "note": "Curadoria Amazon JP"
       }
@@ -19849,6 +20839,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 2439,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 2439,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -19881,6 +20876,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 423,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 423,
         "note": "Curadoria Amazon JP"
       }
@@ -19917,6 +20917,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 6732,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 6732,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -19947,6 +20952,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 1782,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 1782,
         "note": "Curadoria Amazon JP"
       }
@@ -19983,6 +20993,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 2718,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 2718,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20013,6 +21028,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 3200,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 3200,
         "note": "Curadoria Amazon JP"
       }
@@ -20049,6 +21069,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 4797,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 4797,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20083,6 +21108,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 6840,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 6840,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20114,6 +21144,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 7443,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 7443,
         "note": "Curadoria Amazon JP"
       }
@@ -20150,6 +21185,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 2646,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 2646,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20182,6 +21222,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 4752,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 4752,
         "note": "Curadoria Amazon JP"
       }
@@ -20218,6 +21263,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 2376,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 2376,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20250,6 +21300,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 8778,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 8778,
         "note": "Curadoria Amazon JP"
       }
@@ -20286,6 +21341,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 2934,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 2934,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20318,6 +21378,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 5085,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 5085,
         "note": "Curadoria Amazon JP"
       }
@@ -20354,6 +21419,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 4400,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 4400,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20386,6 +21456,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 2655,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 2655,
         "note": "Curadoria Amazon JP"
       }
@@ -20422,6 +21497,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 1098,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 1098,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20454,6 +21534,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 3897,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 3897,
         "note": "Curadoria Amazon JP"
       }
@@ -20490,6 +21575,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 3897,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 3897,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20522,6 +21612,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 4401,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 4401,
         "note": "Curadoria Amazon JP"
       }
@@ -20558,6 +21653,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 6840,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 6840,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20590,6 +21690,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 4806,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 4806,
         "note": "Curadoria Amazon JP"
       }
@@ -20626,6 +21731,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 5859,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20658,6 +21768,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 5085,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 5085,
         "note": "Curadoria Amazon JP"
       }
@@ -20694,6 +21809,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 6600,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 6600,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20726,6 +21846,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 2241,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 2241,
         "note": "Curadoria Amazon JP"
       }
@@ -20762,6 +21887,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 1791,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 1791,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20794,6 +21924,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 1764,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 1764,
         "note": "Curadoria Amazon JP"
       }
@@ -20830,6 +21965,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 5995,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 5995,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20861,6 +22001,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 2970,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 2970,
         "note": "Curadoria Amazon JP"
       }
@@ -20897,6 +22042,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 2547,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 2547,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20929,6 +22079,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 4400,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 4400,
         "note": "Curadoria Amazon JP"
       }
@@ -20965,6 +22120,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 1764,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 1764,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20997,6 +22157,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 6489,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 6489,
         "note": "Curadoria Amazon JP"
       }
@@ -21033,6 +22198,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 1764,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 1764,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -21065,6 +22235,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 1764,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 1764,
         "note": "Curadoria Amazon JP"
       }
@@ -21101,6 +22276,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 5478,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 5478,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -21133,6 +22313,11 @@ window.CATALOG_GAMES = [
     "priceHistory": [
       {
         "date": "2026-12-24",
+        "jpy": 1098,
+        "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
         "jpy": 1098,
         "note": "Curadoria Amazon JP"
       }
@@ -21169,6 +22354,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 7623,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 7623,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -21203,6 +22393,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-24",
         "jpy": 1755,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-25",
+        "jpy": 1755,
+        "note": "Curadoria Amazon JP"
       }
     ],
     "dlcs": [],
@@ -21210,6 +22405,4014 @@ window.CATALOG_GAMES = [
     "nsuidBr": "70010000015696",
     "nsuidJp": "70010000122701",
     "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/obakeidoro-switch/"
+  },
+  {
+    "id": "B07FD18GGT",
+    "title": "OKAMI HD",
+    "jpTitle": "Dajin Superb Edition | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "CAPCOM",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 2709,
+    "listPriceJpy": 2709,
+    "discountAmazonPct": 0,
+    "priceBr": 99.5,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4,
+    "reviews": 123,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/08e59e0dcab04a1b8eaf19a48914aa42_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07FD18GGT",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 2709,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000006415",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/okami-hd-switch/"
+  },
+  {
+    "id": "B07DHWXCTL",
+    "title": "Mega Man X Legacy Collection 2",
+    "jpTitle": "Mega Man X Anniversary Collection 2 | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "CAPCOM",
+    "genre": "Ação / Aventura",
+    "franchise": "Mega Man",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 2241,
+    "listPriceJpy": 2241,
+    "discountAmazonPct": 0,
+    "priceBr": 82.5,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4,
+    "reviews": 524,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/9a162266c43c44baaa99bd5fb0c54301_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07DHWXCTL",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 2241,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000003971",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/mega-man-x-legacy-collection-2-switch/"
+  },
+  {
+    "id": "B0GRG8T1TV",
+    "title": "PARANORMASIGHT: The Seven Mysteries of Honjo",
+    "jpTitle": "パラノマサイト FILE23 本所七不思議 | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "SQUARE ENIX",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 1980,
+    "listPriceJpy": 1980,
+    "discountAmazonPct": 0,
+    "priceBr": 104.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 5,
+    "reviews": 1,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/8eaf3755361f4ed9b590045683319bb5_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0GRG8T1TV",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 1980,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000060828",
+    "nsuidJp": "70010000060827",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/paranormasight-the-seven-mysteries-of-honjo-switch/"
+  },
+  {
+    "id": "B0BHS8C46Y",
+    "title": "Sonic Frontiers",
+    "jpTitle": "Sonic Frontier - Switch | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "SEGA",
+    "genre": "Ação / Aventura",
+    "franchise": "Sonic",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 4491,
+    "listPriceJpy": 4491,
+    "discountAmazonPct": 0,
+    "priceBr": 199.5,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.1,
+    "reviews": 1027,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/006722a9569644799dca8eadcb3d4992_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0BHS8C46Y",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 4491,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000040331",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/sonic-frontiers-switch/"
+  },
+  {
+    "id": "B0FTRW927B",
+    "title": "DRAGON QUEST I & II HD-2D Remake",
+    "jpTitle": "ドラゴンクエストI&II | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "SQUARE ENIX",
+    "genre": "Ação / Aventura",
+    "franchise": "Dragon Quest",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 7678,
+    "listPriceJpy": 7678,
+    "discountAmazonPct": 0,
+    "priceBr": 299.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.6,
+    "reviews": 22,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/37661546bced4192b2c0dd93e53e1757_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0FTRW927B",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 7678,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000081171",
+    "nsuidJp": "70010000081173",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/dragon-quest-i-and-ii-hd-2d-remake-switch/"
+  },
+  {
+    "id": "B0FFSKR29X",
+    "title": "PATAPON 1+2 REPLAY",
+    "jpTitle": "Patapon 1+2 Replay | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Bandai Namco Entertainment",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 3960,
+    "listPriceJpy": 6490,
+    "discountAmazonPct": 39,
+    "priceBr": 169.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.5,
+    "reviews": 157,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/134a8d8eb1194a25b14f625e686f424d_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0FFSKR29X",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 3960,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000088389",
+    "nsuidJp": "70010000066786",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/patapon-1-plus-2-replay-switch/"
+  },
+  {
+    "id": "B07D5M7VDX",
+    "title": "NARUTO SHIPPUDEN: Ultimate Ninja Storm Trilogy",
+    "jpTitle": "NARUTO-ナルト- 疾風伝 ナルティメットストームトリロジー for Nintendo Switch | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Bandai Namco Entertainment",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 6660,
+    "listPriceJpy": 7480,
+    "discountAmazonPct": 11,
+    "priceBr": 199.5,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.2,
+    "reviews": 25,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/d7b4d93258f04a1dbe3d97db339a2c7e_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07D5M7VDX",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 6660,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000003311",
+    "nsuidJp": "70010000001509",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/naruto-shippuden-ultimate-ninja-storm-trilogy-switch/"
+  },
+  {
+    "id": "B07PNH13NX",
+    "title": "FINAL FANTASY VII",
+    "jpTitle": "FINAL FANTASY VII【Nintendo Switch】 | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "SQUARE ENIX",
+    "genre": "Ação / Aventura",
+    "franchise": "Final Fantasy",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 1834,
+    "listPriceJpy": 1834,
+    "discountAmazonPct": 0,
+    "priceBr": 66.5,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.9,
+    "reviews": 87,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/2b17d32b0aca411087fe60ce68cba67d_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07PNH13NX",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 1834,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000013197",
+    "nsuidJp": "70070000042983",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/final-fantasy-vii-switch/"
+  },
+  {
+    "id": "B07J2KXBMN",
+    "title": "Capcom Beat 'Em Up Bundle",
+    "jpTitle": "Capcom Belt Action Collection | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "CAPCOM",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 1791,
+    "listPriceJpy": 1791,
+    "discountAmazonPct": 0,
+    "priceBr": 82.5,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.9,
+    "reviews": 51,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/0fd8d303daff473badfdf96604ee221e_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07J2KXBMN",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 1791,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000013508",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/capcom-beat-em-up-bundle-switch/"
+  },
+  {
+    "id": "B0C5QRPRZ1",
+    "title": "We Love Katamari REROLL+ Royal Reverie",
+    "jpTitle": "みんな大好き塊魂アンコール+ 王様プチメモリー | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "BANDAI NAMCO Entertainment",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 3519,
+    "listPriceJpy": 3960,
+    "discountAmazonPct": 11,
+    "priceBr": 149.5,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.6,
+    "reviews": 16,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/3ff93d3d03b0477f8452a3f65d762326_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0C5QRPRZ1",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 3519,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000055851",
+    "nsuidJp": "70010000055850",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/we-love-katamari-reroll-plus-royal-reverie-switch/"
+  },
+  {
+    "id": "B074ZDJCHH",
+    "title": "DRAGON BALL XENOVERSE 2 for Nintendo Switch",
+    "jpTitle": "Dragon Ball Xenoverse 2 for Nintendo Switch | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Bandai Namco Entertainment",
+    "genre": "Ação / Aventura",
+    "franchise": "Dragon Ball",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 2970,
+    "listPriceJpy": 2970,
+    "discountAmazonPct": 0,
+    "priceBr": 114.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.1,
+    "reviews": 493,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/39732f5e9185493a9296da0afbcf03cf_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B074ZDJCHH",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 2970,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000001144",
+    "nsuidJp": "70010000001145",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/dragon-ball-xenoverse-2-for-nintendo-switch-switch/"
+  },
+  {
+    "id": "B0BS942J9L",
+    "title": "Persona 3 Portable",
+    "jpTitle": "ペルソナ3 ポータブル | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "SEGA",
+    "genre": "Ação / Aventura",
+    "franchise": "Persona / SMT",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 1755,
+    "listPriceJpy": 1980,
+    "discountAmazonPct": 11,
+    "priceBr": 95,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.3,
+    "reviews": 47,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/e8120cbe738e4a9084fd1a4e5bbbacab_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0BS942J9L",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 1755,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000060324",
+    "nsuidJp": "70010000041596",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/persona-3-portable-switch/"
+  },
+  {
+    "id": "B07L3Q4SJD",
+    "title": "Onimusha: Warlords",
+    "jpTitle": "Demon Samurai | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "CAPCOM",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 1791,
+    "listPriceJpy": 1791,
+    "discountAmazonPct": 0,
+    "priceBr": 111,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4,
+    "reviews": 24,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/50c0f4746e654330b753623bbfc93f44_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07L3Q4SJD",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 1791,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000004346",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/onimusha-warlords-switch/"
+  },
+  {
+    "id": "B08M6C9CL4",
+    "title": "Part Time UFO",
+    "jpTitle": "はたらくUFO | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Nintendo",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 864,
+    "listPriceJpy": 980,
+    "discountAmazonPct": 12,
+    "priceBr": 49.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.7,
+    "reviews": 33,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/30b34feb3a6c4dc9bbdc18a3f9bf08d1_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B08M6C9CL4",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 864,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000036178",
+    "nsuidJp": "70010000036177",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/part-time-ufo-switch/"
+  },
+  {
+    "id": "B09NDFBNK3",
+    "title": "Let’s Play! Oink Games",
+    "jpTitle": "Let's Play! Oink Games | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Oink Games",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 2223,
+    "listPriceJpy": 2223,
+    "discountAmazonPct": 0,
+    "priceBr": 111.99,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.2,
+    "reviews": 71,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/c12d01ecbd4f42c18e055c72c7be1d34_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B09NDFBNK3",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 2223,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000042366",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/lets-play-oink-games-switch/"
+  },
+  {
+    "id": "B095PKH7QV",
+    "title": "DRAGON QUEST III: The Seeds of Salvation",
+    "jpTitle": "ドラゴンクエストIII そして伝説へ… | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "SQUARE ENIX",
+    "genre": "Ação / Aventura",
+    "franchise": "Dragon Quest",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 1650,
+    "listPriceJpy": 7678,
+    "discountAmazonPct": 79,
+    "priceBr": 59.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.4,
+    "reviews": 171,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/357c961781604ee99aa39b340454d784_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B095PKH7QV",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 1650,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000022084",
+    "nsuidJp": "70010000077711",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/dragon-quest-iii-the-seeds-of-salvation-switch/"
+  },
+  {
+    "id": "B0BCVRS6F7",
+    "title": "SWORD ART ONLINE Alicization Lycoris",
+    "jpTitle": "ソードアート・オンライン アリシゼーション リコリス | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Bandai Namco Entertainment",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 1782,
+    "listPriceJpy": 1980,
+    "discountAmazonPct": 10,
+    "priceBr": 114.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.4,
+    "reviews": 5,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/4e9280448118469e9e98646c9a958d9d_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0BCVRS6F7",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 1782,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000031531",
+    "nsuidJp": "70010000031529",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/sword-art-online-alicization-lycoris-switch/"
+  },
+  {
+    "id": "B07CZFVDC2",
+    "title": "Death Squared",
+    "jpTitle": "ロロロロ | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "SMG Studio",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 1098,
+    "listPriceJpy": 1200,
+    "discountAmazonPct": 9,
+    "priceBr": 79.99,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.4,
+    "reviews": 22,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/f7fa4281e3e14ae0b8fa3dd3743864c7_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07CZFVDC2",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 1098,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000000767",
+    "nsuidJp": "70010000002104",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/death-squared-switch/"
+  },
+  {
+    "id": "B0FRR1L7KN",
+    "title": "Sonic Racing: CrossWorlds",
+    "jpTitle": "ソニックレーシング クロスワールド | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "SEGA",
+    "genre": "Ação / Aventura",
+    "franchise": "Sonic",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 4990,
+    "listPriceJpy": 4990,
+    "discountAmazonPct": 0,
+    "priceBr": 167.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 5,
+    "reviews": 2,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/534df9cb242e4e89a00c78fcf7da4d7b_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0FRR1L7KN",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 4990,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000053195",
+    "nsuidJp": "70050000077242",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/sonic-racing-crossworlds-switch/"
+  },
+  {
+    "id": "B08X7S99TM",
+    "title": "Little Nightmares II",
+    "jpTitle": "Little Nightmare 2 | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "BANDAI NAMCO Entertainment",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 3519,
+    "listPriceJpy": 3519,
+    "discountAmazonPct": 0,
+    "priceBr": 169.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.3,
+    "reviews": 2239,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/0ba4825f9e56459d8c82bb6fb6d3e2cf_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B08X7S99TM",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 3519,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000021688",
+    "nsuidJp": "70050000084592",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/little-nightmares-ii-switch/"
+  },
+  {
+    "id": "B07CZ6GVVF",
+    "title": "Raging Loop",
+    "jpTitle": "Raging Loop | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "PQube",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 2718,
+    "listPriceJpy": 2718,
+    "discountAmazonPct": 0,
+    "priceBr": 152.95,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.4,
+    "reviews": 148,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/3224d16e8c1749f9a31431cab34d4476_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07CZ6GVVF",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 2718,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000019661",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/raging-loop-switch/"
+  },
+  {
+    "id": "B094YQCZNJ",
+    "title": "Monster Hunter Stories 2: Wings of Ruin",
+    "jpTitle": "Monster Hunter Stories 2 - Wings of Devastation ~ | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "CAPCOM",
+    "genre": "Ação / Aventura",
+    "franchise": "Monster Hunter",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 3546,
+    "listPriceJpy": 3546,
+    "discountAmazonPct": 0,
+    "priceBr": 230,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.2,
+    "reviews": 429,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/10328332a6e54c249fdf905f8b3a7c00_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B094YQCZNJ",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 3546,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000028503",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/monster-hunter-stories-2-wings-of-ruin-switch/"
+  },
+  {
+    "id": "B0FFSC1W1T",
+    "title": "MOBILE SUIT GUNDAM SEED BATTLE DESTINY REMASTERED",
+    "jpTitle": "機動戦士ガンダムSEED BATTLE DESTINY REMASTERED | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Bandai Namco Entertainment",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 4950,
+    "listPriceJpy": 4950,
+    "discountAmazonPct": 0,
+    "priceBr": 214.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.9,
+    "reviews": 2,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/ac5c2365fc984fe1a48f2d281380726f_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0FFSC1W1T",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 4950,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000095441",
+    "nsuidJp": "70010000081176",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/mobile-suit-gundam-seed-battle-destiny-remastered-switch/"
+  },
+  {
+    "id": "B0FBG779CP",
+    "title": "Rune Factory: Guardians of Azuma",
+    "jpTitle": "龍の国 ルーンファクトリー | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Marvelous (XSEED)",
+    "genre": "Ação / Aventura",
+    "franchise": "Story of Seasons / Rune Factory",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 7678,
+    "listPriceJpy": 7678,
+    "discountAmazonPct": 0,
+    "priceBr": 239.99,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.8,
+    "reviews": 9,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/1f167fd1f71e4eb4a570e2549ae83e9a_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0FBG779CP",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 7678,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000084983",
+    "nsuidJp": "70010000071848",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/rune-factory-guardians-of-azuma-switch/"
+  },
+  {
+    "id": "B0F2SFTW7K",
+    "title": "Onimusha 2: Samurai's Destiny",
+    "jpTitle": "鬼武者2 | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "CAPCOM",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 2990,
+    "listPriceJpy": 2990,
+    "discountAmazonPct": 0,
+    "priceBr": 146.5,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 5,
+    "reviews": 4,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/81e962f2e5614bf2b6206767aa503861_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0F2SFTW7K",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 2990,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000083998",
+    "nsuidJp": "70010000084000",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/onimusha-2-samurais-destiny-switch/"
+  },
+  {
+    "id": "B0976YRY9Y",
+    "title": "Into the Breach",
+    "jpTitle": "Into the Breach | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Subset Games",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 1431,
+    "listPriceJpy": 2299,
+    "discountAmazonPct": 38,
+    "priceBr": 49,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 1.8,
+    "reviews": 2,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/897de2657784454ab04845e9e547de60_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0976YRY9Y",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 1431,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000011496",
+    "nsuidJp": "70070000042580",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/into-the-breach-switch/"
+  },
+  {
+    "id": "B084H8QPHH",
+    "title": "Mega Man Zero/ZX Legacy Collection",
+    "jpTitle": "ロックマン ゼロ&ゼクス ダブルヒーローコレクション | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "CAPCOM",
+    "genre": "Ação / Aventura",
+    "franchise": "Mega Man",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 2691,
+    "listPriceJpy": 2990,
+    "discountAmazonPct": 10,
+    "priceBr": 129,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.2,
+    "reviews": 36,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/96a0d66b8190444abf92bcdb4209cc39_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B084H8QPHH",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 2691,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000016862",
+    "nsuidJp": "70010000016863",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/mega-man-zero-zx-legacy-collection-switch/"
+  },
+  {
+    "id": "B0B511QKFY",
+    "title": "Capcom Fighting Collection 2",
+    "jpTitle": "Tapcon Fighting Collection | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "CAPCOM",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 2655,
+    "listPriceJpy": 5990,
+    "discountAmazonPct": 56,
+    "priceBr": 191,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.2,
+    "reviews": 6,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/15017473cf484720bca26c3b7f2f0672_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0B511QKFY",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 2655,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000070540",
+    "nsuidJp": "70010000077388",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/capcom-fighting-collection-2-switch/"
+  },
+  {
+    "id": "B08BJF9VMY",
+    "title": "Catherine: Full Body",
+    "jpTitle": "Catherine Full Body for Nintendo Switch | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "SEGA",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 6840,
+    "listPriceJpy": 6840,
+    "discountAmazonPct": 0,
+    "priceBr": 199.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.6,
+    "reviews": 20,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/5af24795aae94e62a2e1592e0e45c295_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B08BJF9VMY",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 6840,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000028291",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/catherine-full-body-switch/"
+  },
+  {
+    "id": "B06XBZY37C",
+    "title": "Disgaea 5 Complete",
+    "jpTitle": "魔界戦記ディスガイア5 | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "NIS America",
+    "genre": "Ação / Aventura",
+    "franchise": "Disgaea",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 6840,
+    "listPriceJpy": 7678,
+    "discountAmazonPct": 11,
+    "priceBr": 203.95,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.7,
+    "reviews": 34,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/1d1d71a74f2d41eb93de2fbeeb20c171_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B06XBZY37C",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 6840,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000000188",
+    "nsuidJp": "70010000000148",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/disgaea-5-complete-switch/"
+  },
+  {
+    "id": "B0DCMHDFPF",
+    "title": "Ace Attorney Investigations Collection",
+    "jpTitle": "逆転検事1&2 御剣セレクション | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "CAPCOM",
+    "genre": "Ação / Aventura",
+    "franchise": "Ace Attorney",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 4041,
+    "listPriceJpy": 4990,
+    "discountAmazonPct": 19,
+    "priceBr": 201,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.3,
+    "reviews": 7,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/38adb85f5aaf474892df03b065d62651_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0DCMHDFPF",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 4041,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000078415",
+    "nsuidJp": "70010000078417",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/ace-attorney-investigations-collection-switch/"
+  },
+  {
+    "id": "B0HQZ1G7Q1",
+    "title": "Sea of Stars",
+    "jpTitle": "Sea of Stars | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Sabotage Studio",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 4400,
+    "listPriceJpy": 4400,
+    "discountAmazonPct": 0,
+    "priceBr": 99.99,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.2,
+    "reviews": 10,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/fa8c2ba5b76d4eeabc84e0a7c9435297_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0HQZ1G7Q1",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 4400,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000046189",
+    "nsuidJp": "70010000055787",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/sea-of-stars-switch/"
+  },
+  {
+    "id": "B07J2Y743W",
+    "title": "Mega Man 11",
+    "jpTitle": "Mega Man 11 Gear of Fate!! | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "CAPCOM",
+    "genre": "Ação / Aventura",
+    "franchise": "Mega Man",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 2691,
+    "listPriceJpy": 2691,
+    "discountAmazonPct": 0,
+    "priceBr": 128.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.4,
+    "reviews": 20,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/52e591dd090f4de1a9255eea616ca58e_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07J2Y743W",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 2691,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000003964",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/mega-man-11-switch/"
+  },
+  {
+    "id": "B08GXSXJC2",
+    "title": "Captain Tsubasa: Rise of New Champions",
+    "jpTitle": "Captain Wings Rise of New Champions | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "BANDAI NAMCO Entertainment",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 3519,
+    "listPriceJpy": 7920,
+    "discountAmazonPct": 56,
+    "priceBr": 199.5,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4,
+    "reviews": 433,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/bf54cef241034fc3852749c72f77e507_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B08GXSXJC2",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 3519,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000026706",
+    "nsuidJp": "70070000019092",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/captain-tsubasa-rise-of-new-champions-switch/"
+  },
+  {
+    "id": "B0CNJJ5KRV",
+    "title": "Cooking Simulator",
+    "jpTitle": "クッキングシミュレーター | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Forever Entertainment",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 2000,
+    "listPriceJpy": 2000,
+    "discountAmazonPct": 0,
+    "priceBr": 113.6,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 2,
+    "reviews": 1,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/ac0b2e2139fa4afa8ce7fe6046453add_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0CNJJ5KRV",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 2000,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000024855",
+    "nsuidJp": "70010000038241",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/cooking-simulator-switch/"
+  },
+  {
+    "id": "B07CZHXYVZ",
+    "title": "Guns, Gore and Cannoli 2",
+    "jpTitle": "ガンズゴア&カノーリ | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Rogueside",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 909,
+    "listPriceJpy": 1280,
+    "discountAmazonPct": 29,
+    "priceBr": 59.99,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.7,
+    "reviews": 24,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/b30b0956d1634966a3daa64e903aaca1_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07CZHXYVZ",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 909,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000010276",
+    "nsuidJp": "70010000011600",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/guns-gore-and-cannoli-2-switch/"
+  },
+  {
+    "id": "B0BBZSRJY4",
+    "title": "PAC-MAN WORLD 2 Re-PAC",
+    "jpTitle": "PAC-MAN WORLD Re-PAC | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Bandai Namco Entertainment",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 3168,
+    "listPriceJpy": 3168,
+    "discountAmazonPct": 0,
+    "priceBr": 169.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.2,
+    "reviews": 10,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/cd0b8ac8fac447b0a040dce5abb8430d_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0BBZSRJY4",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 3168,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000072522",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/pac-man-world-2-re-pac-switch/"
+  },
+  {
+    "id": "B07TQ62NFL",
+    "title": "Rune Factory 4 Special",
+    "jpTitle": "ルーンファクトリー4スペシャル | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Marvelous (XSEED)",
+    "genre": "Ação / Aventura",
+    "franchise": "Story of Seasons / Rune Factory",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 2916,
+    "listPriceJpy": 3278,
+    "discountAmazonPct": 11,
+    "priceBr": 119.99,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4,
+    "reviews": 111,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/c0341cdf2af642c3a3a41bf6a8aecef5_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07TQ62NFL",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 2916,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000019857",
+    "nsuidJp": "70010000014798",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/rune-factory-4-special-switch/"
+  },
+  {
+    "id": "B07G7JF32C",
+    "title": "Gorogoa",
+    "jpTitle": "Gorogoa | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Annapurna Interactive",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 1368,
+    "listPriceJpy": 1500,
+    "discountAmazonPct": 9,
+    "priceBr": 59.99,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.1,
+    "reviews": 56,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/b698f5e6b88a42359122d0502e35b1e0_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07G7JF32C",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 1368,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000001436",
+    "nsuidJp": "70010000003783",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/gorogoa-switch/"
+  },
+  {
+    "id": "B095PJGG58",
+    "title": "DRAGON QUEST",
+    "jpTitle": "ドラゴンクエスト | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "SQUARE ENIX",
+    "genre": "Ação / Aventura",
+    "franchise": "Dragon Quest",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 660,
+    "listPriceJpy": 7700,
+    "discountAmazonPct": 91,
+    "priceBr": 24.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.2,
+    "reviews": 88,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/84394e2ad4be4fd18bedd33f3784ae99_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B095PJGG58",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 660,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000022086",
+    "nsuidJp": "70010000092410",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/dragon-quest-switch/"
+  },
+  {
+    "id": "B0DYT3G7C8",
+    "title": "Suikoden I&II HD Remaster Gate Rune and Dunan Unification Wars",
+    "jpTitle": "Fantasy Suiden I&II HD Remaster, Heraldry of the Gate / Unified War | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "KONAMI",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 5500,
+    "listPriceJpy": 5500,
+    "discountAmazonPct": 0,
+    "priceBr": 249.5,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 5,
+    "reviews": 2,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/7164e0d0879b4f0782080940c69cabef_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0DYT3G7C8",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 5500,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000048820",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/suikoden-i-and-ii-hd-remaster-gate-rune-and-dunan-unification-wars-switch/"
+  },
+  {
+    "id": "B0C9T2DVRQ",
+    "title": "Ghost Trick: Phantom Detective",
+    "jpTitle": "Ghost Tricks | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "CAPCOM",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 2990,
+    "listPriceJpy": 2990,
+    "discountAmazonPct": 0,
+    "priceBr": 146,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.6,
+    "reviews": 5,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/f76ff7c5a8214fb9a63a037a71eaa0e7_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0C9T2DVRQ",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 2990,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000053641",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/ghost-trick-phantom-detective-switch/"
+  },
+  {
+    "id": "B0FBFTYC8Q",
+    "title": "RAIDOU Remastered: The Mystery of the Soulless Army",
+    "jpTitle": "RAIDOU Remastered: 超力兵団奇譚 | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "SEGA",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 6578,
+    "listPriceJpy": 6578,
+    "discountAmazonPct": 0,
+    "priceBr": 279.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 5,
+    "reviews": 1,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/30f6f21d7fbc4f958cd8edc1d73d779f_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0FBFTYC8Q",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 6578,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000065251",
+    "nsuidJp": "70010000065055",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/raidou-remastered-the-mystery-of-the-soulless-army-switch/"
+  },
+  {
+    "id": "B0GJ37BBYY",
+    "title": "Tales of Berseria Remastered",
+    "jpTitle": "Tails of Bercelia Remastered | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Bandai Namco Entertainment",
+    "genre": "Ação / Aventura",
+    "franchise": "Tales",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 6930,
+    "listPriceJpy": 6930,
+    "discountAmazonPct": 0,
+    "priceBr": 229.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.3,
+    "reviews": 116,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/2ed9fc07084346238b7fa98970d92ad8_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0GJ37BBYY",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 6930,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000081139",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/tales-of-berseria-remastered-switch/"
+  },
+  {
+    "id": "B0CS62V281",
+    "title": "Shin chan: Shiro and the Coal Town",
+    "jpTitle": "クレヨンしんちゃん『炭の町のシロ』 | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "neos",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 6980,
+    "listPriceJpy": 6980,
+    "discountAmazonPct": 0,
+    "priceBr": 219.99,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 5,
+    "reviews": 4,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/5d96b38dad6147c6bb07fa4294f62a6c_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0CS62V281",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 6980,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000076988",
+    "nsuidJp": "70010000070576",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/shin-chan-shiro-and-the-coal-town-switch/"
+  },
+  {
+    "id": "B07S4WFNX9",
+    "title": "Resident Evil 0",
+    "jpTitle": "biohazard 0 HD REMASTER | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "CAPCOM",
+    "genre": "Ação / Aventura",
+    "franchise": "Resident Evil",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 1764,
+    "listPriceJpy": 1990,
+    "discountAmazonPct": 11,
+    "priceBr": 82.5,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.6,
+    "reviews": 28,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/22bb6df766724b65b463897e24613cb2_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07S4WFNX9",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 1764,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000012850",
+    "nsuidJp": "70010000012847",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/resident-evil-0-switch/"
+  },
+  {
+    "id": "B0C89BZJNB",
+    "title": "Sonic Origins Plus",
+    "jpTitle": "Sonic Origins Plus | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "SEGA",
+    "genre": "Ação / Aventura",
+    "franchise": "Sonic",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 3942,
+    "listPriceJpy": 3942,
+    "discountAmazonPct": 0,
+    "priceBr": 195,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 5,
+    "reviews": 1,
+    "image": "store/software/switch/70070000017787/4f7a3e1a226e5c9f5af6eff254ea7a33f6f90b56674c361175418cf2cfe21465",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0C89BZJNB",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 3942,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70070000017787",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/sonic-origins-plus-switch/"
+  },
+  {
+    "id": "B0CNJNSC68",
+    "title": "Eastward",
+    "jpTitle": "Eastward(イーストワード) | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Chucklefish",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 2800,
+    "listPriceJpy": 2800,
+    "discountAmazonPct": 0,
+    "priceBr": 125,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.2,
+    "reviews": 10,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/da0f5f7181354bd09e48909f568111c7_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0CNJNSC68",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 2800,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000022882",
+    "nsuidJp": "70010000022883",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/eastward-switch/"
+  },
+  {
+    "id": "B07DHWXCQ3",
+    "title": "Octopath Traveler",
+    "jpTitle": "OCTOPATH TRAVELER | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "SQUARE ENIX",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 5478,
+    "listPriceJpy": 5478,
+    "discountAmazonPct": 0,
+    "priceBr": 299,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4,
+    "reviews": 1666,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/c61fc3517ac5489da8c7b90a5b969b1f_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07DHWXCQ3",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 5478,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000001618",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/octopath-traveler-switch/"
+  },
+  {
+    "id": "B0D9B3V4N9",
+    "title": "Emio – The Smiling Man: Famicom Detective Club",
+    "jpTitle": "Nintendo Detective Club Smiling Man | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Nintendo",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 6500,
+    "listPriceJpy": 6500,
+    "discountAmazonPct": 0,
+    "priceBr": 279.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.9,
+    "reviews": 590,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/d47fd739c4e2426f96543121fa67e16c_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0D9B3V4N9",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 6500,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000084623",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/emio-the-smiling-man-famicom-detective-club-switch/"
+  },
+  {
+    "id": "B07TKW9F54",
+    "title": "Cadence of Hyrule: Crypt of the NecroDancer Featuring The Legend of Zelda",
+    "jpTitle": "ケイデンス・オブ・ハイラル: クリプト・オブ・ネクロダンサー feat. ゼルダの伝説 | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Nintendo",
+    "genre": "Ação / Aventura",
+    "franchise": "The Legend of Zelda",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 2700,
+    "listPriceJpy": 2980,
+    "discountAmazonPct": 9,
+    "priceBr": 139.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.9,
+    "reviews": 11,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/a97eabfe36374f1aa1876619f708b3e0_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07TKW9F54",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 2700,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000021364",
+    "nsuidJp": "70010000016353",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/cadence-of-hyrule-crypt-of-the-necrodancer-featuring-the-legend-of-zelda-switch/"
+  },
+  {
+    "id": "B0FRRVLJ3M",
+    "title": "Once Upon A KATAMARI",
+    "jpTitle": "ワンス・アポン・ア・塊魂 | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Bandai Namco Entertainment",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 5940,
+    "listPriceJpy": 5940,
+    "discountAmazonPct": 0,
+    "priceBr": 229.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.5,
+    "reviews": 2,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/a0e291e910d34e619ab5226cdccd49e7_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0FRRVLJ3M",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 5940,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000091584",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/once-upon-a-katamari-switch/"
+  },
+  {
+    "id": "B07YZPDCBZ",
+    "title": "STORY OF SEASONS: Friends of Mineral Town",
+    "jpTitle": "Ranch Story Mineral Town of the Reunion | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Marvelous (XSEED)",
+    "genre": "Ação / Aventura",
+    "franchise": "Story of Seasons / Rune Factory",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 5679,
+    "listPriceJpy": 5679,
+    "discountAmazonPct": 0,
+    "priceBr": 149.99,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.8,
+    "reviews": 1063,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/e915b14940f046539b70faddff2fea68_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07YZPDCBZ",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 5679,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000021889",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/story-of-seasons-friends-of-mineral-town-switch/"
+  },
+  {
+    "id": "B081RRXQQL",
+    "title": "SONIC FORCES",
+    "jpTitle": "ソニックフォース 新価格版 | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "SEGA",
+    "genre": "Ação / Aventura",
+    "franchise": "Sonic",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 2952,
+    "listPriceJpy": 3289,
+    "discountAmazonPct": 10,
+    "priceBr": 79.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.2,
+    "reviews": 10,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/44895c8322754606879ea4be7f2667cb_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B081RRXQQL",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 2952,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000001539",
+    "nsuidJp": "70010000000904",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/sonic-forces-switch/"
+  },
+  {
+    "id": "B07CZ83X9H",
+    "title": "Overcooked Special Edition",
+    "jpTitle": "Overcooked - オーバークック スペシャルエディション | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Team17",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 1944,
+    "listPriceJpy": 2150,
+    "discountAmazonPct": 10,
+    "priceBr": 49,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.7,
+    "reviews": 97,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/0a20337ab2d14f2f935fd809464f2f9b_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07CZ83X9H",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 1944,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000000883",
+    "nsuidJp": "70010000000884",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/overcooked-special-edition-switch/"
+  },
+  {
+    "id": "B0D1K4VMG9",
+    "title": "SaGa Frontier Remastered",
+    "jpTitle": "サガ フロンティア リマスター | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "SQUARE ENIX",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 4800,
+    "listPriceJpy": 5610,
+    "discountAmazonPct": 14,
+    "priceBr": 133.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.5,
+    "reviews": 3,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/982d380ddc9544c7b62c20841cc8c652_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0D1K4VMG9",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 4800,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000036047",
+    "nsuidJp": "70010000071637",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/saga-frontier-remastered-switch/"
+  },
+  {
+    "id": "B07H8CHSNV",
+    "title": "Wizard of Legend",
+    "jpTitle": "Wizard of Legend | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Humble Games",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 1521,
+    "listPriceJpy": 1521,
+    "discountAmazonPct": 0,
+    "priceBr": 66.5,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.6,
+    "reviews": 18,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/84456599a56842e9bbd6c738138a9987_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07H8CHSNV",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 1521,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000003089",
+    "nsuidJp": "70010000143693",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/wizard-of-legend-switch/"
+  },
+  {
+    "id": "B0BTSCCTCB",
+    "title": "Digimon World: Next Order",
+    "jpTitle": "デジモンワールド -next 0rder- INTERNATIONAL EDITION | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Bandai Namco Entertainment",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 5859,
+    "listPriceJpy": 5859,
+    "discountAmazonPct": 0,
+    "priceBr": 229.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.5,
+    "reviews": 6,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/31435bbbdd584d12890260a7b51be1cb_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0BTSCCTCB",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 5859,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000042393",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/digimon-world-next-order-switch/"
+  },
+  {
+    "id": "B07CZFVDB7",
+    "title": "SteamWorld Dig 2",
+    "jpTitle": "Steam World Dig 2 | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Thunderful",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 1809,
+    "listPriceJpy": 1809,
+    "discountAmazonPct": 0,
+    "priceBr": 74.95,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.2,
+    "reviews": 36,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/006085faaf4c4e2ab757e9d83363d330_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07CZFVDB7",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 1809,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000002088",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/steamworld-dig-2-switch/"
+  },
+  {
+    "id": "B0777VRMLR",
+    "title": "LEGO Worlds",
+    "jpTitle": "LEGOワールド | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "WB Games",
+    "genre": "Ação / Aventura",
+    "franchise": "LEGO",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 3663,
+    "listPriceJpy": 4950,
+    "discountAmazonPct": 26,
+    "priceBr": 149.99,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.7,
+    "reviews": 10,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/6804322e72774b9486b9da985f143f0b_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0777VRMLR",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 3663,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000001075",
+    "nsuidJp": "70010000021759",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/lego-worlds-switch/"
+  },
+  {
+    "id": "B089KPPJXB",
+    "title": "Coffee Talk",
+    "jpTitle": "Kohito Talk | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Chorus Worldwide Games",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 1422,
+    "listPriceJpy": 1422,
+    "discountAmazonPct": 0,
+    "priceBr": 41.99,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.5,
+    "reviews": 52,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/d72488373d3d4d5389e81afd36a89137_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B089KPPJXB",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 1422,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000019679",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/coffee-talk-switch/"
+  },
+  {
+    "id": "B0D4CWGR6L",
+    "title": "Monster Hunter Stories",
+    "jpTitle": "モンスターハンター ストーリーズ | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "CAPCOM",
+    "genre": "Ação / Aventura",
+    "franchise": "Monster Hunter",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 2691,
+    "listPriceJpy": 2990,
+    "discountAmazonPct": 10,
+    "priceBr": 170,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.6,
+    "reviews": 3,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/ff107efa5838474185474c21fdd15c12_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0D4CWGR6L",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 2691,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000076857",
+    "nsuidJp": "70010000066339",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/monster-hunter-stories-switch/"
+  },
+  {
+    "id": "B0BYS687XH",
+    "title": "Mega Man Battle Network Legacy Collection",
+    "jpTitle": "Mega Man Exe Advanced Collection | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "CAPCOM",
+    "genre": "Ação / Aventura",
+    "franchise": "Mega Man",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 5328,
+    "listPriceJpy": 5328,
+    "discountAmazonPct": 0,
+    "priceBr": 299,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.3,
+    "reviews": 120,
+    "image": "store/software/switch/70070000014589/9e151a0093bd7c23071c48a58f55125d70a2f12853b6b5ea763079f214faa831",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0BYS687XH",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 5328,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70070000014589",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/mega-man-battle-network-legacy-collection-switch/"
+  },
+  {
+    "id": "B07DHWTSXB",
+    "title": "Ys VIII: Lacrimosa of DANA",
+    "jpTitle": "イースVIII -Lacrimosa of DANA- | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "NIS America",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 6840,
+    "listPriceJpy": 6840,
+    "discountAmazonPct": 0,
+    "priceBr": 209.99,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.4,
+    "reviews": 31,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/cc4ae8dbeee74165af1c64ca012aeabc_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07DHWTSXB",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 6840,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000010603",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/ys-viii-lacrimosa-of-dana-switch/"
+  },
+  {
+    "id": "B07XLSHDM2",
+    "title": "Devil May Cry 2",
+    "jpTitle": "Devil May Cry 2 | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "CAPCOM",
+    "genre": "Ação / Aventura",
+    "franchise": "Devil May Cry",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 1818,
+    "listPriceJpy": 2027,
+    "discountAmazonPct": 10,
+    "priceBr": 82.5,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.6,
+    "reviews": 8,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/b18a186a6ae24fe284a184f9245ab601_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07XLSHDM2",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 1818,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000017206",
+    "nsuidJp": "70010000017208",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/devil-may-cry-2-switch/"
+  },
+  {
+    "id": "B0CS5LT5PG",
+    "title": "Apollo Justice: Ace Attorney Trilogy",
+    "jpTitle": "Inverted Court 456 King Mukiki Selection | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "CAPCOM",
+    "genre": "Ação / Aventura",
+    "franchise": "Ace Attorney",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 5391,
+    "listPriceJpy": 5391,
+    "discountAmazonPct": 0,
+    "priceBr": 244,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.5,
+    "reviews": 16,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/7ce3184793254d428d3f3f0abc5a807b_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0CS5LT5PG",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 5391,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000067777",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/apollo-justice-ace-attorney-trilogy-switch/"
+  },
+  {
+    "id": "B0CNJRTV73",
+    "title": "Q REMASTERED",
+    "jpTitle": "Q REMASTERED | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "KYORAKU PICTURES．",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 899,
+    "listPriceJpy": 1600,
+    "discountAmazonPct": 44,
+    "priceBr": 36,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.4,
+    "reviews": 12,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/af869408f4cc4d3bbc9d8baca6234d3b_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0CNJRTV73",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 899,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000053688",
+    "nsuidJp": "70010000087740",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/q-remastered-switch/"
+  },
+  {
+    "id": "B084ZWXHWG",
+    "title": "Persona 5 Strikers",
+    "jpTitle": "Persona 5 Scramble The Phantom Strikers | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "SEGA",
+    "genre": "Ação / Aventura",
+    "franchise": "Persona / SMT",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 8712,
+    "listPriceJpy": 8712,
+    "discountAmazonPct": 0,
+    "priceBr": 299.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.1,
+    "reviews": 14,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/0eda7757f0f54b309ea4a9ed85847680_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B084ZWXHWG",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 8712,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000030163",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/persona-5-strikers-switch/"
+  },
+  {
+    "id": "B0C9T29DJH",
+    "title": "7 Days to End with You",
+    "jpTitle": "7 Days to End with You | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "PLAYISM",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 1044,
+    "listPriceJpy": 1180,
+    "discountAmazonPct": 12,
+    "priceBr": 38.49,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.5,
+    "reviews": 6,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/527492355cbb485cb27783a2673a887e_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0C9T29DJH",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 1044,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000060039",
+    "nsuidJp": "70010000060038",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/7-days-to-end-with-you-switch/"
+  },
+  {
+    "id": "B09VC5W7B3",
+    "title": "Persona 4 Arena Ultimax",
+    "jpTitle": "Persona 4 The Ultimax Ultra Super Plex Hold | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "SEGA",
+    "genre": "Ação / Aventura",
+    "franchise": "Persona / SMT",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 3278,
+    "listPriceJpy": 3278,
+    "discountAmazonPct": 0,
+    "priceBr": 159.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.1,
+    "reviews": 9,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/277a106ebd474f92a4612fff7700aa5c_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B09VC5W7B3",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 3278,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000047451",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/persona-4-arena-ultimax-switch/"
+  },
+  {
+    "id": "B07SNJVRWL",
+    "title": "Downwell",
+    "jpTitle": "Downwell | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Devolver Digital",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 450,
+    "listPriceJpy": 500,
+    "discountAmazonPct": 10,
+    "priceBr": 15.25,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.5,
+    "reviews": 11,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/f6017b2bb6fd4240ace00fed1a2e1fcd_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07SNJVRWL",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 450,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000014738",
+    "nsuidJp": "70010000014739",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/downwell-switch/"
+  },
+  {
+    "id": "B0HQZ75DJY",
+    "title": "Ultimate Sheep Raccoon",
+    "jpTitle": "Ultimate Sheep Raccoon | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Clever Endeavour Games",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 2300,
+    "listPriceJpy": 2300,
+    "discountAmazonPct": 0,
+    "priceBr": 59.99,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.2,
+    "reviews": 10,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/685ed18f3db9471aa72f15053ab9b999_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0HQZ75DJY",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 2300,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000096231",
+    "nsuidJp": "70010000129337",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/ultimate-sheep-raccoon-switch/"
+  },
+  {
+    "id": "B07DPDDGSS",
+    "title": "Bloodstained: Curse of the Moon",
+    "jpTitle": "Bloodstained: Curse of the Moon | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Inti Creates",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 891,
+    "listPriceJpy": 1480,
+    "discountAmazonPct": 40,
+    "priceBr": 49.99,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.3,
+    "reviews": 18,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/467504cd061e49fab54bdd644227c99a_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07DPDDGSS",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 891,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000010302",
+    "nsuidJp": "70010000032113",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/bloodstained-curse-of-the-moon-switch/"
+  },
+  {
+    "id": "B0C9T4C37J",
+    "title": "Coffee Talk Episode 2: Hibiscus & Butterfly",
+    "jpTitle": "コーヒートーク エピソード2:ハイビスカス&バタフライ | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Chorus Worldwide Games",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 1755,
+    "listPriceJpy": 1980,
+    "discountAmazonPct": 11,
+    "priceBr": 77.96,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 5,
+    "reviews": 4,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/53dd1284eca649b3b7e42c51aa7cace5_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0C9T4C37J",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 1755,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000057842",
+    "nsuidJp": "70010000057841",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/coffee-talk-episode-2-hibiscus-and-butterfly-switch/"
+  },
+  {
+    "id": "B0CJLHPFJH",
+    "title": "SONIC SUPERSTARS",
+    "jpTitle": "Sony Superstars | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "SEGA",
+    "genre": "Ação / Aventura",
+    "franchise": "Sonic",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 6589,
+    "listPriceJpy": 6589,
+    "discountAmazonPct": 0,
+    "priceBr": 289,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3,
+    "reviews": 1,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/25bfca4657e445008f2f2031b96ce737_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0CJLHPFJH",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 6589,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000069430",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/sonic-superstars-switch/"
+  },
+  {
+    "id": "B07Q4P6GW3",
+    "title": "SWORD ART ONLINE: Hollow Realization Deluxe Edition",
+    "jpTitle": "Sword Art Online - Hollow Realization - DELUXE EDITION | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Bandai Namco Entertainment",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 4730,
+    "listPriceJpy": 4730,
+    "discountAmazonPct": 0,
+    "priceBr": 229.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.6,
+    "reviews": 23,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/0307df66df9a43ac9b0e4298fada9fc4_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07Q4P6GW3",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 4730,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000017127",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/sword-art-online-hollow-realization-deluxe-edition-switch/"
+  },
+  {
+    "id": "B0FYM5YFXR",
+    "title": "Little Nightmares III",
+    "jpTitle": "リトルナイトメア3 | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "BANDAI NAMCO Entertainment",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 4950,
+    "listPriceJpy": 4950,
+    "discountAmazonPct": 0,
+    "priceBr": 199.5,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 5,
+    "reviews": 1,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/6384b9a8d4604b8bb5bc8edd50667904_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0FYM5YFXR",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 4950,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000062725",
+    "nsuidJp": "70050000061275",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/little-nightmares-iii-switch/"
+  },
+  {
+    "id": "B0BBZT4V3J",
+    "title": "Capcom Arcade 2nd Stadium Bundle",
+    "jpTitle": "Capcom Arcade 2nd Stadium Bundle | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "CAPCOM",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 3564,
+    "listPriceJpy": 4000,
+    "discountAmazonPct": 11,
+    "priceBr": 199.5,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.7,
+    "reviews": 2,
+    "image": "store/software/switch/70070000013765/b24fb5d2867d2fc9921899b18b228f572c90cce65db9598d205a48222b441aba",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0BBZT4V3J",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 3564,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70070000013765",
+    "nsuidJp": "70070000013400",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/capcom-arcade-2nd-stadium-bundle-switch/"
+  },
+  {
+    "id": "B088TVDD3B",
+    "title": "Deadly Premonition 2: A Blessing In Disguise",
+    "jpTitle": "Deadly Premonition 2: A Blessing In Disguise | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Thunderful Games",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 6660,
+    "listPriceJpy": 7480,
+    "discountAmazonPct": 11,
+    "priceBr": 279.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.6,
+    "reviews": 15,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/f70a33204d364c6699bfd091a349a5c6_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B088TVDD3B",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 6660,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000029351",
+    "nsuidJp": "70010000022990",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/deadly-premonition-2-a-blessing-in-disguise-switch/"
+  },
+  {
+    "id": "B0BS915D5K",
+    "title": "Disgaea 7: Vows of the Virtueless",
+    "jpTitle": "魔界戦記ディスガイア7 | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "NIS America",
+    "genre": "Ação / Aventura",
+    "franchise": "Disgaea",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 4378,
+    "listPriceJpy": 4378,
+    "discountAmazonPct": 0,
+    "priceBr": 314.99,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.7,
+    "reviews": 4,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/d1e0031d5f8842f3b7be62d391c0f023_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0BS915D5K",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 4378,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000062710",
+    "nsuidJp": "70070000042103",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/disgaea-7-vows-of-the-virtueless-switch/"
+  },
+  {
+    "id": "B0DP8JHD2T",
+    "title": "Tales of Graces f Remastered",
+    "jpTitle": "テイルズ オブ グレイセス エフ リマスター | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Bandai Namco Entertainment",
+    "genre": "Ação / Aventura",
+    "franchise": "Tales",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 6490,
+    "listPriceJpy": 6490,
+    "discountAmazonPct": 0,
+    "priceBr": 199.5,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3,
+    "reviews": 1,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/58b29dbe5822450196469cb76af9796e_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0DP8JHD2T",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 6490,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000072916",
+    "nsuidJp": "70050000058332",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/tales-of-graces-f-remastered-switch/"
+  },
+  {
+    "id": "B094YNMWFT",
+    "title": "Rune Factory 5",
+    "jpTitle": "Rune Factory 5 | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Marvelous (XSEED)",
+    "genre": "Ação / Aventura",
+    "franchise": "Story of Seasons / Rune Factory",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 6840,
+    "listPriceJpy": 6840,
+    "discountAmazonPct": 0,
+    "priceBr": 139.99,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.2,
+    "reviews": 2179,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/3c9d6ed292494e8c9fbb98d17276886a_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B094YNMWFT",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 6840,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000034769",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/rune-factory-5-switch/"
+  },
+  {
+    "id": "B0DJ296HNQ",
+    "title": "SONIC X SHADOW GENERATIONS",
+    "jpTitle": "ソニック × シャドウ ジェネレーションズ | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "SEGA",
+    "genre": "Ação / Aventura",
+    "franchise": "Sonic",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 5868,
+    "listPriceJpy": 6589,
+    "discountAmazonPct": 11,
+    "priceBr": 259.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.2,
+    "reviews": 10,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/f708cd5a83a045b7975f1ea4b198d941_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0DJ296HNQ",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 5868,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000069536",
+    "nsuidJp": "70010000080418",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/sonic-x-shadow-generations-switch/"
+  },
+  {
+    "id": "B0B6NT6LCN",
+    "title": "GrimGrimoire OnceMore",
+    "jpTitle": "グリムグリモア OnceMore | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "NIS America",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 4878,
+    "listPriceJpy": 5478,
+    "discountAmazonPct": 11,
+    "priceBr": 259.99,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 5,
+    "reviews": 1,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/dc3651e6f24d402c95b207561cc6f08c_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0B6NT6LCN",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 4878,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000056201",
+    "nsuidJp": "70010000049953",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/grimgrimoire-oncemore-switch/"
+  },
+  {
+    "id": "B07SHFTRN9",
+    "title": "Crypt of the NecroDancer: Nintendo Switch Edition",
+    "jpTitle": "クリプト・オブ・ネクロダンサー:Nintendo Switch Edition | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Brace Yourself Games",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 1953,
+    "listPriceJpy": 2200,
+    "discountAmazonPct": 11,
+    "priceBr": 99,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.7,
+    "reviews": 8,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/6470c713855f47408325d73608a8f5c7_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07SHFTRN9",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 1953,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000003787",
+    "nsuidJp": "70010000005581",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/crypt-of-the-necrodancer-nintendo-switch-edition-switch/"
+  },
+  {
+    "id": "B0FLNNRFMS",
+    "title": "SHINOBI: Art of Vengeance",
+    "jpTitle": "SHINOBI Slayer of Vengeance | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "SEGA",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 2970,
+    "listPriceJpy": 2970,
+    "discountAmazonPct": 0,
+    "priceBr": 169.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.6,
+    "reviews": 315,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/ce213b1f339345859d25afa36528b74c_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0FLNNRFMS",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 2970,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000066783",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/shinobi-art-of-vengeance-switch/"
+  },
+  {
+    "id": "B07MQ6JKJR",
+    "title": "Travis Strikes Again: No More Heroes",
+    "jpTitle": "Travis Strikes Again: No More Heroes | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Grasshopper Manufacture",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 2916,
+    "listPriceJpy": 3278,
+    "discountAmazonPct": 11,
+    "priceBr": 164.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.8,
+    "reviews": 4,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/e7d1cae0c6bd46d9b51ea3de039c0c5a_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07MQ6JKJR",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 2916,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000015123",
+    "nsuidJp": "70010000015124",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/travis-strikes-again-no-more-heroes-switch/"
+  },
+  {
+    "id": "B0DCMWGLF7",
+    "title": "SWORD ART ONLINE Fractured Daydream",
+    "jpTitle": "Sword Art Online Fractuard Daydream | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Bandai Namco Entertainment",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 7542,
+    "listPriceJpy": 7542,
+    "discountAmazonPct": 0,
+    "priceBr": 339.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4,
+    "reviews": 215,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/4b60c1ef921e4b678443005657e9a979_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0DCMWGLF7",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 7542,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000055128",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/sword-art-online-fractured-daydream-switch/"
+  },
+  {
+    "id": "B0CV9VQHMT",
+    "title": "Super Mega Baseball 4",
+    "jpTitle": "Super Mega Baseball 4 Standard Edition | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Electronic Arts",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 5040,
+    "listPriceJpy": 5600,
+    "discountAmazonPct": 10,
+    "priceBr": 249,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.2,
+    "reviews": 10,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/7b32c5503cfb4619a88d6c64ea84af10_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0CV9VQHMT",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 5040,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000048941",
+    "nsuidJp": "70010000048940",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/super-mega-baseball-4-switch/"
+  },
+  {
+    "id": "B0CGLQGYDN",
+    "title": "Samba de Amigo: Party Central",
+    "jpTitle": "サンバDEアミーゴ:パーティーセントラル | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "SEGA",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 5489,
+    "listPriceJpy": 5489,
+    "discountAmazonPct": 0,
+    "priceBr": 199.95,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.2,
+    "reviews": 10,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/356556c222c74bd2831052109d8d9d1c_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0CGLQGYDN",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 5489,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000053751",
+    "nsuidJp": "70010000053750",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/samba-de-amigo-party-central-switch/"
+  },
+  {
+    "id": "B088TVJ4TP",
+    "title": "Mr. DRILLER DrillLand",
+    "jpTitle": "ミスタードリラーアンコール | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Bandai Namco Entertainment",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 3123,
+    "listPriceJpy": 3520,
+    "discountAmazonPct": 11,
+    "priceBr": 139.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.6,
+    "reviews": 25,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/fdd865ac099140848c0de9c4ea59df28_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B088TVJ4TP",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 3123,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000028226",
+    "nsuidJp": "70010000028224",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/mr-driller-drillland-switch/"
+  },
+  {
+    "id": "B07V37PT21",
+    "title": "Night in the Woods",
+    "jpTitle": "Night in the Woods | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Finji",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 1791,
+    "listPriceJpy": 2300,
+    "discountAmazonPct": 22,
+    "priceBr": 95.83,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.6,
+    "reviews": 23,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/e60d973a6d094fef9afe6aaba9b11a9e_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07V37PT21",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 1791,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000001982",
+    "nsuidJp": "70010000113821",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/night-in-the-woods-switch/"
+  },
+  {
+    "id": "B0DRN9VSVJ",
+    "title": "FREEDOM WARS Remastered",
+    "jpTitle": "FREEDOM WARS Remastered | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Bandai Namco Entertainment",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 4950,
+    "listPriceJpy": 4950,
+    "discountAmazonPct": 0,
+    "priceBr": 199.5,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 5,
+    "reviews": 1,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/c65eab1efdff4814a9c547f1d5344801_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0DRN9VSVJ",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 4950,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000089463",
+    "nsuidJp": "70010000089465",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/freedom-wars-remastered-switch/"
+  },
+  {
+    "id": "B07XLSH99G",
+    "title": "Ni no Kuni: Wrath of the White Witch",
+    "jpTitle": "二ノ国 白き聖灰の女王 for Nintendo Switch | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "BANDAI NAMCO Entertainment",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 6050,
+    "listPriceJpy": 6050,
+    "discountAmazonPct": 0,
+    "priceBr": 199.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.6,
+    "reviews": 14,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/b4cb6f9c20f64a9eaa1fa66468d8ee3c_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07XLSH99G",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 6050,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000016904",
+    "nsuidJp": "70010000020350",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/ni-no-kuni-wrath-of-the-white-witch-switch/"
+  },
+  {
+    "id": "B09VC9K2TS",
+    "title": ".hack//G.U. Last Recode",
+    "jpTitle": ".hack//G.U. Last Recode | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Bandai Namco Entertainment",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 4923,
+    "listPriceJpy": 5478,
+    "discountAmazonPct": 10,
+    "priceBr": 249.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.6,
+    "reviews": 3,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/1b1a3448d9854831b0b40971614aad80_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B09VC9K2TS",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 4923,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000039876",
+    "nsuidJp": "70010000039875",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/hack-g-u-last-recode-switch/"
+  },
+  {
+    "id": "B07L3WYSZJ",
+    "title": "Detention",
+    "jpTitle": "Back to School -Detention- | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "RED CANDLE GAMES",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 1161,
+    "listPriceJpy": 1161,
+    "discountAmazonPct": 0,
+    "priceBr": 41.99,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.6,
+    "reviews": 44,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/9aa76f3dfb1d456db87a59273f6d7f4a_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07L3WYSZJ",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 1161,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000004787",
+    "nsuidJp": "70010000137312",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/detention-switch/"
+  },
+  {
+    "id": "B0C9T44DXV",
+    "title": "Florence",
+    "jpTitle": "Florence | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Annapurna Interactive",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 630,
+    "listPriceJpy": 700,
+    "discountAmazonPct": 10,
+    "priceBr": 24.99,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.2,
+    "reviews": 10,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/cb07bee87f2e4ea6822f1e5279b99222_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0C9T44DXV",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 630,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000020822",
+    "nsuidJp": "70010000027592",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/florence-switch/"
+  },
+  {
+    "id": "B0BQ9XGSXW",
+    "title": "STORY OF SEASONS: A Wonderful Life",
+    "jpTitle": "牧場物語 Welcome! ワンダフルライフ | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Marvelous (XSEED)",
+    "genre": "Ação / Aventura",
+    "franchise": "Story of Seasons / Rune Factory",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 4878,
+    "listPriceJpy": 5478,
+    "discountAmazonPct": 11,
+    "priceBr": 139.99,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.6,
+    "reviews": 52,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/ab87fe9d6baf4b8ea7ff15d0cb139823_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0BQ9XGSXW",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 4878,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000057443",
+    "nsuidJp": "70010000056339",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/story-of-seasons-a-wonderful-life-switch/"
+  },
+  {
+    "id": "B09FXYQ3B5",
+    "title": "Ni no Kuni II: Revenant Kingdom PRINCE'S EDITION",
+    "jpTitle": "二ノ国II レヴァナントキングダム All In One Edition | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "BANDAI NAMCO Entertainment",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 5679,
+    "listPriceJpy": 6380,
+    "discountAmazonPct": 11,
+    "priceBr": 159.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.4,
+    "reviews": 5,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/6422a4ec2fe94e8da0d64a8e7bcfa290_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B09FXYQ3B5",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 5679,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000037238",
+    "nsuidJp": "70010000037332",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/ni-no-kuni-ii-revenant-kingdom-princes-edition-switch/"
+  },
+  {
+    "id": "B0B4ZRDPDF",
+    "title": "Sonic Origins",
+    "jpTitle": "ソニックオリジンズ | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "SEGA",
+    "genre": "Ação / Aventura",
+    "franchise": "Sonic",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 2925,
+    "listPriceJpy": 3289,
+    "discountAmazonPct": 11,
+    "priceBr": 145,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.3,
+    "reviews": 4,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/110516a840ed4df38d7e3b24b63b4727_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0B4ZRDPDF",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 2925,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000045649",
+    "nsuidJp": "70010000045648",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/sonic-origins-switch/"
+  },
+  {
+    "id": "B08X7XSK1R",
+    "title": "The Legend of Heroes: Trails of Cold Steel IV",
+    "jpTitle": "英雄伝説 閃の軌跡IV | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "NIS America",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 7678,
+    "listPriceJpy": 7678,
+    "discountAmazonPct": 0,
+    "priceBr": 305.95,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.7,
+    "reviews": 3,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/3a14657c5da24a1ea1148d5cafb7ca74_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B08X7XSK1R",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 7678,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000027604",
+    "nsuidJp": "70010000035435",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/the-legend-of-heroes-trails-of-cold-steel-iv-switch/"
+  },
+  {
+    "id": "B07DP1M1JJ",
+    "title": "KAMIKO",
+    "jpTitle": "神巫女 -カミコ- | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Flyhigh Works",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 450,
+    "listPriceJpy": 4000,
+    "discountAmazonPct": 89,
+    "priceBr": 25.45,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3,
+    "reviews": 38,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/7574e1e085a942eb9a352bc2e09c8853_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07DP1M1JJ",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 450,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000000399",
+    "nsuidJp": "70010000095437",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/kamiko-switch/"
+  },
+  {
+    "id": "B0D1JWMQZV",
+    "title": "SaGa Emerald Beyond",
+    "jpTitle": "Saga Emerald Beyond | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "SQUARE ENIX",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 7480,
+    "listPriceJpy": 7480,
+    "discountAmazonPct": 0,
+    "priceBr": 264.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 5,
+    "reviews": 1,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/39d2b5de66a441dc8b2732331db8fff0_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0D1JWMQZV",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 7480,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000077231",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/saga-emerald-beyond-switch/"
+  },
+  {
+    "id": "B0CS5W11JD",
+    "title": "UNDER NIGHT IN-BIRTH II Sys:Celes",
+    "jpTitle": "UNDER NIGHT IN-BIRTH II Sys:Celes | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "ARC SYSTEM WORKS",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 6660,
+    "listPriceJpy": 7480,
+    "discountAmazonPct": 11,
+    "priceBr": 249.5,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.2,
+    "reviews": 10,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/11f4e30ce38845808014c556f5c252fa_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0CS5W11JD",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 6660,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000056759",
+    "nsuidJp": "70010000056758",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/under-night-in-birth-ii-sys-celes-switch/"
+  },
+  {
+    "id": "B0D72TGNTK",
+    "title": "Etrian Odyssey Origins Collection",
+    "jpTitle": "World Tree Labyrinth I, II, III HD REMASTER | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "SEGA",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 8980,
+    "listPriceJpy": 8980,
+    "discountAmazonPct": 0,
+    "priceBr": 390,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.2,
+    "reviews": 10,
+    "image": "store/software/switch/70070000016658/4a0b63dd1084e52e82c69acb136ec3cbe078fef3a6724290fbf7383a8598a9fe",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0D72TGNTK",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 8980,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70070000016658",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/etrian-odyssey-origins-collection-switch/"
+  },
+  {
+    "id": "B09KMRZC3D",
+    "title": "Labyrinth of Galleria: The Moon Society",
+    "jpTitle": "ガレリアの地下迷宮と魔女ノ旅団 | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "NIS America",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 5859,
+    "listPriceJpy": 6578,
+    "discountAmazonPct": 11,
+    "priceBr": 259.99,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.8,
+    "reviews": 6,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/aa85bcc9bc5140559a73bedc006d8aaa_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B09KMRZC3D",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 5859,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000049173",
+    "nsuidJp": "70010000043081",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/labyrinth-of-galleria-the-moon-society-switch/"
+  },
+  {
+    "id": "B0CGLP5DHZ",
+    "title": "Baten Kaitos I & II HD Remaster",
+    "jpTitle": "Batten Kite I & II HD Remaster | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Bandai Namco Entertainment",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 5346,
+    "listPriceJpy": 5346,
+    "discountAmazonPct": 0,
+    "priceBr": 264.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.3,
+    "reviews": 4,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/47f010171c474c9cb21a5d2f579f93f1_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0CGLP5DHZ",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 5346,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000055734",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/baten-kaitos-i-and-ii-hd-remaster-switch/"
+  },
+  {
+    "id": "B09FXY18NY",
+    "title": "Ys IX: Monstrum Nox",
+    "jpTitle": "イースIX -Monstrum NOX- | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "NIS America",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 6840,
+    "listPriceJpy": 6840,
+    "discountAmazonPct": 0,
+    "priceBr": 305.95,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.5,
+    "reviews": 6,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/0cd4e6fe24e240ddb123a61a1ac19681_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B09FXY18NY",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 6840,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000032086",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/ys-ix-monstrum-nox-switch/"
+  },
+  {
+    "id": "B09FXY9XQT",
+    "title": "Super Monkey Ball Banana Mania",
+    "jpTitle": "Very convenient. Super Monkey Ball 1 & 2 Remade | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "SEGA",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 4389,
+    "listPriceJpy": 4389,
+    "discountAmazonPct": 0,
+    "priceBr": 195,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 5,
+    "reviews": 3,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/8b8bdba60fc54eb0b660ea0513bd689f_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B09FXY9XQT",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 4389,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000032056",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/super-monkey-ball-banana-mania-switch/"
+  },
+  {
+    "id": "B0FTS3199M",
+    "title": "Tales of Xillia Remastered",
+    "jpTitle": "テイルズ オブ エクシリア リマスター | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Bandai Namco Entertainment",
+    "genre": "Ação / Aventura",
+    "franchise": "Tales",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 6930,
+    "listPriceJpy": 6930,
+    "discountAmazonPct": 0,
+    "priceBr": 229.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.2,
+    "reviews": 10,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/82ae64a2fcdd4061915c9179d7895228_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0FTS3199M",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 6930,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000068547",
+    "nsuidJp": "70050000081478",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/tales-of-xillia-remastered-switch/"
+  },
+  {
+    "id": "B0D7244MYC",
+    "title": "Persona 5 Tactica",
+    "jpTitle": "Persona 5 Tactical | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "SEGA",
+    "genre": "Ação / Aventura",
+    "franchise": "Persona / SMT",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 7920,
+    "listPriceJpy": 7920,
+    "discountAmazonPct": 0,
+    "priceBr": 295,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.2,
+    "reviews": 10,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/00c49cf79da242539ac9ca6e52ce9ab7_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0D7244MYC",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 7920,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000066005",
+    "nsuidJp": "70050000078136",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/persona-5-tactica-switch/"
+  },
+  {
+    "id": "B08M4Q2VPS",
+    "title": "Shin Megami Tensei III Nocturne HD Remaster",
+    "jpTitle": "Rebirth of the Shin Goddess III NOCTURNE HD REMASTER | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "SEGA",
+    "genre": "Ação / Aventura",
+    "franchise": "Persona / SMT",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 5859,
+    "listPriceJpy": 5859,
+    "discountAmazonPct": 0,
+    "priceBr": 245,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.7,
+    "reviews": 15,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/0924fd3a29b6472fb1c1efa781b18cdf_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B08M4Q2VPS",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 5859,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000033855",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/shin-megami-tensei-iii-nocturne-hd-remaster-switch/"
+  },
+  {
+    "id": "B0D1K6LZFX",
+    "title": "Super Monkey Ball Banana Rumble",
+    "jpTitle": "スーパーモンキーボール バナナランブル | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "SEGA",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 4887,
+    "listPriceJpy": 5489,
+    "discountAmazonPct": 11,
+    "priceBr": 264.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 5,
+    "reviews": 1,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/17e3726112ef4952b4977edcc2549f8b_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0D1K6LZFX",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 4887,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000077858",
+    "nsuidJp": "70010000057431",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/super-monkey-ball-banana-rumble-switch/"
+  },
+  {
+    "id": "B089KQRVRY",
+    "title": "Yooka-Laylee",
+    "jpTitle": "Yooka-Laylee(ユーカレイリー) | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Playtonic Friends",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 3780,
+    "listPriceJpy": 3780,
+    "discountAmazonPct": 0,
+    "priceBr": 214.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 5,
+    "reviews": 4,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/822b3202579b4b8b88f88d6899106c58_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B089KQRVRY",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 3780,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000003267",
+    "nsuidJp": "70010000010636",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/yooka-laylee-switch/"
+  },
+  {
+    "id": "B09NDFCHRV",
+    "title": "Loop Hero",
+    "jpTitle": "Loop Hero | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Devolver Digital",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 1341,
+    "listPriceJpy": 1520,
+    "discountAmazonPct": 12,
+    "priceBr": 76.45,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.5,
+    "reviews": 10,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/3177586ca9694638a3626eebd29dc47b_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B09NDFCHRV",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 1341,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000041968",
+    "nsuidJp": "70010000041967",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/loop-hero-switch/"
+  },
+  {
+    "id": "B0G8XZXS92",
+    "title": "Nightmare: The Lunatic",
+    "jpTitle": "Nightmare:The Lunatic | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "CFK",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 1980,
+    "listPriceJpy": 1980,
+    "discountAmazonPct": 0,
+    "priceBr": 91.05,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4,
+    "reviews": 1,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/3593bdd4707c429db7045abaaf89581b_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B0G8XZXS92",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 1980,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000105806",
+    "nsuidJp": "70010000102305",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/nightmare-the-lunatic-switch/"
+  },
+  {
+    "id": "B07WPC2BRW",
+    "title": "DAEMON X MACHINA",
+    "jpTitle": "DAEMON X MACHINA | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Nintendo",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 7641,
+    "listPriceJpy": 8580,
+    "discountAmazonPct": 11,
+    "priceBr": 329.9,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 3.8,
+    "reviews": 18,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/8bf71e3a70d0497dbff52d5738555f01_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07WPC2BRW",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 7641,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000018502",
+    "nsuidJp": "70010000001400",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/daemon-x-machina-switch/"
+  },
+  {
+    "id": "B07MGLG4BZ",
+    "title": "Reigns: Kings & Queens",
+    "jpTitle": "Reigns: Kings & Queens | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Devolver Digital",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 693,
+    "listPriceJpy": 760,
+    "discountAmazonPct": 9,
+    "priceBr": 26.49,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 4.2,
+    "reviews": 10,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/30aba30f07ec492ca76af6ddde4ba1f5_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07MGLG4BZ",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 693,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000008540",
+    "nsuidJp": "70010000008541",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/reigns-kings-and-queens-switch/"
+  },
+  {
+    "id": "B07CZ3YKQG",
+    "title": "Golf Story",
+    "jpTitle": "Golf Story | オンラインコード版",
+    "platform": "switch1",
+    "rankJp": null,
+    "publisher": "Sidebar Games",
+    "genre": "Ação / Aventura",
+    "franchise": "Outros",
+    "language": "en",
+    "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
+    "releaseYear": 2024,
+    "priceJpy": 1368,
+    "listPriceJpy": 2600,
+    "discountAmazonPct": 47,
+    "priceBr": 60,
+    "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
+    "rating": 2.8,
+    "reviews": 41,
+    "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/aff272cc18c84f418ea8693bdecac17c_1024",
+    "amazonUrl": "https://www.amazon.co.jp/dp/B07CZ3YKQG",
+    "priceHistory": [
+      {
+        "date": "2026-12-25",
+        "jpy": 1368,
+        "note": "Curadoria Amazon JP"
+      }
+    ],
+    "dlcs": [],
+    "sourceType": "amazon_jp",
+    "nsuidBr": "70010000000776",
+    "nsuidJp": "70010000051696",
+    "eshopBrUrl": "https://www.nintendo.com/pt-br/store/products/golf-story-switch/"
   }
 ];
 
