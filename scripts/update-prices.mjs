@@ -202,11 +202,25 @@ async function main() {
     if (jp?.onSale) jpActiveSales++;
 
     let brLowestObserved = oldItem.brLowestObserved || null;
-    if (br?.currentPrice != null) {
-      brLowestObserved =
-        brLowestObserved == null
-          ? br.currentPrice
-          : Math.min(brLowestObserved, br.currentPrice);
+    let brLowestDate = oldItem.brLowestDate || null;
+    if (br?.currentPrice != null && br.currentPrice > 0) {
+      if (brLowestObserved == null || br.currentPrice < brLowestObserved) {
+        brLowestObserved = br.currentPrice;
+        brLowestDate = today;
+      } else if (!brLowestDate) {
+        brLowestDate = today;
+      }
+    }
+
+    let jpLowestObserved = oldItem.jpLowestObserved || null;
+    let jpLowestDate = oldItem.jpLowestDate || null;
+    if (jp?.currentPrice != null && jp.currentPrice > 0) {
+      if (jpLowestObserved == null || jp.currentPrice < jpLowestObserved) {
+        jpLowestObserved = jp.currentPrice;
+        jpLowestDate = today;
+      } else if (!jpLowestDate) {
+        jpLowestDate = today;
+      }
     }
 
     const brHistory =
@@ -229,14 +243,28 @@ async function main() {
           )
         : oldItem.jpHistory || [];
 
-    // Preços das eShops das Américas (CO, CL, MX, PE, US)
+    // Preços + menor preço histórico observado das eShops das Américas (CO, CL, MX, PE, US)
     const americas = {};
     if (validBrId) {
       for (const reg of AMERICAS_REGIONS) {
         const entry = americasMaps[reg.code][validBrId];
+        const prevReg = oldItem.americas?.[reg.code] || null;
         if (entry && entry.currentPrice != null && entry.currentPrice > 0) {
           americasStats[reg.code].synced++;
           if (entry.onSale) americasStats[reg.code].activeSales++;
+
+          let low = prevReg?.low != null && prevReg.low > 0 ? prevReg.low : null;
+          let lowDate = prevReg?.lowDate || null;
+          let lowPct = prevReg?.lowPct || 0;
+          if (low == null || entry.currentPrice < low) {
+            low = entry.currentPrice;
+            lowDate = today;
+            lowPct = entry.discountPct || 0;
+          } else if (!lowDate) {
+            lowDate = today;
+            lowPct = Math.max(lowPct, entry.discountPct || 0);
+          }
+
           americas[reg.code] = {
             cur: entry.currency || reg.currency,
             reg: entry.regPrice,
@@ -244,9 +272,12 @@ async function main() {
             sale: entry.onSale,
             pct: entry.discountPct || 0,
             ends: entry.saleEnds || null,
+            low,
+            lowDate,
+            lowPct,
           };
-        } else if (oldItem.americas?.[reg.code]) {
-          americas[reg.code] = oldItem.americas[reg.code];
+        } else if (prevReg) {
+          americas[reg.code] = prevReg;
         }
       }
     }
@@ -258,11 +289,14 @@ async function main() {
       brDiscountPct: validBrId ? (br?.discountPct || 0) : 0,
       brSaleEnds: validBrId ? (br?.saleEnds || null) : null,
       brLowestObserved: validBrId ? brLowestObserved : null,
+      brLowestDate: validBrId ? brLowestDate : null,
       jpReg: validJpId ? (jp?.regPrice ?? oldItem.jpReg ?? null) : null,
       jpCurrent: validJpId ? (jp?.currentPrice ?? oldItem.jpCurrent ?? null) : null,
       jpOnSale: Boolean(validJpId && jp?.onSale),
       jpDiscountPct: validJpId ? (jp?.discountPct || 0) : 0,
       jpSaleEnds: validJpId ? (jp?.saleEnds || null) : null,
+      jpLowestObserved: validJpId ? jpLowestObserved : null,
+      jpLowestDate: validJpId ? jpLowestDate : null,
       americas,
       brHistory: validBrId ? brHistory : [],
       jpHistory: validJpId ? jpHistory : [],

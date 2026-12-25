@@ -357,6 +357,8 @@
         const cur = entry.cur || meta.currency;
         const amConv = convertCurrencyToBrl(entry.curP, cur, state.rate, state.fees);
         const amRegConv = entry.reg && entry.reg > entry.curP ? convertCurrencyToBrl(entry.reg, cur, state.rate, state.fees) : null;
+        const lowRaw = entry.low && entry.low > 0 ? entry.low : entry.curP;
+        const amLowConv = lowRaw === entry.curP ? amConv : convertCurrencyToBrl(lowRaw, cur, state.rate, state.fees);
         americasDeals.push({
           code,
           label: meta.label,
@@ -374,12 +376,24 @@
           conv: amConv,
           brl: amConv.totalBrl,
           regBrl: amRegConv ? amRegConv.totalBrl : null,
+          lowPrice: lowRaw,
+          lowFormatted: formatForeignCurrency(lowRaw, cur),
+          lowBrl: amLowConv.totalBrl,
+          lowDate: entry.lowDate || null,
+          lowPct: entry.lowPct || 0,
         });
       }
       americasDeals.sort((a, b) => a.brl - b.brl);
     }
     const bestAmericas = americasDeals[0] || null;
+    const bestAmericasLow = americasDeals.length
+      ? [...americasDeals].sort((a, b) => a.lowBrl - b.lowBrl)[0]
+      : null;
     const americasOnSaleLive = americasDeals.some((d) => d.onSale);
+    const brLowestObserved = live?.brLowestObserved || null;
+    const brLowestDate = live?.brLowestDate || null;
+    const jpLowestObserved = live?.jpLowestObserved || jpLiveCurrent || null;
+    const jpLowestDate = live?.jpLowestDate || null;
 
     const verdict = computeVerdict(brl, brPrice, brLowest, saleFreq, bestAmericas);
 
@@ -509,7 +523,12 @@
       savingsVsLow,
       americasDeals,
       bestAmericas,
+      bestAmericasLow,
       americasOnSaleLive,
+      brLowestObserved,
+      brLowestDate,
+      jpLowestObserved,
+      jpLowestDate,
       bestOverall,
       verdict,
       alt: {
@@ -2052,6 +2071,35 @@
             </div>
 
             ${buildMultiPlatformChart(g, state.chartCurrency)}
+
+            ${(() => {
+              const fmtObsDate = (iso) => (iso ? iso.split('-').reverse().join('/') : '');
+              const jpLowBrl = g.jpLowestObserved ? calculateBrl(g.jpLowestObserved, state.rate, state.fees).totalBrl : null;
+              const lows = [];
+              if (g.brLowestObserved) {
+                lows.push(`<div class="history-low-pill"><span class="hlp-label">Menor visto · eShop BR</span><strong class="hlp-val">${formatBRL(g.brLowestObserved)}</strong>${g.brLowestDate ? `<span class="hlp-meta">${fmtObsDate(g.brLowestDate)}</span>` : ''}</div>`);
+              }
+              if (g.jpLowestObserved && jpLowBrl) {
+                lows.push(`<div class="history-low-pill"><span class="hlp-label">Menor visto · eShop JP</span><strong class="hlp-val">${formatApproxBRL(jpLowBrl)}</strong><span class="hlp-meta">${formatJPY(g.jpLowestObserved)}${g.jpLowestDate ? ` · ${fmtObsDate(g.jpLowestDate)}` : ''}</span></div>`);
+              }
+              if (g.bestAmericasLow) {
+                const am = g.bestAmericasLow;
+                lows.push(`<div class="history-low-pill"><span class="hlp-label">Menor visto · Américas (${escapeHtml(am.code)})</span><strong class="hlp-val">${formatApproxBRL(am.lowBrl)}</strong><span class="hlp-meta">${escapeHtml(am.lowFormatted)}${am.lowPct > 0 ? ` · -${am.lowPct}%` : ''}${am.lowDate ? ` · ${fmtObsDate(am.lowDate)}` : ''}</span></div>`);
+              }
+              const q = encodeURIComponent(g.title);
+              const dekuUrl = `https://www.dekudeals.com/search?q=${q}`;
+              const eshopPricesUrl = `https://eshop-prices.com/games?q=${q}`;
+              return `
+                ${lows.length ? `<div class="history-lows-strip">${lows.join('')}</div>` : ''}
+                <div class="history-external-bar">
+                  <span class="history-external-label">Histórico completo (2017–2026):</span>
+                  <div class="history-external-links">
+                    <a href="${dekuUrl}" target="_blank" rel="noopener" class="button button--ghost button--sm">${icon('external-link', { size: 12 })} Deku Deals</a>
+                    <a href="${eshopPricesUrl}" target="_blank" rel="noopener" class="button button--ghost button--sm">${icon('external-link', { size: 12 })} eShop-Prices</a>
+                  </div>
+                </div>
+              `;
+            })()}
 
             <div class="history-list">
               ${historyRowsHtml}
