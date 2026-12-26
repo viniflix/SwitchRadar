@@ -77,12 +77,15 @@
       search: '',
       sort: 'rank',
       verdict: 'all',
+      winningStore: 'all',
+      minDiscountPct: 0,
       platform: 'all',
       language: 'all',
       genre: 'all',
       franchise: 'all',
       maxBudgetBrl: 420,
       liveSaleOnly: false,
+      endingSoonOnly: false,
       amazonOnly: false,
       worthItOnly: false,
       hasDlcOnly: false,
@@ -95,6 +98,7 @@
       ownedGames: {},
       ownedDlcs: {},
       wishlist: {},
+      targetPrices: {},
       customHistory: {},
       overridePriceJpy: {},
       overridePriceBr: {},
@@ -372,6 +376,7 @@
           regFormatted: formatForeignCurrency(entry.reg || entry.curP, cur),
           onSale: Boolean(entry.sale),
           discountPct: entry.pct || 0,
+          ends: entry.ends || null,
           saleEndsFmt: entry.sale ? formatShortEndDate(entry.ends) : '',
           conv: amConv,
           brl: amConv.totalBrl,
@@ -394,6 +399,25 @@
     const brLowestDate = live?.brLowestDate || null;
     const jpLowestObserved = live?.jpLowestObserved || jpLiveCurrent || null;
     const jpLowestDate = live?.jpLowestDate || null;
+
+    // Urgência de oferta (horas restantes até acabar a promoção mais próxima nas 7 regiões)
+    const nowMs = Date.now();
+    const saleEndDates = [];
+    if (brOnSaleLive && live?.brSaleEnds) saleEndDates.push(live.brSaleEnds);
+    if (jpOnSaleLive && live?.jpSaleEnds) saleEndDates.push(live.jpSaleEnds);
+    americasDeals.forEach((d) => {
+      if (d.onSale && d.ends) saleEndDates.push(d.ends);
+    });
+    let soonestSaleHours = null;
+    for (const iso of saleEndDates) {
+      const diffH = (new Date(iso).getTime() - nowMs) / 3600000;
+      if (diffH > 0 && (soonestSaleHours == null || diffH < soonestSaleHours)) {
+        soonestSaleHours = diffH;
+      }
+    }
+    const isEndingSoon = soonestSaleHours != null && soonestSaleHours <= 48;
+    const targetPriceRaw = Number((state.user.targetPrices || {})[game.id] || 0);
+    const targetPrice = targetPriceRaw > 0 ? targetPriceRaw : null;
 
     const verdict = computeVerdict(brl, brPrice, brLowest, saleFreq, bestAmericas);
 
@@ -529,6 +553,10 @@
       brLowestDate,
       jpLowestObserved,
       jpLowestDate,
+      soonestSaleHours,
+      isEndingSoon,
+      targetPrice,
+      hitTarget: Boolean(targetPrice && bestOverall.brl <= targetPrice),
       bestOverall,
       verdict,
       alt: {
@@ -860,11 +888,14 @@
     state.page = 1;
 
     state.filters.verdict = 'all';
+    state.filters.winningStore = 'all';
+    state.filters.minDiscountPct = 0;
     state.filters.platform = 'all';
     state.filters.language = 'all';
     state.filters.franchise = 'all';
     state.filters.maxBudgetBrl = 420;
     state.filters.liveSaleOnly = false;
+    state.filters.endingSoonOnly = false;
     state.filters.amazonOnly = false;
     state.filters.hasDlcOnly = false;
     state.filters.worthItOnly = false;
@@ -908,6 +939,10 @@
     const f = state.filters;
     document.getElementById('sort-select').value = f.sort;
     document.getElementById('filter-verdict').value = f.verdict;
+    const wsEl = document.getElementById('filter-winning-store');
+    if (wsEl) wsEl.value = f.winningStore || 'all';
+    const mdEl = document.getElementById('filter-min-discount');
+    if (mdEl) mdEl.value = String(f.minDiscountPct || 0);
     document.getElementById('filter-platform').value = f.platform;
     document.getElementById('filter-language').value = f.language;
     document.getElementById('filter-genre').value = f.genre;
@@ -916,6 +951,8 @@
     document.getElementById('budget-label').textContent =
       f.maxBudgetBrl >= 420 ? 'Sem limite' : `Até ${formatBRL(f.maxBudgetBrl)}`;
     document.getElementById('chk-live-sale').checked = f.liveSaleOnly;
+    const esEl = document.getElementById('chk-ending-soon');
+    if (esEl) esEl.checked = Boolean(f.endingSoonOnly);
     document.getElementById('chk-amazon-only').checked = f.amazonOnly;
     document.getElementById('chk-worth-it').checked = f.worthItOnly;
     document.getElementById('chk-has-dlc').checked = f.hasDlcOnly;
@@ -928,12 +965,15 @@
     const f = state.filters;
     return (
       f.verdict !== 'all' ||
+      (f.winningStore && f.winningStore !== 'all') ||
+      (f.minDiscountPct && f.minDiscountPct > 0) ||
       f.platform !== 'all' ||
       f.language !== 'all' ||
       f.genre !== 'all' ||
       f.franchise !== 'all' ||
       f.maxBudgetBrl < 420 ||
       f.liveSaleOnly ||
+      f.endingSoonOnly ||
       f.amazonOnly ||
       f.worthItOnly ||
       f.hasDlcOnly ||
@@ -942,61 +982,215 @@
     );
   }
 
+  // ---------- Motor de Pesquisa Inteligente (Normalização + Sinônimos + Operadores + Fuzzy) ----------
+  const SEARCH_ALIASES = {
+    botw: 'breath of the wild',
+    totk: 'tears of the kingdom',
+    oot: 'ocarina of time',
+    mk8: 'mario kart 8',
+    mk8d: 'mario kart 8',
+    ssbu: 'super smash bros',
+    smash: 'super smash bros',
+    acnh: 'animal crossing',
+    smbw: 'super mario bros wonder',
+    sm3dw: 'super mario 3d world',
+    smo: 'super mario odyssey',
+    ttyd: 'thousand year door',
+    p5r: 'persona 5 royal',
+    p4g: 'persona 4 golden',
+    p3r: 'persona 3 reload',
+    p3p: 'persona 3 portable',
+    smt: 'shin megami tensei',
+    dq: 'dragon quest',
+    ff: 'final fantasy',
+    re4: 'resident evil 4',
+    re5: 'resident evil 5',
+    re6: 'resident evil 6',
+    re7: 'resident evil 7',
+    dmc: 'devil may cry',
+    mhr: 'monster hunter rise',
+    mhgu: 'monster hunter generations',
+    fe: 'fire emblem',
+    fe3h: 'fire emblem three houses',
+    dk: 'donkey kong',
+    dkc: 'donkey kong country',
+    xc2: 'xenoblade chronicles 2',
+    xc3: 'xenoblade chronicles 3',
+    xcx: 'xenoblade chronicles x',
+    pla: 'pokemon legends arceus',
+    plza: 'pokemon legends z a',
+  };
+
+  function normSearch(s) {
+    return String(s || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[™®©:'’\-_/]+/g, ' ')
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function editDistanceMax2(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 3;
+    const m = a.length, n = b.length;
+    let prev = new Array(n + 1);
+    let curr = new Array(n + 1);
+    for (let j = 0; j <= n; j++) prev[j] = j;
+    for (let i = 1; i <= m; i++) {
+      curr[0] = i;
+      let minRow = i;
+      for (let j = 1; j <= n; j++) {
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+        if (curr[j] < minRow) minRow = curr[j];
+      }
+      if (minRow > 2) return 3;
+      const tmp = prev; prev = curr; curr = tmp;
+    }
+    return prev[n];
+  }
+
+  function scoreSearchMatch(g, queryTokens) {
+    if (!queryTokens.length) return 1;
+    const normTitle = normSearch(g.title);
+    const titleWords = normTitle.split(' ');
+    const dlcStr = g.dlcsComputed.map((d) => `${d.title} ${d.id}`).join(' ');
+    const langStr = g.language === 'pt-br' ? 'pt br portugues' : g.language === 'en' ? 'ingles english' : 'japones jp';
+    const fullHay = normSearch(`${g.title} ${g.jpTitle} ${g.franchise} ${g.publisher} ${g.genre} ${g.id} ${langStr} ${dlcStr}`);
+    const hayWords = fullHay.split(' ');
+
+    let totalScore = 0;
+    for (const tok of queryTokens) {
+      if (normTitle.startsWith(tok)) {
+        totalScore += 100;
+      } else if (titleWords.some((w) => w.startsWith(tok))) {
+        totalScore += 75;
+      } else if (normTitle.includes(tok)) {
+        totalScore += 55;
+      } else if (fullHay.includes(tok)) {
+        totalScore += 30;
+      } else if (tok.length >= 4) {
+        const maxDist = tok.length >= 7 ? 2 : 1;
+        const fuzzyTitle = titleWords.some((w) => Math.abs(w.length - tok.length) <= maxDist && editDistanceMax2(tok, w) <= maxDist);
+        if (fuzzyTitle) {
+          totalScore += 20;
+        } else {
+          const fuzzyAny = hayWords.some((w) => Math.abs(w.length - tok.length) <= maxDist && editDistanceMax2(tok, w) <= maxDist);
+          if (fuzzyAny) totalScore += 10;
+          else return 0;
+        }
+      } else {
+        return 0;
+      }
+    }
+    return totalScore;
+  }
+
+  function matchesWinningStore(g, storeCode) {
+    if (!storeCode || storeCode === 'all') return true;
+    const best = g.bestOverall;
+    if (storeCode === 'amazon_jp') return best.storeId === 'amazon_jp';
+    if (storeCode === 'eshop_jp') return best.storeId === 'eshop_jp';
+    if (storeCode === 'eshop_br') return best.storeId === 'eshop_br';
+    if (storeCode === 'eshop_americas') return best.storeId === 'eshop_americas';
+    return best.storeId === 'eshop_americas' && best.country === storeCode;
+  }
+
   function getFilteredGames(allGames) {
     const f = state.filters;
     const rawQ = f.search.trim().toLowerCase();
 
-    // Suporte a busca inteligente de preço: "< 200", "ate 250", "até 180"
+    // Operadores inteligentes na busca: "< 200", "> 40%", "amazon", "ptbr", "sw2", "co/cl/mx/pe/us"
     let smartMaxPrice = null;
+    let smartMinDiscount = null;
+    let smartStore = null;
+    let smartSw2 = false;
+    let smartPtBr = false;
     let textQ = rawQ;
-    const priceMatch = rawQ.match(/(?:<|<=|ate|até)\s*r?\$?\s*(\d+)/i);
+
+    const priceMatch = textQ.match(/(?:<=?|ate|até)\s*r?\$?\s*(\d+)/i);
     if (priceMatch) {
       smartMaxPrice = parseFloat(priceMatch[1]);
-      textQ = rawQ.replace(priceMatch[0], '').trim();
+      textQ = textQ.replace(priceMatch[0], ' ').trim();
+    }
+    const discMatch = textQ.match(/(?:>=?\s*(\d+)\s*%|(\d+)\s*%\+?)/i);
+    if (discMatch) {
+      smartMinDiscount = parseInt(discMatch[1] || discMatch[2], 10);
+      textQ = textQ.replace(discMatch[0], ' ').trim();
     }
 
-    let list = allGames.filter((g) => {
-      if (state.section === 'owned' && !g.isOwned) return false;
-      if (state.section === 'wishlist' && !(g.isWish && !g.isOwned)) return false;
-
-      if (smartMaxPrice != null && g.bestOverall.brl > smartMaxPrice) return false;
-
-      if (textQ) {
-        const dlcStr = g.dlcsComputed.map((d) => `${d.title} ${d.id}`).join(' ');
-        const langStr = g.language === 'pt-br' ? 'pt-br portugues' : g.language === 'en' ? 'ingles english' : 'japones jp';
-        const hay = `${g.title} ${g.jpTitle} ${g.franchise} ${g.publisher} ${g.genre} ${g.id} ${langStr} ${dlcStr}`.toLowerCase();
-        if (!hay.includes(textQ)) return false;
+    const rawTokens = normSearch(textQ).split(' ').filter(Boolean);
+    const expandedTokens = [];
+    for (const t of rawTokens) {
+      if (t === 'amazon') { smartStore = 'amazon_jp'; continue; }
+      if (t === 'ptbr') { smartPtBr = true; continue; }
+      if (t === 'sw2') { smartSw2 = true; continue; }
+      if (['co', 'cl', 'mx', 'pe', 'us'].includes(t) && rawTokens.length <= 2) {
+        smartStore = t.toUpperCase();
+        continue;
       }
+      if (SEARCH_ALIASES[t]) {
+        expandedTokens.push(...SEARCH_ALIASES[t].split(' '));
+      } else {
+        expandedTokens.push(t);
+      }
+    }
 
-      if (f.verdict !== 'all' && g.verdict.code !== f.verdict) return false;
+    const scored = [];
+    for (const g of allGames) {
+      if (state.section === 'owned' && !g.isOwned) continue;
+      if (state.section === 'wishlist' && !(g.isWish && !g.isOwned)) continue;
+
+      if (smartMaxPrice != null && g.bestOverall.brl > smartMaxPrice) continue;
+      if (smartMinDiscount != null && Math.max(g.savingsPct, g.bestOverall.savingsPctVsBr, g.brDiscountPctLive || 0) < smartMinDiscount) continue;
+      if (smartStore && !matchesWinningStore(g, smartStore)) continue;
+      if (smartSw2 && g.platform !== 'switch2' && g.platform !== 'switch2_edition') continue;
+      if (smartPtBr && g.language !== 'pt-br') continue;
+
+      const sScore = expandedTokens.length ? scoreSearchMatch(g, expandedTokens) : 0;
+      if (expandedTokens.length && sScore === 0) continue;
+
+      if (f.verdict !== 'all' && g.verdict.code !== f.verdict) continue;
+      if (f.winningStore && f.winningStore !== 'all' && !matchesWinningStore(g, f.winningStore)) continue;
+
+      if (f.minDiscountPct && f.minDiscountPct > 0) {
+        const bestDisc = Math.max(g.bestOverall.savingsPctVsBr || 0, g.brDiscountPctLive || 0, g.jpDiscountPctLive || 0);
+        if (bestDisc < f.minDiscountPct) continue;
+      }
 
       if (f.platform !== 'all') {
         if (f.platform === 'switch2' && g.platform !== 'switch2' && g.platform !== 'switch2_edition') {
-          return false;
+          continue;
         } else if (f.platform !== 'switch2' && g.platform !== f.platform) {
-          return false;
+          continue;
         }
       }
 
       if (f.language === 'playable') {
-        if (g.language === 'jp-only') return false;
+        if (g.language === 'jp-only') continue;
       } else if (f.language !== 'all' && g.language !== f.language) {
-        return false;
+        continue;
       }
 
-      if (f.genre !== 'all' && g.genre !== f.genre) return false;
-      if (f.franchise !== 'all' && g.franchise !== f.franchise) return false;
-      if (f.maxBudgetBrl < 420 && g.bestOverall.brl > f.maxBudgetBrl) return false;
-      if (f.liveSaleOnly && !(g.brOnSaleLive || g.jpOnSaleLive || g.americasOnSaleLive)) return false;
-      if (f.amazonOnly && !g.isAmazonDirect) return false;
-      if (f.worthItOnly && Math.max(g.savingsPct, g.bestOverall.savingsPctVsBr) < 15) return false;
-      if (f.hasDlcOnly && g.dlcsComputed.length === 0) return false;
-      if (f.hideOwned && g.isOwned && state.section !== 'owned') return false;
+      if (f.genre !== 'all' && g.genre !== f.genre) continue;
+      if (f.franchise !== 'all' && g.franchise !== f.franchise) continue;
+      if (f.maxBudgetBrl < 420 && g.bestOverall.brl > f.maxBudgetBrl) continue;
+      if (f.liveSaleOnly && !(g.brOnSaleLive || g.jpOnSaleLive || g.americasOnSaleLive)) continue;
+      if (f.endingSoonOnly && !g.isEndingSoon) continue;
+      if (f.amazonOnly && !g.isAmazonDirect) continue;
+      if (f.worthItOnly && Math.max(g.savingsPct, g.bestOverall.savingsPctVsBr) < 15) continue;
+      if (f.hasDlcOnly && g.dlcsComputed.length === 0) continue;
+      if (f.hideOwned && g.isOwned && state.section !== 'owned') continue;
 
-      return true;
-    });
+      scored.push({ g, sScore });
+    }
 
-    list.sort((a, b) => {
+    scored.sort((A, B) => {
+      // Quando há texto de busca, prioriza relevância antes do sort secundário
+      if (expandedTokens.length && B.sScore !== A.sScore) return B.sScore - A.sScore;
+      const a = A.g, b = B.g;
       switch (f.sort) {
         case 'deal_score':
           return b.insights.dealScore - a.insights.dealScore || b.bestOverall.savingsVsBr - a.bestOverall.savingsVsBr;
@@ -1006,6 +1200,11 @@
           return (b.brLowest - b.bestOverall.brl) - (a.brLowest - a.bestOverall.brl);
         case 'savings_pct':
           return b.bestOverall.savingsPctVsBr - a.bestOverall.savingsPctVsBr;
+        case 'ending_soon': {
+          const ah = a.soonestSaleHours != null ? a.soonestSaleHours : 999999;
+          const bh = b.soonestSaleHours != null ? b.soonestSaleHours : 999999;
+          return ah - bh || b.bestOverall.savingsPctVsBr - a.bestOverall.savingsPctVsBr;
+        }
         case 'price_asc':
           return a.bestOverall.brl - b.bestOverall.brl;
         case 'price_desc':
@@ -1020,7 +1219,114 @@
       }
     });
 
-    return list;
+    return scored.map((x) => x.g);
+  }
+
+  function renderActiveFilterChips() {
+    const el = document.getElementById('active-filter-chips');
+    if (!el) return;
+    const f = state.filters;
+    const chips = [];
+    const storeNames = {
+      amazon_jp: 'Amazon JP',
+      eshop_jp: 'eShop JP',
+      eshop_br: 'eShop BR',
+      eshop_americas: 'eShop Américas',
+      CO: 'Colômbia (CO)',
+      CL: 'Chile (CL)',
+      MX: 'México (MX)',
+      PE: 'Peru (PE)',
+      US: 'EUA (US)',
+    };
+    const verdictNames = {
+      buy_jp: 'Melhor no JP',
+      buy_americas: 'Melhor Américas',
+      wait_br: 'Aguardar BR',
+      buy_br: 'Melhor no BR',
+    };
+    if (f.search.trim()) chips.push({ key: 'search', label: `Busca: "${f.search.trim()}"` });
+    if (f.verdict !== 'all') chips.push({ key: 'verdict', label: verdictNames[f.verdict] || f.verdict });
+    if (f.winningStore && f.winningStore !== 'all') chips.push({ key: 'winningStore', label: `Loja: ${storeNames[f.winningStore] || f.winningStore}` });
+    if (f.minDiscountPct > 0) chips.push({ key: 'minDiscountPct', label: `≥ ${f.minDiscountPct}% OFF` });
+    if (f.platform !== 'all') chips.push({ key: 'platform', label: f.platform === 'switch2' ? 'Switch 2' : f.platform === 'switch2_edition' ? 'Switch 2 Edition' : 'Switch 1' });
+    if (f.language !== 'all') chips.push({ key: 'language', label: `Idioma: ${f.language.toUpperCase()}` });
+    if (f.genre !== 'all') chips.push({ key: 'genre', label: f.genre });
+    if (f.franchise !== 'all') chips.push({ key: 'franchise', label: f.franchise });
+    if (f.maxBudgetBrl < 420) chips.push({ key: 'maxBudgetBrl', label: `Até ${formatBRL(f.maxBudgetBrl)}` });
+    if (f.liveSaleOnly) chips.push({ key: 'liveSaleOnly', label: 'Em oferta ativa' });
+    if (f.endingSoonOnly) chips.push({ key: 'endingSoonOnly', label: 'Termina em ≤ 48h' });
+    if (f.amazonOnly) chips.push({ key: 'amazonOnly', label: 'Código Amazon JP' });
+    if (f.worthItOnly) chips.push({ key: 'worthItOnly', label: 'Economia > 15%' });
+    if (f.hasDlcOnly) chips.push({ key: 'hasDlcOnly', label: 'Com DLCs' });
+    if (f.hideOwned) chips.push({ key: 'hideOwned', label: 'Ocultar comprados' });
+
+    if (!chips.length) {
+      el.classList.add('hidden');
+      el.innerHTML = '';
+      return;
+    }
+    el.classList.remove('hidden');
+    el.innerHTML =
+      chips
+        .map(
+          (c) =>
+            `<button type="button" class="filter-chip js-remove-chip" data-chip-key="${c.key}">${escapeHtml(c.label)} ${icon('x', { size: 11 })}</button>`
+        )
+        .join('') +
+      `<button type="button" class="filter-chip filter-chip--clear js-reset-all-chips">Limpar todos</button>`;
+  }
+
+  function renderOpportunityAlertBanner(allGames) {
+    const el = document.getElementById('opportunity-alert-banner');
+    if (!el) return;
+    const hits = allGames.filter((g) => g.hitTarget && !g.isOwned);
+    const endingSoonWish = allGames.filter((g) => g.isWish && !g.isOwned && g.isEndingSoon);
+
+    if (!hits.length && !endingSoonWish.length) {
+      el.classList.add('hidden');
+      el.innerHTML = '';
+      return;
+    }
+
+    const parts = [];
+    if (hits.length) {
+      parts.push(`
+        <aside class="as-banner as-banner--positive opportunity-banner">
+          <span>${icon('bell', { size: 15 })}</span>
+          <div class="opp-body">
+            <strong>Meta de preço atingida (${hits.length}):</strong>
+            <div class="opp-pills">
+              ${hits
+                .map(
+                  (g) =>
+                    `<button type="button" class="opp-game-pill" data-open-game="${g.id}"><strong>${escapeHtml(g.title)}</strong> · ${g.bestOverall.isApprox ? formatApproxBRL(g.bestOverall.brl) : formatBRL(g.bestOverall.brl)} <span class="opp-meta">(meta ${formatBRL(g.targetPrice)} · ${escapeHtml(g.bestOverall.shortLabel)})</span></button>`
+                )
+                .join('')}
+            </div>
+          </div>
+        </aside>
+      `);
+    }
+    if (endingSoonWish.length) {
+      parts.push(`
+        <aside class="as-banner as-banner--warning opportunity-banner">
+          <span>${icon('clock', { size: 15 })}</span>
+          <div class="opp-body">
+            <strong>Oferta da Wishlist acabando em ≤ 48h:</strong>
+            <div class="opp-pills">
+              ${endingSoonWish
+                .map(
+                  (g) =>
+                    `<button type="button" class="opp-game-pill" data-open-game="${g.id}"><strong>${escapeHtml(g.title)}</strong> · ${Math.max(1, Math.round(g.soonestSaleHours))}h restantes</button>`
+                )
+                .join('')}
+            </div>
+          </div>
+        </aside>
+      `);
+    }
+    el.classList.remove('hidden');
+    el.innerHTML = parts.join('');
   }
 
   // ---------- Renderização Lista Principal (3-Zonas Limpas) ----------
@@ -1037,6 +1343,8 @@
 
     renderMarketPulse(allGames);
     renderSpotlight(allGames);
+    renderOpportunityAlertBanner(allGames);
+    renderActiveFilterChips();
 
     auditEl.classList.add('hidden');
     auditEl.innerHTML = '';
@@ -1080,14 +1388,15 @@
       pillEl.innerHTML = `<strong>${ownedGames.length} jogos${dlcCount ? ` + ${dlcCount} DLCs` : ''}</strong> · Total <strong>${formatApproxBRL(spent)}</strong> · Economia <strong style="color:var(--sem-positive)">${formatApproxBRL(saved)}</strong>`;
     } else if (state.section === 'wishlist') {
       titleEl.textContent = 'Wishlist';
-      subEl.textContent = 'Simulação na fatura do cartão + auditoria contra o piso promocional BR.';
+      subEl.textContent = 'Simulador de carrinho na melhor loja hoje + auditoria contra o piso promocional BR.';
       subEl.classList.remove('hidden');
       const wish = allGames.filter((g) => g.isWish && !g.isOwned);
-      const totJpy = wish.reduce((s, g) => s + g.effectiveJpy, 0);
-      const totBrl = wish.reduce((s, g) => s + g.brl, 0);
-      const totSav = wish.reduce((s, g) => s + g.savingsBrl, 0);
+      const totBestBrl = wish.reduce((s, g) => s + g.bestOverall.brl, 0);
+      const totBrBrl = wish.reduce((s, g) => s + g.effectiveBr, 0);
+      const totSav = totBrBrl - totBestBrl;
+      const totSavPct = totBrBrl > 0 ? Math.round((totSav / totBrBrl) * 100) : 0;
       pillEl.classList.remove('hidden');
-      pillEl.innerHTML = `<strong>${wish.length} jogos</strong> · Fatura <strong>${formatJPY(totJpy)} (${formatApproxBRL(totBrl)})</strong> · Economia <strong style="color:var(--sem-positive)">${formatApproxBRL(totSav)}</strong>`;
+      pillEl.innerHTML = `<strong>${wish.length} jogos</strong> · Melhor loja hoje <strong>${formatApproxBRL(totBestBrl)}</strong> <span class="muted-small">(BR ${formatBRL(totBrBrl)})</span> · Economia <strong style="color:var(--sem-positive)">${formatApproxBRL(totSav)}${totSavPct > 0 ? ` (-${totSavPct}%)` : ''}</strong>`;
 
       const risky = wish.filter((g) => g.verdict.code !== 'buy_jp');
       if (risky.length > 0) {
@@ -1179,6 +1488,15 @@
         }
         if (g.verdict.code === 'buy_americas' && g.bestAmericas?.onSale && liveBadges.length < 2) {
           liveBadges.push(`<span class="live-sale-badge">Oferta ${g.bestAmericas.code} -${g.bestAmericas.discountPct}%</span>`);
+        }
+        if (g.isEndingSoon) {
+          const hrs = Math.max(1, Math.round(g.soonestSaleHours));
+          liveBadges.push(`<span class="ending-soon-badge">${icon('clock', { size: 10 })} Acaba em ${hrs < 24 ? `${hrs}h` : `${Math.round(hrs / 24)}d`}</span>`);
+        }
+        if (g.hitTarget && !g.isOwned) {
+          liveBadges.push(`<span class="target-hit-badge">${icon('bell', { size: 10 })} Bateu meta (${formatBRL(g.targetPrice)})</span>`);
+        } else if (g.targetPrice && !g.isOwned) {
+          liveBadges.push(`<span class="target-set-badge">Meta ${formatBRL(g.targetPrice)}</span>`);
         }
 
         const best = g.bestOverall;
@@ -2145,6 +2463,17 @@
 
           ${buildPaymentCompareCard(g)}
 
+          <div class="well detail-well target-alert-well">
+            <div class="simple-title">${icon('bell', { size: 13 })} Alerta de preço-alvo</div>
+            <p class="muted-small" style="margin:0 0 8px;">Defina o valor máximo que quer pagar em R$. Avisaremos no topo do SwitchRadar quando qualquer das 7 regiões atingir sua meta.</p>
+            <form class="target-price-form" id="form-target-price" data-game-id="${g.id}">
+              <input type="number" id="input-target-price" step="1" min="5" placeholder="Ex: ${Math.max(10, Math.round(g.bestOverall.brl * 0.85))}" value="${g.targetPrice ? g.targetPrice : ''}" />
+              <button type="submit" class="button button--brand button--sm">Salvar</button>
+              ${g.targetPrice ? `<button type="button" class="button button--ghost button--sm" id="btn-clear-target-price" data-game-id="${g.id}">Remover</button>` : ''}
+            </form>
+            ${g.hitTarget ? `<div class="target-status-hit">${icon('check', { size: 13 })} Meta atingida hoje (${g.bestOverall.isApprox ? formatApproxBRL(g.bestOverall.brl) : formatBRL(g.bestOverall.brl)} na ${escapeHtml(g.bestOverall.shortLabel)})</div>` : g.targetPrice ? `<div class="target-status-wait">Faltam ${formatBRL(Math.max(0, g.bestOverall.brl - g.targetPrice))} para atingir sua meta de ${formatBRL(g.targetPrice)}.</div>` : ''}
+          </div>
+
           <div class="well detail-well">
             <div class="simple-title">${icon('info', { size: 13 })} Ficha e ajustes</div>
             <table class="side-table">
@@ -2267,6 +2596,31 @@
       });
     }
 
+    const targetForm = document.getElementById('form-target-price');
+    if (targetForm) {
+      targetForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = parseFloat(document.getElementById('input-target-price').value);
+        if (isNaN(val) || val <= 0) return;
+        if (!state.user.targetPrices) state.user.targetPrices = {};
+        state.user.targetPrices[game.id] = val;
+        // Adiciona à Wishlist automaticamente se ainda não estiver e não for comprado
+        if (!state.user.ownedGames[game.id]) state.user.wishlist[game.id] = true;
+        saveUserState();
+        renderApp();
+        showToast(`Alerta salvo: avisar abaixo de ${formatBRL(val)}.`);
+      });
+    }
+    const btnClearTarget = document.getElementById('btn-clear-target-price');
+    if (btnClearTarget) {
+      btnClearTarget.addEventListener('click', () => {
+        if (state.user.targetPrices) delete state.user.targetPrices[game.id];
+        saveUserState();
+        renderApp();
+        showToast('Alerta de preço-alvo removido.');
+      });
+    }
+
     const notesEl = document.getElementById('detail-notes');
     if (notesEl) {
       notesEl.addEventListener('input', () => {
@@ -2294,7 +2648,7 @@
         return `<span class="compare-chip">${escapeHtml(g.title)} <button class="js-toggle-compare" data-game-id="${id}" title="Remover" aria-label="Remover">${icon('x', { size: 12 })}</button></span>`;
       })
       .join('');
-    document.getElementById('btn-open-compare').innerHTML = `${icon('columns-2', { size: 13 })}<span>Comparar (${state.compareIds.length}/3)</span>`;
+    document.getElementById('btn-open-compare').innerHTML = `${icon('columns-2', { size: 13 })}<span>Comparar (${state.compareIds.length}/4)</span>`;
   }
 
   function openCompareModal() {
@@ -2305,15 +2659,76 @@
       return;
     }
 
+    const minBestBrl = Math.min(...games.map((g) => g.bestOverall.brl));
+    const maxScore = Math.max(...games.map((g) => g.insights.dealScore));
+    const maxSavBrl = Math.max(...games.map((g) => g.bestOverall.savingsVsBr));
+    const minBrLow = Math.min(...games.map((g) => g.brLowest));
+    const maxRating = Math.max(...games.map((g) => g.rating || 0));
+
+    // Simulador de Carrinho do Comparador
+    const cartBestBrl = games.reduce((s, g) => s + g.bestOverall.brl, 0);
+    const cartBrBrl = games.reduce((s, g) => s + g.effectiveBr, 0);
+    const cartSavBrl = cartBrBrl - cartBestBrl;
+    const cartSavPct = cartBrBrl > 0 ? Math.round((cartSavBrl / cartBrBrl) * 100) : 0;
+
+    const revolutProfile = getProfileById('revolut_jpy');
+    const getRevolutBrl = (g) =>
+      revolutProfile
+        ? convertJpyToBrl(g.effectiveJpy, state.rate, {
+            profileId: revolutProfile.id,
+            mode: revolutProfile.mode,
+            brand: 'direct',
+            spreadPct: revolutProfile.spreadPct,
+            iofPct: revolutProfile.iofPct,
+          }).totalBrl
+        : g.brl;
+
     const rows = [
-      { label: 'Melhor loja hoje', fn: (g) => `<div class="country-cell">${g.bestOverall.flag}<strong>${escapeHtml(g.bestOverall.shortLabel)} · ${g.bestOverall.isApprox ? formatApproxBRL(g.bestOverall.brl) : formatBRL(g.bestOverall.brl)}</strong></div>` },
-      { label: 'Índice', fn: (g) => `<strong>${g.insights.dealScore}/100</strong>` },
-      { label: 'Veredito', fn: (g) => `<span class="verdict-pill ${g.verdict.cls}">${semDot(verdictTone(g.verdict.code))}${escapeHtml(g.verdict.shortLabel)}</span>` },
-      { label: 'Japão (¥)', fn: (g) => `<strong>${formatJPY(g.effectiveJpy)}</strong> <small class="muted-small">(${formatApproxBRL(g.brl)})</small>` },
-      { label: 'eShop BR', fn: (g) => formatBRL(g.effectiveBr) },
-      { label: 'Melhor Américas', fn: (g) => (g.bestAmericas ? `<strong>${escapeHtml(g.bestAmericas.code)} ${formatApproxBRL(g.bestAmericas.brl)}</strong> <small class="muted-small">(${escapeHtml(g.bestAmericas.rawFormatted)})</small>` : '—') },
-      { label: 'Piso histórico BR', fn: (g) => `<strong>${formatBRL(g.brLowest)}</strong> <small class="muted-small">(${saleFreqLabel(g.saleFreq)})</small>` },
-      { label: 'Economia vs BR', fn: (g) => renderDiscountBadge(g.bestOverall.savingsPctVsBr, g.bestOverall.savingsVsBr) + ` <small>(${formatApproxBRL(g.bestOverall.savingsVsBr)})</small>` },
+      {
+        label: 'Melhor loja hoje',
+        isBest: (g) => g.bestOverall.brl === minBestBrl,
+        fn: (g) => `<div class="country-cell">${g.bestOverall.flag}<strong>${escapeHtml(g.bestOverall.shortLabel)} · ${g.bestOverall.isApprox ? formatApproxBRL(g.bestOverall.brl) : formatBRL(g.bestOverall.brl)}</strong></div>`,
+      },
+      {
+        label: 'Índice de oportunidade',
+        isBest: (g) => g.insights.dealScore === maxScore,
+        fn: (g) => `<strong>${g.insights.dealScore}/100</strong>`,
+      },
+      {
+        label: 'Veredito',
+        fn: (g) => `<span class="verdict-pill ${g.verdict.cls}">${semDot(verdictTone(g.verdict.code))}${escapeHtml(g.verdict.shortLabel)}</span>`,
+      },
+      {
+        label: 'Japão (seu cartão)',
+        fn: (g) => `<strong>${formatJPY(g.effectiveJpy)}</strong> <small class="muted-small">(${formatApproxBRL(g.brl)})</small>`,
+      },
+      {
+        label: 'Japão (Revolut JPY 0%)',
+        fn: (g) => `<strong>${formatApproxBRL(getRevolutBrl(g))}</strong>`,
+      },
+      {
+        label: 'eShop BR',
+        fn: (g) => formatBRL(g.effectiveBr),
+      },
+      {
+        label: 'Melhor Américas',
+        fn: (g) => (g.bestAmericas ? `<strong>${escapeHtml(g.bestAmericas.code)} ${formatApproxBRL(g.bestAmericas.brl)}</strong> <small class="muted-small">(${escapeHtml(g.bestAmericas.rawFormatted)})</small>` : '—'),
+      },
+      {
+        label: 'Piso histórico BR',
+        isBest: (g) => g.brLowest === minBrLow,
+        fn: (g) => `<strong>${formatBRL(g.brLowest)}</strong> <small class="muted-small">(${saleFreqLabel(g.saleFreq)})</small>`,
+      },
+      {
+        label: 'Economia vs BR',
+        isBest: (g) => maxSavBrl > 0 && g.bestOverall.savingsVsBr === maxSavBrl,
+        fn: (g) => renderDiscountBadge(g.bestOverall.savingsPctVsBr, g.bestOverall.savingsVsBr) + ` <small>(${formatApproxBRL(g.bestOverall.savingsVsBr)})</small>`,
+      },
+      {
+        label: 'Avaliação',
+        isBest: (g) => maxRating > 0 && (g.rating || 0) === maxRating,
+        fn: (g) => (g.rating ? `<strong>${g.rating.toFixed(1)}</strong> <small class="muted-small">(${g.reviews || 0})</small>` : '—'),
+      },
       { label: 'Idioma eShop JP', fn: (g) => langMetaHtml(g.language) },
       { label: 'Plataforma', fn: (g) => platformText(g.platform) },
       { label: 'DLCs / Upgrades', fn: (g) => (g.dlcsComputed.length ? `${g.dlcsComputed.length} disponível(is)` : 'Nenhum') },
@@ -2322,23 +2737,46 @@
         fn: (g) =>
           `<div style="display:flex;gap:6px;flex-wrap:wrap;">
             <a class="button button--brand button--sm" href="${g.isAmazonDirect ? g.amazonUrl : g.storeUrls.eshopJp}" target="_blank" rel="noopener noreferrer">${g.isAmazonDirect ? 'Amazon JP' : 'eShop JP'} ${icon('external-link', { size: 11 })}</a>
-            <a class="button button--sm" href="${g.storeUrls.eshopPrices}" target="_blank" rel="noopener noreferrer">eShop-Prices ${icon('external-link', { size: 11 })}</a>
+            <a class="button button--sm" href="https://www.dekudeals.com/search?q=${encodeURIComponent(g.title)}" target="_blank" rel="noopener noreferrer">Deku Deals ${icon('external-link', { size: 11 })}</a>
           </div>`,
       },
     ];
 
     document.getElementById('compare-modal-body').innerHTML = `
-      <table class="compare-table">
-        <thead>
-          <tr>
-            <th>CRITÉRIO</th>
-            ${games.map((g) => `<th style="color:var(--color-text);font-size:14px;text-transform:none;letter-spacing:0;">${escapeHtml(g.title)}</th>`).join('')}
-          </tr>
-        </thead>
-        <tbody>
-          ${rows.map((r) => `<tr><th>${r.label}</th>${games.map((g) => `<td>${r.fn(g)}</td>`).join('')}</tr>`).join('')}
-        </tbody>
-      </table>
+      <div class="compare-cart-summary">
+        <div class="ccs-item">
+          <span class="ccs-label">Carrinho na melhor loja (${games.length} jogos)</span>
+          <strong class="ccs-val">${formatApproxBRL(cartBestBrl)}</strong>
+        </div>
+        <div class="ccs-item">
+          <span class="ccs-label">Tudo na eShop BR</span>
+          <strong class="ccs-val ccs-val--muted">${formatBRL(cartBrBrl)}</strong>
+        </div>
+        <div class="ccs-item">
+          <span class="ccs-label">Economia total do carrinho</span>
+          <strong class="ccs-val ${cartSavBrl > 0 ? 'ccs-val--positive' : ''}">${cartSavBrl > 0 ? `${formatApproxBRL(cartSavBrl)} (-${cartSavPct}%)` : 'R$ 0,00'}</strong>
+        </div>
+      </div>
+      <div class="compare-table-scroll">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>CRITÉRIO</th>
+              ${games.map((g) => `<th style="color:var(--color-text);font-size:14px;text-transform:none;letter-spacing:0;">${escapeHtml(g.title)}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            ${rows
+              .map(
+                (r) =>
+                  `<tr><th>${r.label}</th>${games
+                    .map((g) => `<td class="${r.isBest && r.isBest(g) ? 'compare-cell-best' : ''}">${r.fn(g)}</td>`)
+                    .join('')}</tr>`
+              )
+              .join('')}
+          </tbody>
+        </table>
+      </div>
     `;
     document.getElementById('compare-modal').classList.remove('hidden');
   }
@@ -2497,12 +2935,15 @@
       search: '',
       sort: 'rank',
       verdict: 'all',
+      winningStore: 'all',
+      minDiscountPct: 0,
       platform: 'all',
       language: 'all',
       genre: 'all',
       franchise: 'all',
       maxBudgetBrl: 420,
       liveSaleOnly: false,
+      endingSoonOnly: false,
       amazonOnly: false,
       worthItOnly: false,
       hasDlcOnly: false,
@@ -2756,6 +3197,10 @@
     document.getElementById('btn-empty-reset').addEventListener('click', resetAllFilters);
 
     document.getElementById('filter-verdict').addEventListener('change', (e) => { state.filters.verdict = e.target.value; state.preset = ''; state.page = 1; renderApp(); });
+    const fWinningStore = document.getElementById('filter-winning-store');
+    if (fWinningStore) fWinningStore.addEventListener('change', (e) => { state.filters.winningStore = e.target.value; state.preset = ''; state.page = 1; renderApp(); });
+    const fMinDisc = document.getElementById('filter-min-discount');
+    if (fMinDisc) fMinDisc.addEventListener('change', (e) => { state.filters.minDiscountPct = parseInt(e.target.value, 10) || 0; state.preset = ''; state.page = 1; renderApp(); });
     document.getElementById('filter-platform').addEventListener('change', (e) => { state.filters.platform = e.target.value; state.preset = ''; state.page = 1; renderApp(); });
     document.getElementById('filter-language').addEventListener('change', (e) => { state.filters.language = e.target.value; state.preset = ''; state.page = 1; renderApp(); });
     document.getElementById('filter-genre').addEventListener('change', (e) => { state.filters.genre = e.target.value; state.page = 1; renderApp(); });
@@ -2770,6 +3215,8 @@
     });
 
     document.getElementById('chk-live-sale').addEventListener('change', (e) => { state.filters.liveSaleOnly = e.target.checked; state.page = 1; renderApp(); });
+    const chkEndingSoon = document.getElementById('chk-ending-soon');
+    if (chkEndingSoon) chkEndingSoon.addEventListener('change', (e) => { state.filters.endingSoonOnly = e.target.checked; state.page = 1; renderApp(); });
     document.getElementById('chk-amazon-only').addEventListener('change', (e) => { state.filters.amazonOnly = e.target.checked; state.page = 1; renderApp(); });
     document.getElementById('chk-worth-it').addEventListener('change', (e) => { state.filters.worthItOnly = e.target.checked; state.page = 1; renderApp(); });
     document.getElementById('chk-has-dlc').addEventListener('change', (e) => { state.filters.hasDlcOnly = e.target.checked; state.page = 1; renderApp(); });
@@ -2835,6 +3282,25 @@
         return;
       }
 
+      const rmChip = e.target.closest('.js-remove-chip');
+      if (rmChip) {
+        const key = rmChip.dataset.chipKey;
+        if (key === 'search') state.filters.search = '';
+        else if (key === 'maxBudgetBrl') state.filters.maxBudgetBrl = 420;
+        else if (key === 'minDiscountPct') state.filters.minDiscountPct = 0;
+        else if (['liveSaleOnly', 'endingSoonOnly', 'amazonOnly', 'worthItOnly', 'hasDlcOnly', 'hideOwned'].includes(key)) state.filters[key] = false;
+        else state.filters[key] = 'all';
+        state.page = 1;
+        syncFilterInputs();
+        renderApp();
+        return;
+      }
+
+      if (e.target.closest('.js-reset-all-chips')) {
+        resetAllFilters();
+        return;
+      }
+
       const cmpBtn = e.target.closest('.js-toggle-compare');
       if (cmpBtn) {
         e.stopPropagation();
@@ -2842,7 +3308,7 @@
         if (state.compareIds.includes(id)) {
           state.compareIds = state.compareIds.filter((x) => x !== id);
         } else {
-          if (state.compareIds.length >= 3) { showToast('Você pode comparar até 3 jogos por vez.'); return; }
+          if (state.compareIds.length >= 4) { showToast('Você pode comparar até 4 jogos por vez.'); return; }
           state.compareIds.push(id);
         }
         renderApp();

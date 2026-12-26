@@ -124,7 +124,8 @@
         <div class="collection-summary-pill hidden" id="collection-summary-pill"></div>
       </div>
 
-      <!-- Alerta inteligente na Wishlist -->
+      <!-- Alerta de Oportunidades (Meta de preço batida) + Auditoria Wishlist -->
+      <div id="opportunity-alert-banner" class="hidden"></div>
       <div id="wishlist-audit-banner" class="hidden"></div>
 
       <!-- Barra de Busca + Ordenação + Filtros -->
@@ -138,7 +139,7 @@
               type="search"
               id="search-input"
               class="search-wide-input"
-              placeholder='Buscar por título, franquia, ASIN, DLC ou preço (ex: "zelda", "< 200")'
+              placeholder='Buscar título, sigla (botw, mk8, p5r), loja ou preço (ex: "zelda < 250", "> 40%", "amazon")'
               autocomplete="off"
             />
             <button class="search-clear-btn hidden" id="btn-clear-search" aria-label="Limpar busca">
@@ -152,6 +153,7 @@
             <option value="savings_vs_low">Vantagem vs. piso BR</option>
             <option value="savings_brl">Maior economia (R$)</option>
             <option value="savings_pct">Maior desconto (%)</option>
+            <option value="ending_soon">Terminando em breve (ofertas)</option>
             <option value="price_asc">Menor preço (R$)</option>
             <option value="price_desc">Maior preço (R$)</option>
             <option value="rating">Melhor avaliação</option>
@@ -228,6 +230,33 @@
             </label>
 
             <label class="filter-field">
+              <span class="simple-title">Loja vencedora hoje</span>
+              <select id="filter-winning-store" class="filter-select">
+                <option value="all">Todas as lojas</option>
+                <option value="amazon_jp">Amazon JP (código direto)</option>
+                <option value="eshop_jp">eShop Japão</option>
+                <option value="eshop_br">eShop Brasil</option>
+                <option value="eshop_americas">eShop Américas (qualquer)</option>
+                <option value="CO">eShop Colômbia (CO)</option>
+                <option value="CL">eShop Chile (CL)</option>
+                <option value="MX">eShop México (MX)</option>
+                <option value="PE">eShop Peru (PE)</option>
+                <option value="US">eShop EUA (US)</option>
+              </select>
+            </label>
+
+            <label class="filter-field">
+              <span class="simple-title">Desconto mínimo vs. BR</span>
+              <select id="filter-min-discount" class="filter-select">
+                <option value="0">Qualquer</option>
+                <option value="15">≥ 15% OFF</option>
+                <option value="30">≥ 30% OFF</option>
+                <option value="50">≥ 50% OFF</option>
+                <option value="70">≥ 70% OFF</option>
+              </select>
+            </label>
+
+            <label class="filter-field">
               <span class="simple-title">Orçamento máx.: <strong id="budget-label">Sem limite</strong></span>
               <input type="range" id="filter-budget" min="40" max="420" step="10" value="420" />
             </label>
@@ -237,6 +266,10 @@
             <label class="check-pill">
               <input type="checkbox" id="chk-live-sale" />
               <span>Apenas em promoção ativa (BR, JP ou Américas)</span>
+            </label>
+            <label class="check-pill">
+              <input type="checkbox" id="chk-ending-soon" />
+              <span>Terminando em até 48h</span>
             </label>
             <label class="check-pill">
               <input type="checkbox" id="chk-amazon-only" />
@@ -257,6 +290,9 @@
           </div>
         </div>
       </div>
+
+      <!-- Chips de Filtros Ativos -->
+      <div id="active-filter-chips" class="active-filter-chips hidden"></div>
 
       <!-- Contador Limpo -->
       <div class="list-counter-bar">

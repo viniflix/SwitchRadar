@@ -2606,3 +2606,203 @@ body.has-compare-bar .toast-container { bottom: 76px; }
     min-height: 36px;
   }
 }
+
+/* === Active Filter Chips === */
+.active-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: var(--bg-surface-2, rgba(255, 255, 255, 0.04));
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.filter-chip:hover {
+  border-color: var(--accent, #F78018);
+  background: var(--bg-surface-hover, rgba(255, 255, 255, 0.07));
+}
+.filter-chip--clear {
+  background: transparent;
+  color: var(--text-muted);
+  border-style: dashed;
+}
+.filter-chip--clear:hover {
+  color: var(--text-primary);
+}
+
+/* === Opportunity Alert Banner & Badges === */
+.opportunity-banner {
+  margin-bottom: 10px;
+  align-items: flex-start;
+}
+.as-banner--positive {
+  background: var(--sem-positive-bg, rgba(34, 197, 94, 0.1));
+  border: 1px solid var(--sem-positive-border, rgba(34, 197, 94, 0.3));
+  color: var(--text-primary);
+}
+.opp-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.opp-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.opp-game-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  background: var(--bg-surface, rgba(0, 0, 0, 0.25));
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+.opp-game-pill:hover {
+  border-color: var(--accent, #F78018);
+}
+.opp-meta {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.ending-soon-badge,
+.target-hit-badge,
+.target-set-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.ending-soon-badge {
+  background: rgba(247, 128, 24, 0.14);
+  color: #F78018;
+  border: 1px solid rgba(247, 128, 24, 0.35);
+}
+.target-hit-badge {
+  background: var(--sem-positive-bg, rgba(34, 197, 94, 0.14));
+  color: var(--sem-positive, #22c55e);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+}
+.target-set-badge {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  font-weight: 500;
+}
+
+/* === Target Price Form in Detail Side Col === */
+.target-price-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.target-price-form input[type="number"] {
+  flex: 1;
+  min-width: 110px;
+  height: 34px;
+  padding: 0 10px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  background: var(--bg-input, var(--bg-surface-2));
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+}
+.target-status-hit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--sem-positive, #22c55e);
+  background: var(--sem-positive-bg, rgba(34, 197, 94, 0.1));
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  border-radius: 6px;
+}
+.target-status-wait {
+  margin-top: 8px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+/* === Comparator Cart Simulator & Winner Highlights === */
+.compare-cart-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.ccs-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  background: var(--bg-surface-2, rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+}
+.ccs-label {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.ccs-val {
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+.ccs-val--muted {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  font-weight: 500;
+}
+.ccs-val--positive {
+  color: var(--sem-positive, #22c55e);
+}
+.compare-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.compare-cell-best {
+  background: var(--sem-positive-bg, rgba(34, 197, 94, 0.1)) !important;
+  box-shadow: inset 0 0 0 1px rgba(34, 197, 94, 0.25);
+}
+
+@media (max-width: 640px) {
+  .compare-cart-summary {
+    grid-template-columns: 1fr;
+  }
+  .target-price-form input[type="number"] {
+    font-size: 16px;
+  }
+}
