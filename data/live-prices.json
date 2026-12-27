@@ -18535,35 +18535,35 @@
         "MX": {
           "cur": "MXN",
           "reg": 96.81,
-          "curP": 96.81,
-          "sale": false,
-          "pct": 0,
-          "ends": null,
-          "low": 96.81,
-          "lowDate": "2026-12-25",
-          "lowPct": 0
+          "curP": 67.76,
+          "sale": true,
+          "pct": 30,
+          "ends": "2027-01-09T07:59:59Z",
+          "low": 67.76,
+          "lowDate": "2026-12-27",
+          "lowPct": 30
         },
         "PE": {
           "cur": "PEN",
           "reg": 11.5,
-          "curP": 11.5,
-          "sale": false,
-          "pct": 0,
-          "ends": null,
-          "low": 11.5,
-          "lowDate": "2026-12-25",
-          "lowPct": 0
+          "curP": 8.05,
+          "sale": true,
+          "pct": 30,
+          "ends": "2027-01-09T07:59:59Z",
+          "low": 8.05,
+          "lowDate": "2026-12-27",
+          "lowPct": 30
         },
         "US": {
           "cur": "USD",
           "reg": 4.99,
-          "curP": 4.99,
-          "sale": false,
-          "pct": 0,
-          "ends": null,
-          "low": 4.99,
-          "lowDate": "2026-12-25",
-          "lowPct": 0
+          "curP": 3.49,
+          "sale": true,
+          "pct": 30,
+          "ends": "2027-01-09T07:59:59Z",
+          "low": 3.49,
+          "lowDate": "2026-12-27",
+          "lowPct": 30
         }
       },
       "brHistory": [
@@ -25300,10 +25300,10 @@
     },
     "NS70010000083602": {
       "brReg": 99,
-      "brCurrent": 49.5,
-      "brOnSale": true,
-      "brDiscountPct": 50,
-      "brSaleEnds": "2026-12-27T07:59:59Z",
+      "brCurrent": 99,
+      "brOnSale": false,
+      "brDiscountPct": 0,
+      "brSaleEnds": null,
       "brLowestObserved": 49.5,
       "brLowestDate": "2026-12-25",
       "jpReg": 4000,
@@ -25317,10 +25317,10 @@
         "CO": {
           "cur": "COP",
           "reg": 69999,
-          "curP": 34999,
-          "sale": true,
-          "pct": 50,
-          "ends": "2026-12-27T07:59:59Z",
+          "curP": 69999,
+          "sale": false,
+          "pct": 0,
+          "ends": null,
           "low": 34999,
           "lowDate": "2026-12-25",
           "lowPct": 50
@@ -25328,10 +25328,10 @@
         "CL": {
           "cur": "CLP",
           "reg": 14999,
-          "curP": 7499,
-          "sale": true,
-          "pct": 50,
-          "ends": "2026-12-27T07:59:59Z",
+          "curP": 14999,
+          "sale": false,
+          "pct": 0,
+          "ends": null,
           "low": 7499,
           "lowDate": "2026-12-25",
           "lowPct": 50
@@ -25339,10 +25339,10 @@
         "MX": {
           "cur": "MXN",
           "reg": 499,
-          "curP": 249.5,
-          "sale": true,
-          "pct": 50,
-          "ends": "2026-12-27T07:59:59Z",
+          "curP": 499,
+          "sale": false,
+          "pct": 0,
+          "ends": null,
           "low": 249.5,
           "lowDate": "2026-12-25",
           "lowPct": 50
@@ -25350,10 +25350,10 @@
         "PE": {
           "cur": "PEN",
           "reg": 79.99,
-          "curP": 39.99,
-          "sale": true,
-          "pct": 50,
-          "ends": "2026-12-27T07:59:59Z",
+          "curP": 79.99,
+          "sale": false,
+          "pct": 0,
+          "ends": null,
           "low": 39.99,
           "lowDate": "2026-12-25",
           "lowPct": 50
@@ -25361,10 +25361,10 @@
         "US": {
           "cur": "USD",
           "reg": 29.99,
-          "curP": 14.99,
-          "sale": true,
-          "pct": 50,
-          "ends": "2026-12-27T07:59:59Z",
+          "curP": 29.99,
+          "sale": false,
+          "pct": 0,
+          "ends": null,
           "low": 14.99,
           "lowDate": "2026-12-25",
           "lowPct": 50
@@ -25375,6 +25375,11 @@
           "date": "2026-12-24",
           "price": 49.5,
           "note": "Promoção ativa eShop BR (-50%)"
+        },
+        {
+          "date": "2026-12-27",
+          "price": 99,
+          "note": "eShop BR (API Oficial)"
         }
       ],
       "jpHistory": [

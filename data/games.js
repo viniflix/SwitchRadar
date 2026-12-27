@@ -1,7 +1,7 @@
 /**
  * SwitchRadar — Catálogo (689 jogos + 11 passes avulsos)
  * Combina códigos online da Amazon.co.jp (370 verificados) + eShops oficiais com NSUIDs BR/JP para rastreio automático a cada 12h.
- * Atualizado em 2026-12-25.
+ * Atualizado em 2026-12-27.
  */
 window.CATALOG_GAMES = [
   {
@@ -22,7 +22,7 @@ window.CATALOG_GAMES = [
     "priceBr": 279.9,
     "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
     "rating": 4.4,
-    "reviews": 272,
+    "reviews": 283,
     "image": "https://images-fe.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81J5sQuALhL._AC_UL600_SR600,400_.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0H44PGMLZ",
     "priceHistory": [
@@ -50,6 +50,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5382,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5382,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -76,7 +81,7 @@ window.CATALOG_GAMES = [
     "priceBr": 329.9,
     "priceBrNote": "Preço oficial digital na Nintendo eShop Brasil",
     "rating": 4.8,
-    "reviews": 1362,
+    "reviews": 1374,
     "image": "https://images-fe.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81f5VzfYWtL._AC_UL600_SR600,400_.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0HGXBHWXG",
     "priceHistory": [
@@ -104,6 +109,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7182,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7182,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -129,8 +139,8 @@ window.CATALOG_GAMES = [
     "discountAmazonPct": 10,
     "priceBr": 389.9,
     "priceBrNote": "Preço oficial digital na eShop Brasil e Nuuvem",
-    "rating": 4.8,
-    "reviews": 2063,
+    "rating": 4.7,
+    "reviews": 2067,
     "image": "https://images-fe.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/91TToinyhKL._AC_UL600_SR600,400_.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0GQGDLC5D",
     "priceHistory": [
@@ -158,6 +168,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 8082,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 8082,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [
@@ -194,7 +209,7 @@ window.CATALOG_GAMES = [
     "priceBr": 279.9,
     "priceBrNote": "Preço oficial de lançamento na Nintendo eShop Brasil",
     "rating": 4.7,
-    "reviews": 1849,
+    "reviews": 1853,
     "image": "https://images-fe.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81SfDzqy9FL._AC_UL600_SR600,400_.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0GVXCDSVL",
     "priceHistory": [
@@ -222,6 +237,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5832,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5832,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -276,6 +296,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 8100,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 8100,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -302,7 +327,7 @@ window.CATALOG_GAMES = [
     "priceBr": 439.9,
     "priceBrNote": "Preço oficial da edição completa Switch 2 na eShop Brasil",
     "rating": 4.5,
-    "reviews": 276,
+    "reviews": 278,
     "image": "https://images-fe.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81mdneHm4BL._AC_UL600_SR600,400_.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0GH64M7M8",
     "priceHistory": [
@@ -330,6 +355,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7650,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7650,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -377,6 +407,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7700,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7700,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -426,6 +461,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7920,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7920,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -475,6 +515,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 8082,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 8082,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -501,7 +546,7 @@ window.CATALOG_GAMES = [
     "priceBr": 329.9,
     "priceBrNote": "Preço oficial digital na Nintendo eShop Brasil",
     "rating": 4.5,
-    "reviews": 276,
+    "reviews": 277,
     "image": "https://images-fe.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81+tB43gsaL._AC_UL600_SR600,400_.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0GRG1PFKY",
     "priceHistory": [
@@ -529,6 +574,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6282,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6282,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -555,7 +605,7 @@ window.CATALOG_GAMES = [
     "priceBr": 389.9,
     "priceBrNote": "Preço oficial padrão na Nintendo eShop Brasil",
     "rating": 4.6,
-    "reviews": 1376,
+    "reviews": 1378,
     "image": "https://images-fe.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81La8dRViXL._AC_UL600_SR600,400_.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0FLNH5GWJ",
     "priceHistory": [
@@ -583,6 +633,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7182,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7182,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -609,7 +664,7 @@ window.CATALOG_GAMES = [
     "priceBr": 389.9,
     "priceBrNote": "Não vendido na eShop BR (comparado com faixa AAA equivalente)",
     "rating": 4.4,
-    "reviews": 1772,
+    "reviews": 1778,
     "image": "https://images-fe.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/91YOHTSpDiL._AC_UL600_SR600,400_.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0FYM3GBZR",
     "priceHistory": [
@@ -632,6 +687,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 8082,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 8082,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -656,7 +716,7 @@ window.CATALOG_GAMES = [
     "priceBr": 299.9,
     "priceBrNote": "Faixa oficial Nintendo digital para títulos intermediários na eShop BR",
     "rating": 4.4,
-    "reviews": 369,
+    "reviews": 371,
     "image": "https://images-fe.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81ISokQ0oKL._AC_UL600_SR600,400_.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0GYCL2YMD",
     "priceHistory": [
@@ -679,6 +739,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5480,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5480,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -705,7 +770,7 @@ window.CATALOG_GAMES = [
     "priceBr": 439.9,
     "priceBrNote": "Edição completa Switch 2 (jogo base + expansão Jamboree TV)",
     "rating": 4.5,
-    "reviews": 527,
+    "reviews": 528,
     "image": "https://images-fe.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/919X2JkkaqL._AC_UL600_SR600,400_.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0F5GPB5DB",
     "priceHistory": [
@@ -728,6 +793,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 9100,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 9100,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [
@@ -787,6 +857,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4990,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4990,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -835,6 +910,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 990,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 990,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -883,6 +963,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7980,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7980,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -909,7 +994,7 @@ window.CATALOG_GAMES = [
     "priceBr": 389.9,
     "priceBrNote": "Não vendido na eShop BR (comparado com faixa AAA equivalente)",
     "rating": 4.4,
-    "reviews": 175,
+    "reviews": 177,
     "image": "https://images-fe.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81mpw0DOpCL._AC_UL600_SR600,400_.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0H44T27MZ",
     "priceHistory": [
@@ -932,6 +1017,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 9980,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 9980,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -979,6 +1069,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4990,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4990,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1004,8 +1099,8 @@ window.CATALOG_GAMES = [
     "discountAmazonPct": 0,
     "priceBr": 219.9,
     "priceBrNote": "Preço de referência na eShop Brasil (~US$ 39,99)",
-    "rating": 4.1,
-    "reviews": 8,
+    "rating": 4.3,
+    "reviews": 9,
     "image": "https://images-fe.ssl-images-amazon.com/images/I/81IWOB8OL0L._AC_UL600_SR600,400_.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0FBFP2KYW",
     "priceHistory": [
@@ -1028,6 +1123,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5489,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5489,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1077,6 +1177,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7920,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7920,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1126,6 +1231,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7678,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7678,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1175,6 +1285,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6930,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6930,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1224,6 +1339,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2481,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2481,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1249,8 +1369,8 @@ window.CATALOG_GAMES = [
     "discountAmazonPct": 7,
     "priceBr": 299,
     "priceBrNote": "Preço padrão digital na eShop Brasil (mais em conta no BR!)",
-    "rating": 4.4,
-    "reviews": 49,
+    "rating": 4.2,
+    "reviews": 50,
     "image": "https://images-fe.ssl-images-amazon.com/images/I/81oSUJfvlwL._AC_UL600_SR600,400_.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0G29VWC18",
     "priceHistory": [
@@ -1273,6 +1393,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 8289,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 8289,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1322,6 +1447,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7700,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7700,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1371,6 +1501,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7990,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7990,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1420,6 +1555,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 9020,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 9020,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1467,6 +1607,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3080,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3080,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1493,7 +1638,7 @@ window.CATALOG_GAMES = [
     "priceBr": 349.9,
     "priceBrNote": "Faixa oficial AAA Square Enix na eShop Brasil",
     "rating": 4.6,
-    "reviews": 2675,
+    "reviews": 2682,
     "image": "https://images-fe.ssl-images-amazon.com/images/I/81gAq-1LY0L._AC_UL600_SR600,400_.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0GKLX72KS",
     "priceHistory": [
@@ -1516,6 +1661,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 8778,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 8778,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1565,6 +1715,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1980,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1980,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1614,6 +1769,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2500,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2500,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1640,7 +1800,7 @@ window.CATALOG_GAMES = [
     "priceBr": 299,
     "priceBrNote": "Preço padrão na eShop BR (já caiu para ~R$ 199,34 em promoções!)",
     "rating": 4.6,
-    "reviews": 206,
+    "reviews": 207,
     "image": "https://images-fe.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81sfK+FCw5L._AC_UL600_SR600,400_.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0GRG2CL71",
     "priceHistory": [
@@ -1663,6 +1823,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7990,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7990,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1712,6 +1877,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2300,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2300,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1761,6 +1931,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4990,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4990,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1810,6 +1985,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4400,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4400,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1859,6 +2039,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3300,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3300,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1908,6 +2093,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7920,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7920,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -1957,6 +2147,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 8990,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 8990,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -2006,6 +2201,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 8678,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 8678,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -2055,6 +2255,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7678,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7678,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -2104,6 +2309,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6930,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6930,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -2153,6 +2363,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 600,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 600,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -2200,6 +2415,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3990,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3990,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -2249,6 +2469,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4950,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4950,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -2298,6 +2523,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7920,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7920,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -2347,6 +2577,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7480,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7480,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -2396,6 +2631,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5990,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5990,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -2445,6 +2685,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6578,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6578,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -2494,6 +2739,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6589,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6589,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -2543,6 +2793,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 8800,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 8800,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -2592,6 +2847,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 9020,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 9020,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -2639,6 +2899,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3960,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3960,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -2688,6 +2953,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 9020,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 9020,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -2784,6 +3054,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 8500,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 8500,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -2833,6 +3108,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6750,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6750,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [
@@ -2868,8 +3148,8 @@ window.CATALOG_GAMES = [
     "discountAmazonPct": 0,
     "priceBr": 439.9,
     "priceBrNote": "Edição completa Nintendo Switch 2 na eShop Brasil",
-    "rating": 4.7,
-    "reviews": 53,
+    "rating": 4.6,
+    "reviews": 54,
     "image": "https://images-fe.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61MoFAu1PfL._AC_UL600_SR600,400_.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0F5FZX7Z4",
     "priceHistory": [
@@ -2892,6 +3172,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 8900,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 8900,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [
@@ -2951,6 +3236,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 8678,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 8678,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [
@@ -3024,6 +3314,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6948,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6948,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [
@@ -3076,7 +3371,7 @@ window.CATALOG_GAMES = [
     "priceBr": 329.9,
     "priceBrNote": "Preço oficial padrão na Nintendo eShop Brasil",
     "rating": 4.7,
-    "reviews": 10474,
+    "reviews": 10475,
     "image": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_AnimalCrossingNewHorizons_image500w.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B084H8S45Q",
     "priceHistory": [
@@ -3099,6 +3394,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5859,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [
@@ -3134,7 +3434,7 @@ window.CATALOG_GAMES = [
     "discountAmazonPct": 14,
     "priceBr": 329.9,
     "priceBrNote": "Preço oficial padrão na Nintendo eShop Brasil",
-    "rating": 4.5,
+    "rating": 4.6,
     "reviews": 4937,
     "image": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_nswitch_splatoon3_old/1x1_NSwitch_Splatoon3_image500w.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B09Y1R9VG4",
@@ -3158,6 +3458,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5787,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5787,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [
@@ -3194,7 +3499,7 @@ window.CATALOG_GAMES = [
     "priceBr": 329.9,
     "priceBrNote": "Preço oficial padrão na Nintendo eShop Brasil",
     "rating": 4.6,
-    "reviews": 3045,
+    "reviews": 3046,
     "image": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_PokemonScarletViolet_Scarlet_enGB_image500w.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0B7ZVFK1G",
     "priceHistory": [
@@ -3217,6 +3522,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5787,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5787,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [
@@ -3302,7 +3612,7 @@ window.CATALOG_GAMES = [
     "priceBr": 329.9,
     "priceBrNote": "Preço oficial padrão na Nintendo eShop Brasil",
     "rating": 4.5,
-    "reviews": 14734,
+    "reviews": 14735,
     "image": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_PokemonLegendsArceus_EN_image500w.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B09CL41Z22",
     "priceHistory": [
@@ -3325,6 +3635,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5859,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -3351,7 +3666,7 @@ window.CATALOG_GAMES = [
     "priceBr": 349,
     "priceBrNote": "Preço oficial da versão Switch 1 na Nintendo eShop Brasil",
     "rating": 4.6,
-    "reviews": 536,
+    "reviews": 537,
     "image": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/pokemonlegendsza/1x1_NSwitch2_PokemonLegendsZA_KV_GB_en_image500w.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0FJXBF192",
     "priceHistory": [
@@ -3374,6 +3689,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7100,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7100,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [
@@ -3408,7 +3728,7 @@ window.CATALOG_GAMES = [
     "priceBr": 329.9,
     "priceBrNote": "Preço oficial padrão na Nintendo eShop Brasil",
     "rating": 4.4,
-    "reviews": 17816,
+    "reviews": 17819,
     "image": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_PokemonSword_enGB_image500w.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B07V2GNBRW",
     "priceHistory": [
@@ -3431,6 +3751,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5859,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [
@@ -3467,7 +3792,7 @@ window.CATALOG_GAMES = [
     "priceBr": 329.9,
     "priceBrNote": "Preço oficial padrão na Nintendo eShop Brasil",
     "rating": 4.4,
-    "reviews": 17816,
+    "reviews": 17819,
     "image": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_PokemonShield_enGB_image500w.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B07V6S8XCF",
     "priceHistory": [
@@ -3490,6 +3815,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5859,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [
@@ -3549,6 +3879,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5859,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -3598,6 +3933,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5859,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -3647,6 +3987,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5859,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -3691,6 +4036,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7980,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7980,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [
@@ -3727,7 +4077,7 @@ window.CATALOG_GAMES = [
     "priceBr": 329.9,
     "priceBrNote": "Preço oficial padrão na Nintendo eShop Brasil",
     "rating": 4.6,
-    "reviews": 4697,
+    "reviews": 4700,
     "image": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_SuperMarioOdyssey_Alt01_image500w.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B075K69SYN",
     "priceHistory": [
@@ -3750,6 +4100,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5859,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -3776,7 +4131,7 @@ window.CATALOG_GAMES = [
     "priceBr": 329.9,
     "priceBrNote": "Preço oficial padrão na Nintendo eShop Brasil",
     "rating": 4.5,
-    "reviews": 5606,
+    "reviews": 5607,
     "image": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_SuperMarioBrosWonder_image500w.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0C89BS2LV",
     "priceHistory": [
@@ -3799,6 +4154,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5787,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5787,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -3848,6 +4208,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5859,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -3897,6 +4262,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5787,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5787,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -3922,8 +4292,8 @@ window.CATALOG_GAMES = [
     "discountAmazonPct": 10,
     "priceBr": 329.9,
     "priceBrNote": "Preço oficial padrão na Nintendo eShop Brasil",
-    "rating": 4.4,
-    "reviews": 4346,
+    "rating": 4.5,
+    "reviews": 4349,
     "image": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_SuperMarioMaker2_image500w.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B07R67H97F",
     "priceHistory": [
@@ -3946,6 +4316,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5859,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -3995,6 +4370,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5859,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -4122,6 +4502,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5787,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5787,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -4275,7 +4660,7 @@ window.CATALOG_GAMES = [
     "priceBr": 329.9,
     "priceBrNote": "Preço oficial da versão Switch 1 na Nintendo eShop Brasil",
     "rating": 4.7,
-    "reviews": 3267,
+    "reviews": 3270,
     "image": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/wii_u_20/SQ_WiiU_TheLegendOfZeldaBreathOfTheWild_image500w.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B01MZBJ3N0",
     "priceHistory": [
@@ -4298,6 +4683,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6840,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6840,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [
@@ -4366,6 +4756,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5859,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -4454,6 +4849,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6759,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6759,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -4542,6 +4942,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6840,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6840,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [
@@ -4601,6 +5006,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5778,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5778,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -4650,6 +5060,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5859,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -4699,6 +5114,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5796,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5796,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -4725,7 +5145,7 @@ window.CATALOG_GAMES = [
     "priceBr": 219,
     "priceBrNote": "Preço oficial digital na Nintendo eShop Brasil",
     "rating": 4.4,
-    "reviews": 8012,
+    "reviews": 8014,
     "image": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_NintendoSwitchSports_2024_image500w.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B09RWPG2PT",
     "priceHistory": [
@@ -4748,6 +5168,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3825,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3825,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -4813,7 +5238,7 @@ window.CATALOG_GAMES = [
     "priceBr": 299,
     "priceBrNote": "Preço oficial na Nintendo eShop Brasil",
     "rating": 4.3,
-    "reviews": 11906,
+    "reviews": 11907,
     "image": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_Splatoon2_image500w.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0716XSM8Y",
     "priceHistory": [
@@ -4836,6 +5261,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5859,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [
@@ -4864,12 +5294,12 @@ window.CATALOG_GAMES = [
     "language": "en",
     "languageNote": "Multi-idioma global (Inglês, Espanhol, Japonês; recebeu patch gratuito de performance no Switch 2)",
     "releaseYear": 2017,
-    "priceJpy": 5920,
+    "priceJpy": 5859,
     "listPriceJpy": 6578,
-    "discountAmazonPct": 10,
+    "discountAmazonPct": 11,
     "priceBr": 299,
     "priceBrNote": "Preço oficial na Nintendo eShop Brasil",
-    "rating": 4.2,
+    "rating": 4.1,
     "reviews": 980,
     "image": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_Arms_image500w.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B06Y64HNN6",
@@ -4883,6 +5313,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-23",
         "jpy": 5920,
         "note": "Desconto Amazon JP (-10%)"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5859,
+        "note": "Queda Amazon JP (-1%)"
       }
     ],
     "dlcs": [],
@@ -4932,6 +5367,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4878,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4878,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -4958,7 +5398,7 @@ window.CATALOG_GAMES = [
     "priceBr": 184,
     "priceBrNote": "Preço base na eShop BR (frequentemente entra em promoção por menos de R$ 50 na eShop BR!)",
     "rating": 4.5,
-    "reviews": 22188,
+    "reviews": 22189,
     "image": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MonsterHunterRise_image500w.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B08KYMGCJW",
     "priceHistory": [
@@ -4981,6 +5421,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3546,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3546,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [
@@ -5038,6 +5483,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2655,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2655,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -5082,6 +5532,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4437,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4437,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -5107,7 +5562,7 @@ window.CATALOG_GAMES = [
     "priceBr": 149.95,
     "priceBrNote": "Preço oficial na Nintendo eShop Brasil",
     "rating": 4.5,
-    "reviews": 1961,
+    "reviews": 1962,
     "image": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_Minecraft_image500w.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B08M4Q56YQ",
     "priceHistory": [
@@ -5130,6 +5585,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3960,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3960,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -5156,7 +5616,7 @@ window.CATALOG_GAMES = [
     "priceBr": 55.99,
     "priceBrNote": "Preço oficial na eShop Brasil (praticamente empate com o Japão)",
     "rating": 4.4,
-    "reviews": 782,
+    "reviews": 783,
     "image": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_Undertale_image500w.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B07H8HXNWD",
     "priceHistory": [
@@ -5179,6 +5639,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1458,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1458,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -5228,6 +5693,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2493,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2493,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -5277,6 +5747,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2241,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2241,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -5361,6 +5836,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6390,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6390,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -5405,6 +5885,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5859,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [
@@ -5433,13 +5918,13 @@ window.CATALOG_GAMES = [
     "language": "en",
     "languageNote": "Inclui Inglês na versão japonesa (confirmado via catálogo Nintendo JP)",
     "releaseYear": 2017,
-    "priceJpy": 5670,
+    "priceJpy": 5859,
     "listPriceJpy": 6578,
-    "discountAmazonPct": 0,
+    "discountAmazonPct": 11,
     "priceBr": 329.9,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
     "rating": 4.6,
-    "reviews": 2894,
+    "reviews": 2896,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/3c8bcc44a8434784853b0be64f71db5e_1024",
     "amazonUrl": "https://www.amazon.co.jp/dp/B01MTASBY4",
     "priceHistory": [
@@ -5457,6 +5942,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5670,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5859,
+        "note": "Reajuste Amazon JP (+3.3%)"
       }
     ],
     "dlcs": [
@@ -5500,7 +5990,7 @@ window.CATALOG_GAMES = [
     "priceBr": 329.9,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
     "rating": 4.5,
-    "reviews": 937,
+    "reviews": 939,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/d03c4d51cd3b4a7c8fcecb3a3905db6f_1024",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0CXH9LC56",
     "priceHistory": [
@@ -5518,6 +6008,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5909,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5909,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -5562,6 +6057,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5909,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5909,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -5640,6 +6140,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5787,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5787,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -5684,6 +6189,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7047,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7047,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -5728,6 +6238,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5859,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -5772,6 +6287,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6500,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6500,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -5816,6 +6336,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6759,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6759,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -5860,6 +6385,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5859,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -5948,6 +6478,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7821,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7821,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [
@@ -6045,6 +6580,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5859,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -6089,6 +6629,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7749,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7749,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [
@@ -6147,6 +6692,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4428,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4428,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -6191,6 +6741,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6500,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6500,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -6235,6 +6790,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5787,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5787,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [
@@ -6289,6 +6849,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6759,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6759,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -6333,6 +6898,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3825,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3825,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -6377,6 +6947,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5778,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5778,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -6421,6 +6996,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6578,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6578,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -6465,6 +7045,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5859,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -6509,6 +7094,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7821,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7821,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -6535,7 +7125,7 @@ window.CATALOG_GAMES = [
     "priceBr": 329.9,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
     "rating": 4.3,
-    "reviews": 7501,
+    "reviews": 7502,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/5f01ffb96c6e49c78a303e060597e7cc_1024",
     "amazonUrl": "https://www.amazon.co.jp/dp/B09CL4BPWT",
     "priceHistory": [
@@ -6553,6 +7143,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5859,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -6592,6 +7187,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5778,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5778,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -6636,6 +7236,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5859,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -6675,6 +7280,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7047,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7047,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -6769,7 +7379,7 @@ window.CATALOG_GAMES = [
     "priceBr": 279.9,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
     "rating": 4.4,
-    "reviews": 2636,
+    "reviews": 2638,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/962bff7dc4de4973bc182656e57607ab_1024",
     "amazonUrl": "https://www.amazon.co.jp/dp/B08WWHZ4ZR",
     "priceHistory": [
@@ -6787,6 +7397,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4878,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4878,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -6831,6 +7446,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4806,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4806,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -7147,6 +7767,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1755,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1755,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -7220,6 +7845,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7678,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7678,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -7264,6 +7894,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5940,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5940,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -7342,6 +7977,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6840,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6840,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -7368,7 +8008,7 @@ window.CATALOG_GAMES = [
     "priceBr": 299.9,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
     "rating": 4.5,
-    "reviews": 974,
+    "reviews": 975,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/55b280a3e3964d1bb01c39142e42f217_1024",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0D725TP6W",
     "priceHistory": [
@@ -7386,6 +8026,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5868,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5868,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -7430,6 +8075,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4365,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4365,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -7474,6 +8124,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6804,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6804,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -7620,6 +8275,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4203,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4203,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -7659,6 +8319,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6912,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6912,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -7732,6 +8397,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7480,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7480,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -7839,6 +8509,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1782,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1782,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -7883,6 +8558,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3609,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3609,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -7956,6 +8636,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1764,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1764,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -8034,6 +8719,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5859,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -8146,6 +8836,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1332,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1332,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -8190,6 +8885,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1791,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1791,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [
@@ -8237,6 +8937,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3123,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3123,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -8310,6 +9015,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2241,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2241,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -8335,8 +9045,8 @@ window.CATALOG_GAMES = [
     "discountAmazonPct": 0,
     "priceBr": 24.99,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": 4.4,
-    "reviews": 352,
+    "rating": 4.5,
+    "reviews": 354,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/837e15dbaffa4b51b16baa7ba332114b_1024",
     "amazonUrl": "https://www.amazon.co.jp/dp/B07CZHRDG2",
     "priceHistory": [
@@ -8354,6 +9064,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1350,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1350,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -8393,6 +9108,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1953,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1953,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -8432,6 +9152,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1413,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1413,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -8544,6 +9269,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 449,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 449,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -8583,6 +9313,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1953,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1953,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -8865,6 +9600,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2916,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2916,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -8904,6 +9644,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6050,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6050,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -8948,6 +9693,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3870,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3870,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": []
@@ -8973,8 +9723,8 @@ window.CATALOG_GAMES = [
     "discountAmazonPct": 0,
     "priceBr": 18.5,
     "priceBrNote": "Preço oficial sincronizado da Nintendo eShop Brasil",
-    "rating": 3.7,
-    "reviews": 115,
+    "rating": 3.8,
+    "reviews": 116,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/d4514003eca342e6b883c9568cf3738e_1024",
     "amazonUrl": "https://www.amazon.co.jp/dp/B09GW2HFJ3",
     "priceHistory": [
@@ -8987,6 +9737,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 468,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 468,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -9482,6 +10237,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2691,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2691,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -9697,6 +10457,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2223,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2223,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -9772,6 +10537,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 450,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 450,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -9847,6 +10617,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1350,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1350,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -9957,6 +10732,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1854,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1854,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -11642,6 +12422,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 747,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 747,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -11822,6 +12607,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1332,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1332,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -12072,6 +12862,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5913,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5913,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -12497,6 +13292,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1242,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1242,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -12922,6 +13722,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 900,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 900,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -12962,6 +13767,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2052,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2052,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -13737,6 +14547,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3402,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3402,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -14232,6 +15047,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1440,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1440,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -14307,6 +15127,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2124,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2124,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -14487,6 +15312,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5328,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5328,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -14562,6 +15392,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1980,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1980,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -14742,6 +15577,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3870,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3870,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -15027,6 +15867,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1791,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1791,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -16117,6 +16962,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1332,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1332,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -16752,6 +17602,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4878,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4878,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -17247,6 +18102,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1683,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1683,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -18302,6 +19162,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1368,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1368,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -18937,6 +19802,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2640,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2640,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -18977,6 +19847,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1800,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1800,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -19927,6 +20802,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1593,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1593,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -19950,7 +20830,7 @@ window.CATALOG_GAMES = [
     "priceBr": 329.9,
     "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
     "rating": 4.6,
-    "reviews": 56,
+    "reviews": 58,
     "image": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120066/7d6e7c83146a7a07c7cda9f968c0719274e4f8f42a82fca55a6621fefa11498c",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0H7G3NZWV",
     "priceHistory": [
@@ -19963,6 +20843,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7678,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7678,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20001,6 +20886,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 9700,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 9700,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20027,7 +20917,7 @@ window.CATALOG_GAMES = [
     "priceBr": 389.9,
     "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
     "rating": 4.4,
-    "reviews": 66,
+    "reviews": 67,
     "image": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000122671/add8d8cd406bb48c3b28f65199d65a4b376d2f37ef9c108737669f715eddc6b6",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0H44ZT64P",
     "priceHistory": [
@@ -20040,6 +20930,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7578,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7578,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20079,6 +20974,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 8150,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 8150,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20118,6 +21018,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3990,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3990,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20144,7 +21049,7 @@ window.CATALOG_GAMES = [
     "priceBr": 219.9,
     "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
     "rating": 4.5,
-    "reviews": 1657,
+    "reviews": 1667,
     "image": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000122818/6668b150bec462837d53488dfb436309f6200fa5e1135bcbd4b65c2705f4bfc9",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0GVXGXD1G",
     "priceHistory": [
@@ -20157,6 +21062,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5850,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5850,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20183,7 +21093,7 @@ window.CATALOG_GAMES = [
     "priceBr": 329.9,
     "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
     "rating": 4.7,
-    "reviews": 586,
+    "reviews": 587,
     "image": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000116663/705790439582a45b2a6b80ed76bd89bc02760c45da31bfedb50c8fc3d96673dc",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0GJ335NBR",
     "priceHistory": [
@@ -20196,6 +21106,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6390,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6390,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20215,13 +21130,13 @@ window.CATALOG_GAMES = [
     "language": "en",
     "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
     "releaseYear": 2025,
-    "priceJpy": 6408,
+    "priceJpy": 7128,
     "listPriceJpy": 6408,
     "discountAmazonPct": 0,
     "priceBr": 359.9,
     "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
-    "rating": 4.6,
-    "reviews": 111,
+    "rating": 4.7,
+    "reviews": 112,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/05dc24cb6815433c83a05c0f1d6717c8_1024",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0FXL2G436",
     "priceHistory": [
@@ -20234,6 +21149,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6408,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7128,
+        "note": "Reajuste Amazon JP (+11.2%)"
       }
     ],
     "dlcs": [],
@@ -20272,6 +21192,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6264,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6264,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20297,7 +21222,7 @@ window.CATALOG_GAMES = [
     "priceBr": 214.9,
     "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
     "rating": 4.6,
-    "reviews": 121,
+    "reviews": 122,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/99d9e0b44f0842739a9927e99d5e2a29_1024",
     "amazonUrl": "https://www.amazon.co.jp/dp/B09H315R26",
     "priceHistory": [
@@ -20310,6 +21235,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3636,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3636,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20348,6 +21278,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2000,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2000,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20385,6 +21320,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2000,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2000,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20408,8 +21348,8 @@ window.CATALOG_GAMES = [
     "discountAmazonPct": 0,
     "priceBr": 389.9,
     "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
-    "rating": 4.6,
-    "reviews": 600,
+    "rating": 4.7,
+    "reviews": 601,
     "image": "store/software/switch/70070000030770/0acaf709e29c57e125e90032853562562843757d238fec2815a52ec0409c6fd1",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0FPWB2L38",
     "priceHistory": [
@@ -20422,6 +21362,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7182,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7182,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20460,6 +21405,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1332,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1332,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20485,7 +21435,7 @@ window.CATALOG_GAMES = [
     "priceBr": 279.9,
     "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
     "rating": 4.6,
-    "reviews": 655,
+    "reviews": 656,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/2092fcb91b1e4dd2a66c6cbe7bce3700_1024",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0DK8RWB5X",
     "priceHistory": [
@@ -20498,6 +21448,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6578,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6578,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20536,6 +21491,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2646,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2646,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20575,6 +21535,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1980,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1980,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20614,6 +21579,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3816,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3816,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20637,8 +21607,8 @@ window.CATALOG_GAMES = [
     "discountAmazonPct": 11,
     "priceBr": 199.9,
     "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
-    "rating": 4.3,
-    "reviews": 231,
+    "rating": 4.2,
+    "reviews": 232,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/e1e4401fde984a0fa758804d4162e70e_1024",
     "amazonUrl": "https://www.amazon.co.jp/dp/B08PQ3W8BP",
     "priceHistory": [
@@ -20651,6 +21621,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3420,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3420,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20690,6 +21665,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2835,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2835,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20729,6 +21709,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 8019,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 8019,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20768,6 +21753,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4698,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4698,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20805,6 +21795,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5940,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5940,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20844,6 +21839,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2439,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2439,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20883,6 +21883,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 423,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 423,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20922,6 +21927,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6732,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6732,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20959,6 +21969,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1782,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1782,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -20998,6 +22013,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2718,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2718,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -21035,6 +22055,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3200,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3200,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -21074,6 +22099,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4797,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4797,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -21100,7 +22130,7 @@ window.CATALOG_GAMES = [
     "priceBr": 329.9,
     "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
     "rating": 4.4,
-    "reviews": 713,
+    "reviews": 714,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/5cab3c66aa544f8dbed56d2a650c0f3a_1024",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0DKWDXPKF",
     "priceHistory": [
@@ -21113,6 +22143,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6840,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6840,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -21151,6 +22186,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7443,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7443,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -21190,6 +22230,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2646,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2646,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -21229,6 +22274,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4752,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4752,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -21268,6 +22318,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2376,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2376,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -21294,7 +22349,7 @@ window.CATALOG_GAMES = [
     "priceBr": 339.9,
     "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
     "rating": 4.6,
-    "reviews": 2675,
+    "reviews": 2682,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/4858d82059fa42c5a632ce2548894cec_1024",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0GKLVW8YZ",
     "priceHistory": [
@@ -21307,6 +22362,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 8778,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 8778,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -21346,6 +22406,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2934,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2934,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -21385,6 +22450,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5085,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5085,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -21424,6 +22494,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4400,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4400,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -21463,6 +22538,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2655,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2655,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -21502,6 +22582,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1098,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1098,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -21528,7 +22613,7 @@ window.CATALOG_GAMES = [
     "priceBr": 194.9,
     "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
     "rating": 4.3,
-    "reviews": 1081,
+    "reviews": 1082,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/da2cb69877e84953b74798144d91d71e_1024",
     "amazonUrl": "https://www.amazon.co.jp/dp/B08WWHSZZD",
     "priceHistory": [
@@ -21541,6 +22626,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3897,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3897,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -21567,7 +22657,7 @@ window.CATALOG_GAMES = [
     "priceBr": 194.9,
     "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
     "rating": 4.3,
-    "reviews": 1081,
+    "reviews": 1082,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/0971dbac1bf44fa1b7fb9a1f3357002a_1024",
     "amazonUrl": "https://www.amazon.co.jp/dp/B08WWC21R5",
     "priceHistory": [
@@ -21580,6 +22670,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3897,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3897,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -21619,6 +22714,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4401,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4401,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -21658,6 +22758,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6840,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6840,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -21697,6 +22802,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4806,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4806,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -21736,6 +22846,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5859,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -21775,6 +22890,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5085,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5085,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -21814,6 +22934,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6600,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6600,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -21853,6 +22978,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2241,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2241,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -21892,6 +23022,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1791,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1791,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -21931,6 +23066,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1764,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1764,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -21970,6 +23110,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5995,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5995,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -22008,6 +23153,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2970,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2970,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -22047,6 +23197,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2547,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2547,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -22086,6 +23241,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4400,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4400,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -22125,6 +23285,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1764,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1764,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -22164,6 +23329,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6489,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6489,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -22203,6 +23373,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1764,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1764,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -22242,6 +23417,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1764,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1764,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -22281,6 +23461,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5478,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5478,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -22320,6 +23505,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1098,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1098,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -22359,6 +23549,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7623,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7623,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -22398,6 +23593,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1755,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1755,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -22432,6 +23632,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2709,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2709,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -22465,6 +23670,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2241,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2241,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -22498,6 +23708,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1980,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1980,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -22524,7 +23739,7 @@ window.CATALOG_GAMES = [
     "priceBr": 199.5,
     "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
     "rating": 4.1,
-    "reviews": 1027,
+    "reviews": 1029,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/006722a9569644799dca8eadcb3d4992_1024",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0BHS8C46Y",
     "priceHistory": [
@@ -22532,6 +23747,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4491,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4491,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -22565,6 +23785,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7678,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7678,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -22599,6 +23824,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3960,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3960,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -22633,6 +23863,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6660,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6660,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -22667,6 +23902,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1834,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1834,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -22701,6 +23941,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1791,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1791,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -22734,6 +23979,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3519,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3519,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -22760,7 +24010,7 @@ window.CATALOG_GAMES = [
     "priceBr": 114.9,
     "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
     "rating": 4.1,
-    "reviews": 493,
+    "reviews": 494,
     "image": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/39732f5e9185493a9296da0afbcf03cf_1024",
     "amazonUrl": "https://www.amazon.co.jp/dp/B074ZDJCHH",
     "priceHistory": [
@@ -22768,6 +24018,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2970,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2970,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -22802,6 +24057,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1755,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1755,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -22836,6 +24096,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1791,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1791,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -22869,6 +24134,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 864,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 864,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -22903,6 +24173,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2223,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2223,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -22936,6 +24211,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1650,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1650,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -22970,6 +24250,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1782,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1782,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -23004,6 +24289,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1098,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1098,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -23038,6 +24328,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4990,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4990,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -23072,6 +24367,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3519,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3519,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -23106,6 +24406,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2718,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2718,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -23139,6 +24444,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3546,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3546,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -23172,6 +24482,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4950,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4950,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -23206,6 +24521,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7678,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7678,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -23240,6 +24560,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2990,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2990,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -23274,6 +24599,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1431,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1431,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -23308,6 +24638,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2691,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2691,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -23342,6 +24677,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2655,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2655,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -23376,6 +24716,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6840,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6840,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -23409,6 +24754,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6840,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6840,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -23443,6 +24793,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4041,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4041,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -23477,6 +24832,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4400,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4400,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -23511,6 +24871,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2691,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2691,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -23544,6 +24909,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3519,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3519,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -23578,6 +24948,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2000,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2000,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -23612,6 +24987,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 909,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 909,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -23646,6 +25026,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3168,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3168,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -23679,6 +25064,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2916,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2916,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -23713,6 +25103,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1368,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1368,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -23747,6 +25142,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 660,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 660,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -23781,6 +25181,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5500,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5500,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -23814,6 +25219,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2990,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2990,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -23847,6 +25257,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6578,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6578,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -23881,6 +25296,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6930,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6930,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -23914,6 +25334,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6980,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6980,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -23948,6 +25373,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1764,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1764,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -23982,6 +25412,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3942,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3942,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -24015,6 +25450,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2800,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2800,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -24049,6 +25489,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5478,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5478,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -24082,6 +25527,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6500,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6500,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -24115,6 +25565,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2700,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2700,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -24149,6 +25604,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5940,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5940,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -24182,6 +25642,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5679,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5679,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -24215,6 +25680,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2952,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2952,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -24249,6 +25719,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1944,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1944,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -24283,6 +25758,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4800,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4800,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -24317,6 +25797,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1521,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1521,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -24351,6 +25836,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5859,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -24384,6 +25874,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1809,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1809,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -24417,6 +25912,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3663,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3663,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -24451,6 +25951,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1422,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1422,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -24484,6 +25989,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2691,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2691,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -24518,6 +26028,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5328,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5328,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -24551,6 +26066,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6840,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6840,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -24584,6 +26104,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1818,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1818,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -24618,6 +26143,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5391,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5391,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -24651,6 +26181,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 899,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 899,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -24685,6 +26220,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 8712,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 8712,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -24718,6 +26258,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1044,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1044,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -24752,6 +26297,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3278,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3278,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -24785,6 +26335,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 450,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 450,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -24819,6 +26374,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2300,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2300,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -24853,6 +26413,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 891,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 891,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -24887,6 +26452,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1755,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1755,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -24921,6 +26491,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6589,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6589,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -24940,9 +26515,9 @@ window.CATALOG_GAMES = [
     "language": "en",
     "languageNote": "Disponível na eShop Brasil e Japão — verifique idiomas na página da eShop antes de comprar",
     "releaseYear": 2024,
-    "priceJpy": 4730,
+    "priceJpy": 4257,
     "listPriceJpy": 4730,
-    "discountAmazonPct": 0,
+    "discountAmazonPct": 10,
     "priceBr": 229.9,
     "priceBrNote": "Preço padrão oficial na Nintendo eShop Brasil",
     "rating": 3.6,
@@ -24954,6 +26529,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4730,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4257,
+        "note": "Queda Amazon JP (-10%)"
       }
     ],
     "dlcs": [],
@@ -24987,6 +26567,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4950,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4950,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -25021,6 +26606,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3564,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3564,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -25055,6 +26645,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6660,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6660,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -25089,6 +26684,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4378,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4378,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -25123,6 +26723,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6490,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6490,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -25157,6 +26762,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6840,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6840,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -25190,6 +26800,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5868,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5868,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -25224,6 +26839,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4878,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4878,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -25258,6 +26878,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1953,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1953,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -25292,6 +26917,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2970,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2970,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -25325,6 +26955,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2916,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2916,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -25359,6 +26994,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7542,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7542,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -25392,6 +27032,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5040,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5040,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -25426,6 +27071,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5489,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5489,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -25460,6 +27110,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3123,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3123,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -25494,6 +27149,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1791,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1791,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -25528,6 +27188,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4950,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4950,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -25562,6 +27227,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6050,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6050,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -25596,6 +27266,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4923,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4923,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -25630,6 +27305,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1161,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1161,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -25664,6 +27344,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 630,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 630,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -25698,6 +27383,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4878,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4878,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -25732,6 +27422,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5679,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5679,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -25766,6 +27461,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 2925,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 2925,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -25800,6 +27500,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7678,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7678,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -25834,6 +27539,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 450,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 450,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -25868,6 +27578,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7480,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7480,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -25901,6 +27616,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6660,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6660,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -25935,6 +27655,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 8980,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 8980,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -25968,6 +27693,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5859,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -26002,6 +27732,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5346,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5346,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -26035,6 +27770,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6840,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6840,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -26068,6 +27808,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4389,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4389,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -26101,6 +27846,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 6930,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 6930,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -26135,6 +27885,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7920,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7920,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -26169,6 +27924,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 5859,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 5859,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -26202,6 +27962,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 4887,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 4887,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -26236,6 +28001,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 3780,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 3780,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -26270,6 +28040,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1341,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1341,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -26304,6 +28079,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1980,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1980,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -26338,6 +28118,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 7641,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 7641,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -26372,6 +28157,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 693,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 693,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -26406,6 +28196,11 @@ window.CATALOG_GAMES = [
         "date": "2026-12-25",
         "jpy": 1368,
         "note": "Curadoria Amazon JP"
+      },
+      {
+        "date": "2026-12-27",
+        "jpy": 1368,
+        "note": "Verificado Amazon JP"
       }
     ],
     "dlcs": [],
@@ -26423,10 +28218,10 @@ window.STANDALONE_PASSES = [
     "title": "Fire Emblem Senshi Expansion Pass",
     "type": "Expansion Pass",
     "rankJp": 4,
-    "priceJpy": 3834,
+    "priceJpy": 3960,
     "priceBr": 179.9,
     "rating": 3.8,
-    "reviews": 1018,
+    "reviews": 1024,
     "image": "https://images-fe.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81FjiLy3lYL._AC_UL600_SR600,400_.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0HN4GF4QC",
     "note": "Passe de expansão completo em código online"
@@ -26468,7 +28263,7 @@ window.STANDALONE_PASSES = [
     "priceJpy": 1000,
     "priceBr": 54.9,
     "rating": 4.5,
-    "reviews": 75,
+    "reviews": 76,
     "image": "https://images-fe.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71teiQztSaL._AC_UL600_SR600,400_.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0H44PBK5C",
     "note": "Melhorias de resolução e FPS para o Switch 2"
@@ -26496,7 +28291,7 @@ window.STANDALONE_PASSES = [
     "priceJpy": 1000,
     "priceBr": 54.9,
     "rating": 4.4,
-    "reviews": 66,
+    "reviews": 67,
     "image": "https://images-fe.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71dOcYi3XZL._AC_UL600_SR600,400_.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0H44S6TPN",
     "note": "Melhorias de resolução e FPS para o Switch 2"
@@ -26510,7 +28305,7 @@ window.STANDALONE_PASSES = [
     "priceJpy": 1100,
     "priceBr": 54.9,
     "rating": 4.6,
-    "reviews": 56,
+    "reviews": 58,
     "image": "https://images-fe.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81NorisrT0L._AC_UL600_SR600,400_.jpg",
     "amazonUrl": "https://www.amazon.co.jp/dp/B0H7GBLYHF",
     "note": "Atualização Switch 2 para Fit Boxing 3"
