@@ -2392,7 +2392,7 @@
 
             ${(() => {
               const fmtObsDate = (iso) => (iso ? iso.split('-').reverse().join('/') : '');
-              const jpLowBrl = g.jpLowestObserved ? calculateBrl(g.jpLowestObserved, state.rate, state.fees).totalBrl : null;
+              const jpLowBrl = g.jpLowestObserved ? convertJpyToBrl(g.jpLowestObserved, state.rate, state.fees).totalBrl : null;
               const lows = [];
               if (g.brLowestObserved) {
                 lows.push(`<div class="history-low-pill"><span class="hlp-label">Menor visto · eShop BR</span><strong class="hlp-val">${formatBRL(g.brLowestObserved)}</strong>${g.brLowestDate ? `<span class="hlp-meta">${fmtObsDate(g.brLowestDate)}</span>` : ''}</div>`);
