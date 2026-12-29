@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-29T02:52:06.267Z",
+  "updatedAt": "2026-12-29T16:22:31.316Z",
   "ptaxSnapshot": {
-    "ptax": 0.03488,
-    "ptaxDate": "2026-12-28 13:04:12.124766"
+    "ptax": 0.03492,
+    "ptaxDate": "2026-12-29 13:07:21.339198"
   },
   "fxSnapshot": {
     "updatedAt": "Tue, 29 Dec 2026 00:02:31 +0000",
@@ -21,30 +21,30 @@
   },
   "stats": {
     "totalGames": 689,
-    "brSynced": 600,
+    "brSynced": 675,
     "jpSynced": 625,
-    "brActiveSales": 309,
-    "jpActiveSales": 262,
+    "brActiveSales": 340,
+    "jpActiveSales": 265,
     "americas": {
       "CO": {
-        "synced": 531,
-        "activeSales": 265
+        "synced": 643,
+        "activeSales": 320
       },
       "CL": {
-        "synced": 576,
-        "activeSales": 297
+        "synced": 643,
+        "activeSales": 323
       },
       "MX": {
-        "synced": 500,
-        "activeSales": 257
+        "synced": 675,
+        "activeSales": 340
       },
       "PE": {
-        "synced": 531,
-        "activeSales": 269
+        "synced": 643,
+        "activeSales": 324
       },
       "US": {
-        "synced": 650,
-        "activeSales": 331
+        "synced": 675,
+        "activeSales": 343
       }
     }
   },
@@ -4208,12 +4208,12 @@
       "brLowestObserved": 59.8,
       "brLowestDate": "2026-12-25",
       "jpReg": 3960,
-      "jpCurrent": 3960,
-      "jpOnSale": false,
-      "jpDiscountPct": 0,
-      "jpSaleEnds": null,
-      "jpLowestObserved": 3960,
-      "jpLowestDate": "2026-12-25",
+      "jpCurrent": 1980,
+      "jpOnSale": true,
+      "jpDiscountPct": 50,
+      "jpSaleEnds": "2027-01-24T14:59:59Z",
+      "jpLowestObserved": 1980,
+      "jpLowestDate": "2026-12-29",
       "americas": {
         "CO": {
           "cur": "COP",
@@ -4283,6 +4283,11 @@
           "date": "2026-12-24",
           "price": 3960,
           "note": "eShop JP (API Oficial)"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 1980,
+          "note": "Promoção ativa eShop JP (-50%)"
         }
       ]
     },
@@ -27040,10 +27045,10 @@
     },
     "NS70010000099097": {
       "brReg": 18.45,
-      "brCurrent": 11.99,
-      "brOnSale": true,
-      "brDiscountPct": 35,
-      "brSaleEnds": "2026-12-29T07:59:59Z",
+      "brCurrent": 18.45,
+      "brOnSale": false,
+      "brDiscountPct": 0,
+      "brSaleEnds": null,
       "brLowestObserved": 11.99,
       "brLowestDate": "2026-12-25",
       "jpReg": 580,
@@ -27057,10 +27062,10 @@
         "CO": {
           "cur": "COP",
           "reg": 15200,
-          "curP": 8600,
-          "sale": true,
-          "pct": 43,
-          "ends": "2026-12-29T07:59:59Z",
+          "curP": 15200,
+          "sale": false,
+          "pct": 0,
+          "ends": null,
           "low": 8600,
           "lowDate": "2026-12-25",
           "lowPct": 43
@@ -27068,10 +27073,10 @@
         "CL": {
           "cur": "CLP",
           "reg": 3399,
-          "curP": 1990,
-          "sale": true,
-          "pct": 41,
-          "ends": "2026-12-29T07:59:59Z",
+          "curP": 3399,
+          "sale": false,
+          "pct": 0,
+          "ends": null,
           "low": 1990,
           "lowDate": "2026-12-25",
           "lowPct": 41
@@ -27079,10 +27084,10 @@
         "MX": {
           "cur": "MXN",
           "reg": 89,
-          "curP": 44.5,
-          "sale": true,
-          "pct": 50,
-          "ends": "2026-12-29T07:59:59Z",
+          "curP": 89,
+          "sale": false,
+          "pct": 0,
+          "ends": null,
           "low": 44.5,
           "lowDate": "2026-12-25",
           "lowPct": 50
@@ -27090,10 +27095,10 @@
         "PE": {
           "cur": "PEN",
           "reg": 17.5,
-          "curP": 8.75,
-          "sale": true,
-          "pct": 50,
-          "ends": "2026-12-29T07:59:59Z",
+          "curP": 17.5,
+          "sale": false,
+          "pct": 0,
+          "ends": null,
           "low": 8.75,
           "lowDate": "2026-12-25",
           "lowPct": 50
@@ -27101,10 +27106,10 @@
         "US": {
           "cur": "USD",
           "reg": 4.99,
-          "curP": 2.49,
-          "sale": true,
-          "pct": 50,
-          "ends": "2026-12-29T07:59:59Z",
+          "curP": 4.99,
+          "sale": false,
+          "pct": 0,
+          "ends": null,
           "low": 2.49,
           "lowDate": "2026-12-25",
           "lowPct": 50
@@ -27115,6 +27120,11 @@
           "date": "2026-12-24",
           "price": 11.99,
           "note": "Promoção ativa eShop BR (-35%)"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 18.45,
+          "note": "eShop BR (API Oficial)"
         }
       ],
       "jpHistory": [
@@ -32593,10 +32603,10 @@
     },
     "NS70010000118062": {
       "brReg": 59.99,
-      "brCurrent": 47.99,
-      "brOnSale": true,
-      "brDiscountPct": 20,
-      "brSaleEnds": "2026-12-29T07:59:59Z",
+      "brCurrent": 59.99,
+      "brOnSale": false,
+      "brDiscountPct": 0,
+      "brSaleEnds": null,
       "brLowestObserved": 47.99,
       "brLowestDate": "2026-12-25",
       "jpReg": 2899,
@@ -32610,10 +32620,10 @@
         "CO": {
           "cur": "COP",
           "reg": 56118,
-          "curP": 44894,
-          "sale": true,
-          "pct": 20,
-          "ends": "2026-12-29T07:59:59Z",
+          "curP": 56118,
+          "sale": false,
+          "pct": 0,
+          "ends": null,
           "low": 44894,
           "lowDate": "2026-12-25",
           "lowPct": 20
@@ -32621,10 +32631,10 @@
         "CL": {
           "cur": "CLP",
           "reg": 13799,
-          "curP": 11039,
-          "sale": true,
-          "pct": 20,
-          "ends": "2026-12-29T07:59:59Z",
+          "curP": 13799,
+          "sale": false,
+          "pct": 0,
+          "ends": null,
           "low": 11039,
           "lowDate": "2026-12-25",
           "lowPct": 20
@@ -32632,10 +32642,10 @@
         "MX": {
           "cur": "MXN",
           "reg": 298.99,
-          "curP": 239.19,
-          "sale": true,
-          "pct": 20,
-          "ends": "2026-12-29T07:59:59Z",
+          "curP": 298.99,
+          "sale": false,
+          "pct": 0,
+          "ends": null,
           "low": 239.19,
           "lowDate": "2026-12-25",
           "lowPct": 20
@@ -32643,10 +32653,10 @@
         "PE": {
           "cur": "PEN",
           "reg": 55.19,
-          "curP": 44.15,
-          "sale": true,
-          "pct": 20,
-          "ends": "2026-12-29T07:59:59Z",
+          "curP": 55.19,
+          "sale": false,
+          "pct": 0,
+          "ends": null,
           "low": 44.15,
           "lowDate": "2026-12-25",
           "lowPct": 20
@@ -32654,10 +32664,10 @@
         "US": {
           "cur": "USD",
           "reg": 22.99,
-          "curP": 18.39,
-          "sale": true,
-          "pct": 20,
-          "ends": "2026-12-29T07:59:59Z",
+          "curP": 22.99,
+          "sale": false,
+          "pct": 0,
+          "ends": null,
           "low": 18.39,
           "lowDate": "2026-12-25",
           "lowPct": 20
@@ -32668,6 +32678,11 @@
           "date": "2026-12-24",
           "price": 47.99,
           "note": "Promoção ativa eShop BR (-20%)"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 59.99,
+          "note": "eShop BR (API Oficial)"
         }
       ],
       "jpHistory": [
@@ -39091,10 +39106,10 @@
     },
     "NS70010000083990": {
       "brReg": 41.99,
-      "brCurrent": 25.19,
-      "brOnSale": true,
-      "brDiscountPct": 40,
-      "brSaleEnds": "2026-12-29T07:59:59Z",
+      "brCurrent": 41.99,
+      "brOnSale": false,
+      "brDiscountPct": 0,
+      "brSaleEnds": null,
       "brLowestObserved": 25.19,
       "brLowestDate": "2026-12-25",
       "jpReg": 1500,
@@ -39108,10 +39123,10 @@
         "CO": {
           "cur": "COP",
           "reg": 33000,
-          "curP": 19800,
-          "sale": true,
-          "pct": 40,
-          "ends": "2026-12-29T07:59:59Z",
+          "curP": 33000,
+          "sale": false,
+          "pct": 0,
+          "ends": null,
           "low": 19800,
           "lowDate": "2026-12-25",
           "lowPct": 40
@@ -39119,10 +39134,10 @@
         "CL": {
           "cur": "CLP",
           "reg": 7300,
-          "curP": 4380,
-          "sale": true,
-          "pct": 40,
-          "ends": "2026-12-29T07:59:59Z",
+          "curP": 7300,
+          "sale": false,
+          "pct": 0,
+          "ends": null,
           "low": 4380,
           "lowDate": "2026-12-25",
           "lowPct": 40
@@ -39130,10 +39145,10 @@
         "MX": {
           "cur": "MXN",
           "reg": 157.99,
-          "curP": 94.79,
-          "sale": true,
-          "pct": 40,
-          "ends": "2026-12-29T07:59:59Z",
+          "curP": 157.99,
+          "sale": false,
+          "pct": 0,
+          "ends": null,
           "low": 94.79,
           "lowDate": "2026-12-25",
           "lowPct": 40
@@ -39141,10 +39156,10 @@
         "PE": {
           "cur": "PEN",
           "reg": 29.5,
-          "curP": 17.7,
-          "sale": true,
-          "pct": 40,
-          "ends": "2026-12-29T07:59:59Z",
+          "curP": 29.5,
+          "sale": false,
+          "pct": 0,
+          "ends": null,
           "low": 17.7,
           "lowDate": "2026-12-25",
           "lowPct": 40
@@ -39152,10 +39167,10 @@
         "US": {
           "cur": "USD",
           "reg": 12.99,
-          "curP": 7.79,
-          "sale": true,
-          "pct": 40,
-          "ends": "2026-12-29T07:59:59Z",
+          "curP": 12.99,
+          "sale": false,
+          "pct": 0,
+          "ends": null,
           "low": 7.79,
           "lowDate": "2026-12-25",
           "lowPct": 40
@@ -39166,6 +39181,11 @@
           "date": "2026-12-24",
           "price": 25.19,
           "note": "Promoção ativa eShop BR (-40%)"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 41.99,
+          "note": "eShop BR (API Oficial)"
         }
       ],
       "jpHistory": [
@@ -40145,10 +40165,10 @@
     },
     "NS70010000051251": {
       "brReg": 100,
-      "brCurrent": 40,
-      "brOnSale": true,
-      "brDiscountPct": 60,
-      "brSaleEnds": "2026-12-29T07:59:59Z",
+      "brCurrent": 100,
+      "brOnSale": false,
+      "brDiscountPct": 0,
+      "brSaleEnds": null,
       "brLowestObserved": 40,
       "brLowestDate": "2026-12-25",
       "jpReg": 3300,
@@ -40162,10 +40182,10 @@
         "CO": {
           "cur": "COP",
           "reg": 75000,
-          "curP": 30000,
-          "sale": true,
-          "pct": 60,
-          "ends": "2026-12-29T07:59:59Z",
+          "curP": 75000,
+          "sale": false,
+          "pct": 0,
+          "ends": null,
           "low": 30000,
           "lowDate": "2026-12-25",
           "lowPct": 60
@@ -40173,10 +40193,10 @@
         "CL": {
           "cur": "CLP",
           "reg": 17900,
-          "curP": 7160,
-          "sale": true,
-          "pct": 60,
-          "ends": "2026-12-29T07:59:59Z",
+          "curP": 17900,
+          "sale": false,
+          "pct": 0,
+          "ends": null,
           "low": 7160,
           "lowDate": "2026-12-25",
           "lowPct": 60
@@ -40184,10 +40204,10 @@
         "MX": {
           "cur": "MXN",
           "reg": 349,
-          "curP": 139.6,
-          "sale": true,
-          "pct": 60,
-          "ends": "2026-12-29T07:59:59Z",
+          "curP": 349,
+          "sale": false,
+          "pct": 0,
+          "ends": null,
           "low": 139.6,
           "lowDate": "2026-12-25",
           "lowPct": 60
@@ -40195,10 +40215,10 @@
         "PE": {
           "cur": "PEN",
           "reg": 72.99,
-          "curP": 29.19,
-          "sale": true,
-          "pct": 60,
-          "ends": "2026-12-29T07:59:59Z",
+          "curP": 72.99,
+          "sale": false,
+          "pct": 0,
+          "ends": null,
           "low": 29.19,
           "lowDate": "2026-12-25",
           "lowPct": 60
@@ -40206,10 +40226,10 @@
         "US": {
           "cur": "USD",
           "reg": 29.99,
-          "curP": 11.99,
-          "sale": true,
-          "pct": 60,
-          "ends": "2026-12-29T07:59:59Z",
+          "curP": 29.99,
+          "sale": false,
+          "pct": 0,
+          "ends": null,
           "low": 11.99,
           "lowDate": "2026-12-25",
           "lowPct": 60
@@ -40220,6 +40240,11 @@
           "date": "2026-12-24",
           "price": 40,
           "note": "Promoção ativa eShop BR (-60%)"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 100,
+          "note": "eShop BR (API Oficial)"
         }
       ],
       "jpHistory": [
@@ -40674,12 +40699,12 @@
       "brLowestObserved": 79.99,
       "brLowestDate": "2026-12-25",
       "jpReg": 3278,
-      "jpCurrent": 3278,
-      "jpOnSale": false,
-      "jpDiscountPct": 0,
-      "jpSaleEnds": null,
-      "jpLowestObserved": 3278,
-      "jpLowestDate": "2026-12-25",
+      "jpCurrent": 1639,
+      "jpOnSale": true,
+      "jpDiscountPct": 50,
+      "jpSaleEnds": "2027-01-12T14:59:59Z",
+      "jpLowestObserved": 1639,
+      "jpLowestDate": "2026-12-29",
       "americas": {
         "CO": {
           "cur": "COP",
@@ -40749,6 +40774,11 @@
           "date": "2026-12-24",
           "price": 3278,
           "note": "eShop JP (API Oficial)"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 1639,
+          "note": "Promoção ativa eShop JP (-50%)"
         }
       ]
     },
@@ -40761,12 +40791,12 @@
       "brLowestObserved": 79.9,
       "brLowestDate": "2026-12-25",
       "jpReg": 2640,
-      "jpCurrent": 2640,
-      "jpOnSale": false,
-      "jpDiscountPct": 0,
-      "jpSaleEnds": null,
-      "jpLowestObserved": 2640,
-      "jpLowestDate": "2026-12-25",
+      "jpCurrent": 990,
+      "jpOnSale": true,
+      "jpDiscountPct": 63,
+      "jpSaleEnds": "2027-01-24T14:59:59Z",
+      "jpLowestObserved": 990,
+      "jpLowestDate": "2026-12-29",
       "americas": {
         "CO": {
           "cur": "COP",
@@ -40836,6 +40866,11 @@
           "date": "2026-12-25",
           "price": 2640,
           "note": "eShop JP (API Oficial)"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 990,
+          "note": "Promoção ativa eShop JP (-63%)"
         }
       ]
     },
@@ -52183,9 +52218,9 @@
     "B07DHWXCQ3": {
       "brReg": 299,
       "brCurrent": 179.4,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 40,
+      "brSaleEnds": "2027-01-04T07:59:59Z",
       "brLowestObserved": 179.4,
       "brLowestDate": "2026-12-25",
       "jpReg": null,
@@ -52594,9 +52629,9 @@
     "B081RRXQQL": {
       "brReg": 79.9,
       "brCurrent": 39.95,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 50,
+      "brSaleEnds": "2027-01-04T07:59:59Z",
       "brLowestObserved": 39.95,
       "brLowestDate": "2026-12-25",
       "jpReg": 3289,
@@ -52768,9 +52803,9 @@
     "B0D1K4VMG9": {
       "brReg": 133.9,
       "brCurrent": 53.56,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 60,
+      "brSaleEnds": "2027-01-04T07:59:59Z",
       "brLowestObserved": 53.56,
       "brLowestDate": "2026-12-25",
       "jpReg": 5610,
@@ -53580,9 +53615,9 @@
     "B0CS5LT5PG": {
       "brReg": 244,
       "brCurrent": 122,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 50,
+      "brSaleEnds": "2027-01-02T07:59:59Z",
       "brLowestObserved": 122,
       "brLowestDate": "2026-12-25",
       "jpReg": null,
@@ -53661,9 +53696,9 @@
     "B0CNJRTV73": {
       "brReg": 36,
       "brCurrent": 18,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 50,
+      "brSaleEnds": "2027-01-05T07:59:59Z",
       "brLowestObserved": 18,
       "brLowestDate": "2026-12-25",
       "jpReg": 1600,
@@ -53796,9 +53831,9 @@
     "B0C9T29DJH": {
       "brReg": 38.49,
       "brCurrent": 23.09,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 40,
+      "brSaleEnds": "2027-01-05T07:59:59Z",
       "brLowestObserved": 23.09,
       "brLowestDate": "2026-12-25",
       "jpReg": 1180,
@@ -54051,9 +54086,9 @@
     "B0HQZ75DJY": {
       "brReg": 59.99,
       "brCurrent": 29.99,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 50,
+      "brSaleEnds": "2027-01-04T07:59:59Z",
       "brLowestObserved": 29.99,
       "brLowestDate": "2026-12-25",
       "jpReg": 950,
@@ -54138,9 +54173,9 @@
     "B07DPDDGSS": {
       "brReg": 49.99,
       "brCurrent": 24.99,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 50,
+      "brSaleEnds": "2027-01-07T07:59:59Z",
       "brLowestObserved": 24.99,
       "brLowestDate": "2026-12-25",
       "jpReg": 1480,
@@ -54279,9 +54314,9 @@
     "B0CJLHPFJH": {
       "brReg": 289,
       "brCurrent": 86.7,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 70,
+      "brSaleEnds": "2027-01-04T07:59:59Z",
       "brLowestObserved": 86.7,
       "brLowestDate": "2026-12-25",
       "jpReg": null,
@@ -54441,9 +54476,9 @@
     "B0FYM5YFXR": {
       "brReg": 199.5,
       "brCurrent": 99.75,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 50,
+      "brSaleEnds": "2027-01-04T07:59:59Z",
       "brLowestObserved": 99.75,
       "brLowestDate": "2026-12-25",
       "jpReg": null,
@@ -54696,9 +54731,9 @@
     "B0BS915D5K": {
       "brReg": 314.99,
       "brCurrent": 110.24,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 65,
+      "brSaleEnds": "2027-01-04T07:59:59Z",
       "brLowestObserved": 110.24,
       "brLowestDate": "2026-12-25",
       "jpReg": 3960,
@@ -54869,9 +54904,9 @@
     "B094YNMWFT": {
       "brReg": 139.99,
       "brCurrent": 48.99,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 65,
+      "brSaleEnds": "2027-01-05T07:59:59Z",
       "brLowestObserved": 48.99,
       "brLowestDate": "2026-12-25",
       "jpReg": null,
@@ -55037,9 +55072,9 @@
     "B0B6NT6LCN": {
       "brReg": 259.99,
       "brCurrent": 103.99,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 60,
+      "brSaleEnds": "2027-01-04T07:59:59Z",
       "brLowestObserved": 103.99,
       "brLowestDate": "2026-12-25",
       "jpReg": 5478,
@@ -55124,9 +55159,9 @@
     "B07SHFTRN9": {
       "brReg": 99,
       "brCurrent": 19.8,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 80,
+      "brSaleEnds": "2027-01-03T07:59:59Z",
       "brLowestObserved": 19.8,
       "brLowestDate": "2026-12-25",
       "jpReg": 2200,
@@ -55384,9 +55419,9 @@
     "B0DCMWGLF7": {
       "brReg": 339.9,
       "brCurrent": 84.97,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 75,
+      "brSaleEnds": "2027-01-04T07:59:59Z",
       "brLowestObserved": 84.97,
       "brLowestDate": "2026-12-25",
       "jpReg": null,
@@ -55557,9 +55592,9 @@
     "B0CGLQGYDN": {
       "brReg": 199.95,
       "brCurrent": 39.99,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 80,
+      "brSaleEnds": "2027-01-04T07:59:59Z",
       "brLowestObserved": 39.99,
       "brLowestDate": "2026-12-25",
       "jpReg": 5489,
@@ -55731,9 +55766,9 @@
     "B07V37PT21": {
       "brReg": 95.83,
       "brCurrent": 47.91,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 50,
+      "brSaleEnds": "2027-01-04T07:59:59Z",
       "brLowestObserved": 47.91,
       "brLowestDate": "2026-12-25",
       "jpReg": 2300,
@@ -55823,9 +55858,9 @@
     "B0DRN9VSVJ": {
       "brReg": 199.5,
       "brCurrent": 49.87,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 75,
+      "brSaleEnds": "2027-01-04T07:59:59Z",
       "brLowestObserved": 49.87,
       "brLowestDate": "2026-12-25",
       "jpReg": 4950,
@@ -55915,9 +55950,9 @@
     "B07XLSH99G": {
       "brReg": 199.9,
       "brCurrent": 31.98,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 84,
+      "brSaleEnds": "2027-01-04T07:59:59Z",
       "brLowestObserved": 31.98,
       "brLowestDate": "2026-12-25",
       "jpReg": 6050,
@@ -56002,9 +56037,9 @@
     "B09VC9K2TS": {
       "brReg": 249.9,
       "brCurrent": 49.98,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 80,
+      "brSaleEnds": "2027-01-04T07:59:59Z",
       "brLowestObserved": 49.98,
       "brLowestDate": "2026-12-25",
       "jpReg": 5478,
@@ -56089,9 +56124,9 @@
     "B07L3WYSZJ": {
       "brReg": 41.99,
       "brCurrent": 12.59,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 70,
+      "brSaleEnds": "2027-01-04T07:59:59Z",
       "brLowestObserved": 12.59,
       "brLowestDate": "2026-12-25",
       "jpReg": 395,
@@ -56176,9 +56211,9 @@
     "B0C9T44DXV": {
       "brReg": 24.99,
       "brCurrent": 11.99,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 52,
+      "brSaleEnds": "2027-01-10T16:59:59Z",
       "brLowestObserved": 11.99,
       "brLowestDate": "2026-12-25",
       "jpReg": 700,
@@ -56437,9 +56472,9 @@
     "B0B4ZRDPDF": {
       "brReg": 145,
       "brCurrent": 43.5,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 70,
+      "brSaleEnds": "2027-01-04T07:59:59Z",
       "brLowestObserved": 43.5,
       "brLowestDate": "2026-12-25",
       "jpReg": 3289,
@@ -56524,9 +56559,9 @@
     "B08X7XSK1R": {
       "brReg": 305.95,
       "brCurrent": 107.08,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 65,
+      "brSaleEnds": "2027-01-04T07:59:59Z",
       "brLowestObserved": 107.08,
       "brLowestDate": "2026-12-25",
       "jpReg": 7678,
@@ -56578,9 +56613,9 @@
     "B07DP1M1JJ": {
       "brReg": 25.45,
       "brCurrent": 11.99,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 53,
+      "brSaleEnds": "2027-01-07T07:59:59Z",
       "brLowestObserved": 11.99,
       "brLowestDate": "2026-12-25",
       "jpReg": 4000,
@@ -56632,9 +56667,9 @@
     "B0D1JWMQZV": {
       "brReg": 264.9,
       "brCurrent": 105.96,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 60,
+      "brSaleEnds": "2027-01-04T07:59:59Z",
       "brLowestObserved": 105.96,
       "brLowestDate": "2026-12-25",
       "jpReg": null,
@@ -56881,9 +56916,9 @@
     "B09KMRZC3D": {
       "brReg": 259.99,
       "brCurrent": 77.99,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 70,
+      "brSaleEnds": "2027-01-04T07:59:59Z",
       "brLowestObserved": 77.99,
       "brLowestDate": "2026-12-25",
       "jpReg": 6578,
@@ -56968,9 +57003,9 @@
     "B0CGLP5DHZ": {
       "brReg": 264.9,
       "brCurrent": 79.47,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 70,
+      "brSaleEnds": "2027-01-04T07:59:59Z",
       "brLowestObserved": 79.47,
       "brLowestDate": "2026-12-25",
       "jpReg": null,
@@ -57049,9 +57084,9 @@
     "B09FXY18NY": {
       "brReg": 305.95,
       "brCurrent": 122.38,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 60,
+      "brSaleEnds": "2027-01-04T07:59:59Z",
       "brLowestObserved": 122.38,
       "brLowestDate": "2026-12-25",
       "jpReg": null,
@@ -57097,9 +57132,9 @@
     "B09FXY9XQT": {
       "brReg": 195,
       "brCurrent": 48.75,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 75,
+      "brSaleEnds": "2027-01-04T07:59:59Z",
       "brLowestObserved": 48.75,
       "brLowestDate": "2026-12-25",
       "jpReg": null,
@@ -57264,9 +57299,9 @@
     "B0D7244MYC": {
       "brReg": 295,
       "brCurrent": 88.5,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 70,
+      "brSaleEnds": "2027-01-04T07:59:59Z",
       "brLowestObserved": 88.5,
       "brLowestDate": "2026-12-25",
       "jpReg": null,
@@ -57345,9 +57380,9 @@
     "B08M4Q2VPS": {
       "brReg": 245,
       "brCurrent": 73.5,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 70,
+      "brSaleEnds": "2027-01-04T07:59:59Z",
       "brLowestObserved": 73.5,
       "brLowestDate": "2026-12-25",
       "jpReg": null,
@@ -57567,9 +57602,9 @@
     "B09NDFCHRV": {
       "brReg": 76.45,
       "brCurrent": 15.29,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 80,
+      "brSaleEnds": "2027-01-04T07:59:59Z",
       "brLowestObserved": 15.29,
       "brLowestDate": "2026-12-25",
       "jpReg": 1520,
@@ -57654,9 +57689,9 @@
     "B0G8XZXS92": {
       "brReg": 91.05,
       "brCurrent": 63.73,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 30,
+      "brSaleEnds": "2027-01-12T07:59:59Z",
       "brLowestObserved": 63.73,
       "brLowestDate": "2026-12-25",
       "jpReg": 1980,
@@ -57920,9 +57955,9 @@
     "B07CZ3YKQG": {
       "brReg": 60,
       "brCurrent": 11.99,
-      "brOnSale": false,
-      "brDiscountPct": 0,
-      "brSaleEnds": null,
+      "brOnSale": true,
+      "brDiscountPct": 80,
+      "brSaleEnds": "2027-01-04T07:59:59Z",
       "brLowestObserved": 11.99,
       "brLowestDate": "2026-12-25",
       "jpReg": 2600,
