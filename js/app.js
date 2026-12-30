@@ -6,6 +6,23 @@
 (function () {
   const STORAGE_KEY_USER = 'switch_jp_deals_user_state_v1';
   const STORAGE_KEY_THEME = 'switch_jp_deals_theme_v1';
+  const AMAZON_JP_TAG = 'switchradar-22';
+  const AMAZON_JP_LIBRARY_URL = 'https://www.amazon.co.jp/gp/swvgdtt/your-account/manageDownloads.html';
+  const NINTENDO_ACCOUNT_URL = 'https://accounts.nintendo.com/profile/edit';
+
+  function withAmazonAffiliateTag(rawUrl) {
+    if (!rawUrl) return rawUrl;
+    try {
+      const u = new URL(rawUrl);
+      if (/amazon\.co\.jp$/i.test(u.hostname)) {
+        if (!u.searchParams.get('tag')) {
+          u.searchParams.set('tag', AMAZON_JP_TAG);
+        }
+        return u.toString();
+      }
+    } catch (_) {}
+    return rawUrl;
+  }
 
   const { icon, semDot } = window.LucideIcons;
 
@@ -108,6 +125,7 @@
       notes: {},
       amazonCaptures: {},
       amazonAsin: {},
+      skipAmazonGuide: false,
     };
   }
 
@@ -304,7 +322,7 @@
     const capture = state.user.amazonCaptures[game.id] || null;
     const linkedAsin = state.user.amazonAsin[game.id] || null;
     const isAmazonDirect = game.sourceType !== 'eshop_jp' || Boolean(capture);
-    const amazonUrl = linkedAsin ? `https://www.amazon.co.jp/dp/${linkedAsin}` : game.amazonUrl;
+    const amazonUrl = withAmazonAffiliateTag(linkedAsin ? `https://www.amazon.co.jp/dp/${linkedAsin}` : game.amazonUrl);
     const amz = isAmazonDirect ? resolveAmazonPrice(game, live, capture) : null;
     const baseJpy = typeof manualJpy === 'number' && manualJpy > 0 ? manualJpy : amz ? amz.price : game.priceJpy;
     const jpy =
@@ -424,7 +442,8 @@
     // Melhor opção real disponível hoje (entre Amazon JP / eShop JP, eShop BR e eShops das Américas)
     const jpIsEshopBetter = !isAmazonDirect || (jpLiveCurrent && jpLiveCurrent < baseJpy && !(typeof manualJpy === 'number' && manualJpy > 0));
     const jpStoreId = jpIsEshopBetter ? 'eshop_jp' : 'amazon_jp';
-    const storeUrls = buildStoreUrls({ ...game, amazonUrl });
+    const storeUrlsRaw = buildStoreUrls({ ...game, amazonUrl });
+    const storeUrls = { ...storeUrlsRaw, amazonJp: withAmazonAffiliateTag(storeUrlsRaw.amazonJp || amazonUrl) };
 
     const candidates = [
       {
@@ -436,7 +455,7 @@
         isApprox: true,
         rawFormatted: formatJPY(jpy),
         flag: FLAG_JP,
-        url: jpStoreId === 'amazon_jp' ? game.amazonUrl : storeUrls.eshopJp,
+        url: jpStoreId === 'amazon_jp' ? amazonUrl : storeUrls.eshopJp,
         isExternal: true,
       },
       {
@@ -565,11 +584,11 @@
         enebaFinal,
         nuuvemPrice,
       },
-      storeUrls: buildStoreUrls({ ...game, amazonUrl }),
+      storeUrls,
       isOwned: !!state.user.ownedGames[game.id],
       isWish: !!state.user.wishlist[game.id],
       isCompared: state.compareIds.includes(game.id),
-      dlcsComputed,
+      dlcsComputed: dlcsComputed.map((d) => ({ ...d, amazonUrl: withAmazonAffiliateTag(d.amazonUrl) })),
       history: mergedJpHist,
       brHistory,
     };
@@ -1646,7 +1665,7 @@
             </div>
             <div class="row-actions-bar">
               <button class="mini-icon-btn js-toggle-dlc-owned ${isOwned ? 'is-active-owned' : ''}" data-dlc-id="${p.id}" title="Marcar como comprado" aria-label="Marcar como comprado">${icon('check', { size: 14 })}</button>
-              <a class="amazon-pill-link" href="${p.amazonUrl}" target="_blank" rel="noopener noreferrer">Amazon JP ${icon('external-link', { size: 12 })}</a>
+              <a class="amazon-pill-link" href="${withAmazonAffiliateTag(p.amazonUrl)}" target="_blank" rel="noopener noreferrer" data-amazon-title="${escapeHtml(p.title)}" data-amazon-jpy="${p.priceJpy}">Amazon JP ${icon('external-link', { size: 12 })}</a>
             </div>
           </div>
         </article>
@@ -1916,19 +1935,20 @@
     if (resolvedTab === 'amazon_jp') {
       bodyHtml = `
         <div class="buy-guide-meta-strip">
-          <span>${icon('clock', { size: 13 })}<span>Chave por e-mail em <strong>até 2 horas</strong></span></span>
+          <span>${icon('clock', { size: 13 })}<span>1ª compra: <strong>até 2h</strong> · próximas: quase imediato</span></span>
           <span class="meta-sep">·</span>
           <span>${icon('credit-card', { size: 13 })}<span>Cartão BR ou conta global (pague em <strong>JPY</strong>)</span></span>
         </div>
         <ol class="buy-guide-steps">
           <li><strong>Conta na Amazon JP:</strong> crie ou acesse sua conta em <code>amazon.co.jp</code> e cadastre um <strong>endereço japonês aleatório</strong> (ex.: CEP de Tóquio <code>100-0001</code>). Não precisa de VPN nem documento japonês.</li>
-          <li><strong>Checkout em Ienes (JPY):</strong> pague com cartão internacional brasileiro ou conta global (Wise, Revolut, Nomad, PicPay, BB, Nubank). Na tela final, <strong>escolha sempre pagar em JPY</strong> — nunca aceite a conversão automática para BRL.</li>
-          <li><strong>Recebimento do código (até 2h):</strong> após a aprovação antifraude, o código de <strong>16 dígitos</strong> chega no seu <strong>e-mail</strong> em alguns minutos (podendo levar <strong>até 2 horas</strong>) e também fica disponível em <em>Meus Pedidos → Biblioteca de Jogos</em> na Amazon JP.</li>
-          <li><strong>Trocar país da Conta Nintendo:</strong> acesse <a href="${urls.nintendoAccount}" target="_blank" rel="noopener noreferrer">accounts.nintendo.com</a> → <em>Perfil → País/região</em> → altere para <strong>Japão</strong>. <em>Requisito: saldo zerado (R$ 0,00) e sem renovação automática do NSO.</em></li>
-          <li><strong>Resgatar no Switch e voltar ao Brasil:</strong> abra a <strong>Nintendo eShop</strong> no console → <em>Inserir código</em> → digite os 16 dígitos e baixe o jogo. Em seguida, volte o país para <strong>Brasil</strong> em <code>accounts.nintendo.com</code> — o jogo continua na sua conta principal e no idioma disponível.</li>
+          <li><strong>Checkout em Ienes (JPY):</strong> pague com cartão internacional brasileiro ou conta global (Revolut, Wise, Nomad, PicPay, BB, Nubank). Na tela final, <strong>escolha sempre pagar em JPY</strong> — nunca aceite a conversão automática para BRL.</li>
+          <li><strong>Liberação do código (1ª compra vs. conta verificada):</strong> na <strong>primeira compra em conta nova</strong>, a análise antifraude da Amazon JP pode levar <strong>até 2 horas</strong>. Nas <strong>demais compras com o mesmo cartão</strong>, sua conta fica verificada e o código costuma sair quase automaticamente em poucos minutos.</li>
+          <li><strong>Onde pegar o código de 16 dígitos:</strong> ele chega no seu <strong>e-mail</strong> e também fica salvo na sua <a href="${AMAZON_JP_LIBRARY_URL}" target="_blank" rel="noopener noreferrer" data-direct-amazon="true">Biblioteca de Jogos e Softwares Digitais da Amazon JP</a>.</li>
+          <li><strong>Resgatar no Switch e voltar ao Brasil:</strong> acesse <a href="${urls.nintendoAccount}" target="_blank" rel="noopener noreferrer">accounts.nintendo.com</a> → <em>Perfil → País/região</em> → altere para <strong>Japão</strong> <em>(saldo zerado na eShop)</em>. Abra a <strong>eShop</strong> no console → último menu lateral (<em>Inserir código / 番号の入力</em>) → digite os 16 dígitos. Depois, volte o país para <strong>Brasil</strong> normalmente.</li>
         </ol>
         <div class="buy-guide-actions">
-          <a class="button button--brand button--sm" href="${urls.amazonJp}" target="_blank" rel="noopener noreferrer">Abrir na Amazon JP (${formatJPY(g.effectiveJpy)}) ${icon('external-link', { size: 12 })}</a>
+          <a class="button button--brand button--sm" href="${urls.amazonJp}" target="_blank" rel="noopener noreferrer" data-amazon-title="${escapeHtml(g.title)}" data-amazon-jpy="${g.effectiveJpy}">Abrir na Amazon JP (${formatJPY(g.effectiveJpy)}) ${icon('external-link', { size: 12 })}</a>
+          <a class="button button--sm" href="${AMAZON_JP_LIBRARY_URL}" target="_blank" rel="noopener noreferrer" data-direct-amazon="true">${icon('package-plus', { size: 12 })} Biblioteca Digital JP ${icon('external-link', { size: 11 })}</a>
           <a class="button button--sm" href="${urls.nintendoAccount}" target="_blank" rel="noopener noreferrer">${icon('map-pin', { size: 12 })} Trocar país na Nintendo ${icon('external-link', { size: 11 })}</a>
         </div>
       `;
@@ -2781,6 +2801,107 @@
     document.getElementById('compare-modal').classList.remove('hidden');
   }
 
+  // ---------- Modal: Guia de Compra e Redirecionamento Seguro para Amazon JP ----------
+  function openAmazonRedirectModal(rawUrl, opts = {}) {
+    const modal = document.getElementById('amazon-redirect-modal');
+    const body = document.getElementById('amazon-redirect-body');
+    if (!modal || !body) {
+      window.open(withAmazonAffiliateTag(rawUrl), '_blank', 'noopener,noreferrer');
+      return;
+    }
+
+    const taggedUrl = withAmazonAffiliateTag(rawUrl);
+    const asinMatch = taggedUrl.match(/\/dp\/([A-Z0-9]{10})/i);
+    const asin = asinMatch ? asinMatch[1].toUpperCase() : null;
+    const all = getAllGames();
+    const matchedGame = asin ? all.find((x) => x.id === asin) : null;
+
+    const title = opts.title || matchedGame?.title || 'Código Online · Amazon Japão';
+    const jpy = opts.jpy || matchedGame?.effectiveJpy || null;
+    const estBrl = jpy ? convertJpyToBrl(jpy, state.rate, state.fees).totalBrl : null;
+    const brPrice = matchedGame?.effectiveBr || null;
+    const saveBrl = brPrice && estBrl ? brPrice - estBrl : null;
+    const profileName = getProfileById(matchCardPresetId(state.fees))?.shortName || 'Seu cartão';
+
+    body.innerHTML = `
+      <div class="az-redir-summary">
+        <div class="az-redir-item">
+          <span class="az-redir-kicker">Produto selecionado (Código Online)</span>
+          <strong class="az-redir-name">${escapeHtml(title)}</strong>
+          ${asin ? `<span class="az-redir-asin">ASIN: <code>${escapeHtml(asin)}</code> · Abre em nova guia mantendo o SwitchRadar aberto</span>` : `<span class="az-redir-asin">Abre em nova guia mantendo o SwitchRadar aberto</span>`}
+        </div>
+        ${jpy ? `
+        <div class="az-redir-price-box">
+          <strong class="az-redir-brl">${formatApproxBRL(estBrl)}</strong>
+          <span class="az-redir-jpy">${formatJPY(jpy)} · ${escapeHtml(profileName)}</span>
+          ${saveBrl && saveBrl > 5 ? `<span class="az-redir-save">Economia de ${formatApproxBRL(saveBrl)} vs. eShop BR</span>` : ''}
+        </div>` : ''}
+      </div>
+
+      <div class="az-redir-callout">
+        ${icon('clock', { size: 15 })}
+        <div>
+          <strong>Prazo de liberação do código:</strong> na <strong>1ª compra em uma conta nova</strong> na Amazon JP, a validação antifraude pode levar <strong>até 2 horas</strong>. Nas <strong>demais compras com o mesmo cartão</strong>, sua conta já fica verificada e o código costuma ser liberado quase automaticamente em poucos minutos.
+        </div>
+      </div>
+
+      <ol class="az-redir-steps">
+        <li>
+          <strong>1. Conta Amazon JP + endereço japonês:</strong> faça login (ou crie sua conta) na <code>amazon.co.jp</code>. Se for a 1ª vez, cadastre qualquer endereço residencial do Japão como faturamento digital (ex.: CEP <code>100-0001</code>, Tóquio). Não precisa de VPN nem documento japonês.
+        </li>
+        <li>
+          <strong>2. Pague SEMPRE em Ienes (JPY):</strong> use cartão internacional BR ou conta global (Revolut, Wise, Nomad, PicPay, Nubank, BB). No checkout, <strong>recuse a conversão automática da Amazon para Reais (BRL)</strong> — pagar em <strong>JPY</strong> economiza de 5% a 8%.
+        </li>
+        <li>
+          <strong>3. Onde receber o código de 16 dígitos:</strong> a chave chega no seu <strong>e-mail</strong> e também fica salva na sua <a href="${AMAZON_JP_LIBRARY_URL}" target="_blank" rel="noopener noreferrer" data-direct-amazon="true">Biblioteca de Jogos e Softwares Digitais da Amazon JP</a>.
+        </li>
+        <li>
+          <strong>4. Como resgatar no Switch / Switch 2:</strong> acesse <a href="${NINTENDO_ACCOUNT_URL}" target="_blank" rel="noopener noreferrer">accounts.nintendo.com</a> → <em>Perfil</em> → mude <em>País/Região</em> para <strong>Japão</strong> <em>(a eShop precisa estar com saldo R$ 0,00)</em> → abra a eShop no console → último menu lateral (<em>Resgatar código / 番号の入力</em>) → digite o código e baixe. Depois pode voltar sua conta para <strong>Brasil</strong> normalmente!
+        </li>
+      </ol>
+
+      <div class="az-redir-actions">
+        <a href="${taggedUrl}" target="_blank" rel="noopener noreferrer" data-direct-amazon="true" class="button button--brand az-redir-primary" id="btn-confirm-amazon-go">
+          <span>Ir para a Amazon JP (nova guia)</span>
+          ${icon('external-link', { size: 14 })}
+        </a>
+        <div class="az-redir-utils">
+          <a href="${AMAZON_JP_LIBRARY_URL}" target="_blank" rel="noopener noreferrer" data-direct-amazon="true" class="button button--ghost button--sm">${icon('package-plus', { size: 12 })} Biblioteca Digital Amazon JP ${icon('external-link', { size: 11 })}</a>
+          <a href="${NINTENDO_ACCOUNT_URL}" target="_blank" rel="noopener noreferrer" class="button button--ghost button--sm">${icon('map-pin', { size: 12 })} Trocar País na Conta Nintendo ${icon('external-link', { size: 11 })}</a>
+        </div>
+      </div>
+
+      <div class="az-redir-footer">
+        <label class="az-redir-skip">
+          <input type="checkbox" id="chk-skip-amazon-guide" ${state.user.skipAmazonGuide ? 'checked' : ''} />
+          <span>Não mostrar este guia automaticamente nas próximas vezes</span>
+        </label>
+        <span class="az-redir-aff-note">Link de associado SwitchRadar (${AMAZON_JP_TAG}) · mesmo preço oficial para você.</span>
+      </div>
+    `;
+
+    const skipChk = document.getElementById('chk-skip-amazon-guide');
+    if (skipChk) {
+      skipChk.addEventListener('change', (e) => {
+        state.user.skipAmazonGuide = e.target.checked;
+        saveUserState();
+      });
+    }
+    const goBtn = document.getElementById('btn-confirm-amazon-go');
+    if (goBtn) {
+      goBtn.addEventListener('click', () => {
+        setTimeout(closeAmazonRedirectModal, 150);
+      });
+    }
+
+    modal.classList.remove('hidden');
+  }
+
+  function closeAmazonRedirectModal() {
+    const modal = document.getElementById('amazon-redirect-modal');
+    if (modal) modal.classList.add('hidden');
+  }
+
   // ---------- Renderização Global ----------
   function renderApp() {
     renderHeaderRate();
@@ -3224,6 +3345,22 @@
 
     // Delegação global
     document.addEventListener('click', (e) => {
+      // Intercepta cliques em links de produto/busca da Amazon JP para abrir o guia + redirecionar em nova guia com tag switchradar-22
+      const azLink = e.target.closest('a[href*="amazon.co.jp"]');
+      if (azLink && azLink.dataset.directAmazon !== 'true') {
+        const tagged = withAmazonAffiliateTag(azLink.href);
+        azLink.href = tagged;
+        if (!state.user.skipAmazonGuide) {
+          e.preventDefault();
+          e.stopPropagation();
+          openAmazonRedirectModal(tagged, {
+            title: azLink.dataset.amazonTitle || '',
+            jpy: azLink.dataset.amazonJpy ? parseInt(azLink.dataset.amazonJpy, 10) : null,
+          });
+          return;
+        }
+      }
+
       if (e.target.closest('.js-stop-prop')) return;
 
       const usePayProfile = e.target.closest('.js-use-payment-profile');
@@ -3422,6 +3559,16 @@
       renderApp();
     });
 
+    // Modal guia Amazon JP
+    const btnCloseAzRedir = document.getElementById('btn-close-amazon-redirect');
+    if (btnCloseAzRedir) btnCloseAzRedir.addEventListener('click', closeAmazonRedirectModal);
+    const azRedirModal = document.getElementById('amazon-redirect-modal');
+    if (azRedirModal) {
+      azRedirModal.addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closeAmazonRedirectModal();
+      });
+    }
+
     document.addEventListener('keydown', (e) => {
       const tag = (e.target && e.target.tagName) || '';
       const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable;
@@ -3437,10 +3584,15 @@
         const cmpModal = document.getElementById('compare-modal');
         const addModal = document.getElementById('add-game-modal');
         const verifyModal = document.getElementById('verify-modal');
+        const azModal = document.getElementById('amazon-redirect-modal');
         const menuPop = document.getElementById('menu-popover');
         const calcWid = document.getElementById('nb-calc-widget');
 
         // Fecha em camadas: primeiro modais/popovers/calculadora; só sai da página do jogo se nenhum overlay estiver aberto
+        if (azModal && !azModal.classList.contains('hidden')) {
+          closeAmazonRedirectModal();
+          return;
+        }
         if (verifyModal && !verifyModal.classList.contains('hidden')) {
           closeVerifyModal();
           return;
@@ -3924,7 +4076,7 @@
               <span class="muted-small" style="margin:0;">${escapeHtml(reason)} · ${current}</span>
             </div>
             <div class="verify-row-actions">
-              <a class="button button--sm" href="${g.amazonUrl}" target="_blank" rel="noopener noreferrer">Abrir ${icon('external-link', { size: 11 })}</a>
+              <a class="button button--sm" href="${withAmazonAffiliateTag(g.amazonUrl)}" target="_blank" rel="noopener noreferrer" data-direct-amazon="true">Abrir ${icon('external-link', { size: 11 })}</a>
               <form class="verify-inline-form js-verify-form" data-game-id="${g.id}">
                 <input type="number" min="100" max="30000" step="1" placeholder="¥" aria-label="Preço em ienes de ${escapeHtml(g.title)}" required />
                 <button type="submit" class="button button--sm button--brand">Salvar</button>

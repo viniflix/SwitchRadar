@@ -429,16 +429,37 @@
     </div>
   </div>
 
+  <!-- Modal: Guia de Compra e Redirecionamento Seguro para Amazon JP -->
+  <div id="amazon-redirect-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="amazon-redirect-title">
+    <div class="modal-card modal-card--redirect">
+      <div class="modal-head">
+        <h3 class="modal-title-row" id="amazon-redirect-title">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          <span>Antes de ir para a Amazon Japão</span>
+        </h3>
+        <button class="button button--icon" id="btn-close-amazon-redirect" aria-label="Fechar">
+          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div id="amazon-redirect-body" class="modal-body-scroll"></div>
+    </div>
+  </div>
+
   <!-- Footer -->
   <footer class="footer">
     <div class="wrapper footer-inner">
       <div class="footer-left">
-        <strong>SwitchRadar</strong> — Comparador Inteligente Switch 2 &amp; 1 (Amazon JP × eShop Brasil × Américas CO/CL/MX/PE/US × eShop JP).
+        <div><strong>SwitchRadar</strong> — Comparador Inteligente Switch 2 &amp; 1 (Amazon JP × eShop Brasil × Américas CO/CL/MX/PE/US × eShop JP).</div>
+        <div class="footer-disclaimers">
+          <span>Como Associado da Amazon, o SwitchRadar ganha com compras qualificadas. · Amazonのアソシエイトとして、SwitchRadarは適格販売により収入を得ています。</span>
+          <span>Projeto independente, sem afiliação, patrocínio ou endosso da Nintendo Co., Ltd. Nintendo Switch e Nintendo eShop são marcas registradas da Nintendo. Preços e disponibilidade sujeitos a alteração nas lojas.</span>
+        </div>
       </div>
       <div class="footer-links">
-        <a href="https://www.amazon.co.jp/-/en/gp/bestsellers/videogames/206233867051/" target="_blank" rel="noopener noreferrer">Amazon JP &#8599;&#xFE0E;</a>
+        <a href="https://www.amazon.co.jp/-/en/gp/bestsellers/videogames/206233867051/?tag=switchradar-22" target="_blank" rel="noopener noreferrer" data-direct-amazon="true">Amazon JP &#8599;&#xFE0E;</a>
+        <a href="https://www.amazon.co.jp/gp/swvgdtt/your-account/manageDownloads.html" target="_blank" rel="noopener noreferrer" data-direct-amazon="true">Biblioteca Digital JP &#8599;&#xFE0E;</a>
+        <a href="https://accounts.nintendo.com/profile/edit" target="_blank" rel="noopener noreferrer">Conta Nintendo &#8599;&#xFE0E;</a>
         <a href="https://eshop-prices.com/games/popular?currency=BRL" target="_blank" rel="noopener noreferrer">eShop-Prices &#8599;&#xFE0E;</a>
-        <a href="https://www.eneba.com/br/store/nintendo-eshop-cards?regions[]=japan" target="_blank" rel="noopener noreferrer">Eneba &#8599;&#xFE0E;</a>
         <a href="https://olinda.bcb.gov.br/" target="_blank" rel="noopener noreferrer">PTAX Banco Central &#8599;&#xFE0E;</a>
       </div>
     </div>
